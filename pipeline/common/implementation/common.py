@@ -1,6 +1,7 @@
 """
 Description:
-- Shared helpers: column names, step counts, file input and output, stage timing and memory.
+- Shared helpers: column names, step counts, type parsing, key checks, file input and output, stage timing and
+  memory.
 """
 
 import math
@@ -100,6 +101,85 @@ def log_step(log, table, step, before, after):
     log.append({"table": table, "step": step, "rows_before": int(rows_before), "rows_after": int(rows_after),
                 "cols_before": int(cols_before), "cols_after": int(cols_after)})
     return after
+
+
+# Function to find blank text values
+def blank_values(values):
+    """
+    Description:
+    - Missing, empty or space-only values.
+
+    Input arguments:
+        values (pandas.Series): Values to test.
+
+    Return:
+        pandas.Series: True where blank.
+    """
+    return values.isna() | values.astype(str).str.fullmatch(r"\s*")
+
+
+# Function to convert text to whole numbers
+def parse_integers(values, column):
+    """
+    Description:
+    - Convert to the nullable Int64 type; blank values become missing.
+
+    Input arguments:
+        values (pandas.Series): Values as read, e.g. "1001".
+        column (str): Column name, used in errors.
+
+    Return:
+        pandas.Series: Int64 values (raises ValueError naming the column if a non-blank value is not a valid Int64
+            integer).
+    """
+    blank = blank_values(values)
+    numbers = pd.to_numeric(values.where(~blank), errors="coerce", dtype_backend="numpy_nullable")
+    invalid = ~blank & (numbers.isna() | (numbers % 1 != 0) | ~numbers.between(-(2 ** 63), 2 ** 63 - 1))
+    if invalid.any():
+        example = values[invalid].iloc[0]
+        raise ValueError(f"{column}: {int(invalid.sum())} values are not valid Int64 integers, e.g. {example!r}.")
+    return numbers.astype("Int64")
+
+
+# Function to convert text to datetimes
+def parse_datetimes(values, column, utc):
+    """
+    Description:
+    - Parse ISO 8601 text; blank values become missing.
+
+    Input arguments:
+        values (pandas.Series): Values as read, e.g. "2025-01-01T05:00:00Z".
+        column (str): Column name, used in errors.
+        utc (bool): True for UTC datetimes, False to keep them without a time zone.
+
+    Return:
+        pandas.Series: datetimes (raises ValueError naming the column if a non-blank value cannot be parsed).
+    """
+    blank = blank_values(values)
+    parsed = pd.to_datetime(values.where(~blank), format="ISO8601", utc=utc, errors="coerce")
+    invalid = ~blank & parsed.isna()
+    if invalid.any():
+        raise ValueError(f"{column}: {int(invalid.sum())} values are not dates, e.g. {values[invalid].iloc[0]!r}.")
+    return parsed
+
+
+# Function to check that key columns identify each row
+def check_unique_key(df, key_columns, table):
+    """
+    Description:
+    - Key values must be present and unique.
+
+    Input arguments:
+        df (pandas.DataFrame): Table to check.
+        key_columns (list[str]): Key columns, e.g. ["service_request_id"].
+        table (str): Table name, used in errors.
+
+    Return:
+        None (raises ValueError if a key value is missing or repeated).
+    """
+    keys = df[key_columns]
+    if keys.isna().any().any() or keys.duplicated().any():
+        raise ValueError(f"{table}: {key_columns} must be present and unique.")
 
 
 # Function to save a table as Parquet

@@ -2,6 +2,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import run
 
@@ -27,6 +28,34 @@ def make_layout(root):
     yelp_files["business"].write_text('{"business_id": "b1"}\n', encoding="utf-8")
     yelp_files["review"].write_text('{"review_id": "r1"}\n', encoding="utf-8")
     return raw, processed, tables, file_311, yelp_files
+
+
+class TestLoadConfig(unittest.TestCase):
+    """The committed configuration files."""
+
+    def test_committed_config_is_valid(self):
+        """Committed files -> names for 3 tables, labels for 2 columns, rules for 3 tables (15 business columns)."""
+        config = run.load_config()
+        self.assertEqual(sorted(config["names"]), ["311", "yelp_business", "yelp_reviews"])
+        self.assertEqual(sorted(config["labels"]), ["service_name", "service_type"])
+        self.assertEqual(len(config["missing_rules"]["yelp_business"]), 15)
+
+
+class TestCheckParameters(unittest.TestCase):
+    """Validation of the run parameters."""
+
+    def test_committed_parameters_valid(self):
+        """Parameters as committed -> no error."""
+        run.check_parameters()
+
+    def test_invalid_parameters_rejected(self):
+        """Negative or NaN distance, zero chunk size, reversed bounds or an unknown time zone -> ValueError."""
+        cases = [("OUTSIDE_PHILADELPHIA_M", -1), ("MAX_DUPLICATE_SPREAD_M", float("nan")), ("REVIEW_CHUNK_SIZE", 0),
+                 ("SWAP_BOUNDS", {"lat": (40.1, 39.9), "lon": (-75.3, -74.9)}), ("LOCAL_TIMEZONE", "Mars/Base")]
+        for name, value in cases:
+            with patch(f"run.{name}", value):
+                with self.assertRaises(ValueError):
+                    run.check_parameters()
 
 
 class TestRunAcquisition(unittest.TestCase):

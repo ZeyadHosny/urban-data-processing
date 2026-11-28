@@ -1,0 +1,45 @@
+dataset,column,strategy,fill,reason
+311,object_id,drop_row,,Record identifier.
+311,service_request_id,drop_row,,Identifies each complaint in matching and counts.
+311,status,drop_row,,Describes the state of each request.
+311,status_notes,keep_missing,,Not used later; no column determines it.
+311,service_name,drop_row,,Complaint category used in normalization.
+311,service_code,keep_missing,,Not used later; the most frequent code belongs to other services.
+311,agency_responsible,keep_missing,,"Not used in enrichment, integration or analyses; a missing agency does not require removing the complaint."
+311,service_notice,keep_missing,,Not used later; no column determines it.
+311,requested_datetime,drop_row,,Request date used for the time coverage and same-day duplicates.
+311,updated_datetime,drop_row,,Describes the state of each request.
+311,expected_datetime,keep_missing,,Not used later; no column determines it.
+311,address,drop_row,,Readable location for checking matches.
+311,zip_code,drop_row,,ZIP analyses use the same rows as integration.
+311,media_url,keep_missing,,Not used later; no column determines it.
+311,latitude,drop_row,,Point used for geospatial matching.
+311,longitude,drop_row,,Point used for geospatial matching.
+311,subject,keep_missing,,Not used later; dropped automatically when empty in every row.
+311,closed_datetime,keep_missing,,Missing means the request is still open.
+311,gdb_geom_attr_data,keep_missing,,Not used later; dropped automatically when empty in every row.
+311,service_type,drop_row,,Complaint type used in matching and analyses.
+yelp_business,business_id,drop_row,,Identifies each business.
+yelp_business,name,drop_row,,Identifies each business.
+yelp_business,address,drop_row,,"Businesses without an address share map points more often, raising doubt about their points for 200 m matching."
+yelp_business,city,drop_row,,Part of the business location.
+yelp_business,state,drop_row,,Part of the business location.
+yelp_business,zip_code,drop_row,,Used for the study area and ZIP analyses.
+yelp_business,latitude,drop_row,,Point used for geospatial matching.
+yelp_business,longitude,drop_row,,Point used for geospatial matching.
+yelp_business,business_stars,drop_row,,Business metadata.
+yelp_business,review_count,drop_row,,Business metadata.
+yelp_business,is_open,drop_row,,Open or closed status.
+yelp_business,attributes,keep_missing,,Not used later; no column determines it.
+yelp_business,categories,drop_row,,All three matching methods compare the same businesses.
+yelp_business,hours,keep_missing,,Not used later; no column determines it.
+yelp_business,outside_philadelphia,drop_row,,A business that cannot be checked against the study area is removed.
+yelp_reviews,review_id,drop_row,,Identifies each review.
+yelp_reviews,user_id,drop_row,,Identifies the author of each review.
+yelp_reviews,business_id,drop_row,,Links each review to its business.
+yelp_reviews,review_stars,drop_row,,Review metadata.
+yelp_reviews,useful_count,drop_row,,Review metadata.
+yelp_reviews,funny_count,drop_row,,Review metadata.
+yelp_reviews,cool_count,drop_row,,Review metadata.
+yelp_reviews,text,drop_row,,Text used for the review keywords.
+yelp_reviews,review_datetime,drop_row,,Review date used for the time coverage.

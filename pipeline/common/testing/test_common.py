@@ -13,7 +13,8 @@ import pandas as pd
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from pipeline.common import (load_column_names, load_parquet, log_step, run_timed, save_parquet, save_plot,
+from pipeline.common import (blank_values, check_unique_key, load_column_names, load_parquet, log_step,
+                             parse_datetimes, parse_integers, run_timed, save_parquet, save_plot,
                              standardize_column_names, write_table)
 
 # Module of the common implementation, used only as a patch target (where its names are looked up).
@@ -258,6 +259,45 @@ class TestLogStep(unittest.TestCase):
         for step in ["first", "second", "third"]:
             log_step(log, "t", step, (1, 1), (1, 1))
         self.assertEqual([row["step"] for row in log], ["first", "second", "third"])
+
+
+class TestParsing(unittest.TestCase):
+    """Blank values, whole numbers, datetimes and key checks."""
+
+    def test_blank_values(self):
+        """"", spaces and missing -> blank; "0" and "a" -> not blank."""
+        self.assertEqual(blank_values(pd.Series(["", "  ", None, "0", "a"])).tolist(), [True, True, True, False, False])
+
+    def test_parse_integers(self):
+        """"7" and blank -> 7 and missing (Int64); "1.5" or "abc" -> ValueError naming the column."""
+        parsed = parse_integers(pd.Series(["7", ""]), "object_id")
+        self.assertEqual((str(parsed.dtype), parsed.iloc[0]), ("Int64", 7))
+        self.assertTrue(pd.isna(parsed.iloc[1]))
+        for bad in ["1.5", "abc", "9223372036854775808"]:
+            with self.assertRaisesRegex(ValueError, "object_id"):
+                parse_integers(pd.Series([bad]), "object_id")
+
+    def test_parse_integers_exact_and_spaces(self):
+        """A 2**53 + 1 ID next to a blank stays exact; " 12 " -> 12."""
+        parsed = parse_integers(pd.Series(["9007199254740993", "", " 12 "]), "service_request_id")
+        self.assertEqual((parsed.iloc[0], parsed.iloc[2]), (9007199254740993, 12))
+
+    def test_parse_datetimes(self):
+        """ISO text -> UTC or zone-free datetimes, blank -> missing; bad text -> ValueError naming the column."""
+        utc = parse_datetimes(pd.Series(["2025-01-01T05:00:00Z", ""]), "requested_datetime", utc=True)
+        self.assertEqual(str(utc.iloc[0].tz), "UTC")
+        self.assertTrue(pd.isna(utc.iloc[1]))
+        naive = parse_datetimes(pd.Series(["2020-01-01 10:00:00"]), "review_datetime", utc=False)
+        self.assertIsNone(naive.iloc[0].tz)
+        with self.assertRaisesRegex(ValueError, "requested_datetime"):
+            parse_datetimes(pd.Series(["not a date"]), "requested_datetime", utc=True)
+
+    def test_check_unique_key(self):
+        """Unique key -> no error; repeated or missing key -> ValueError."""
+        check_unique_key(pd.DataFrame({"id": [1, 2]}), ["id"], "t")
+        for ids in [[1, 1], [1, None]]:
+            with self.assertRaises(ValueError):
+                check_unique_key(pd.DataFrame({"id": pd.array(ids, dtype="Int64")}), ["id"], "t")
 
 
 class TestFiles(unittest.TestCase):
