@@ -1,9 +1,10 @@
 """
 Description:
-- Run the pipeline: python run.py
-- Implemented so far: Phase 1 (acquisition) and Phase 2 (cleaning and enrichment).
+- Run the pipeline: python run.py (all phases) or python run.py --from N (phase N and later).
+- Implemented so far: Phase 1 (acquisition), Phase 2 (cleaning and enrichment) and Phase 3 (integration).
 """
 
+import argparse
 import math
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -15,11 +16,13 @@ from pipeline.cleaning import (clean_coordinates, clean_zip, consistent_labels, 
                                dedupe_businesses, dedupe_reviews_exact, drop_dependent_reviews, filter_philadelphia,
                                flag_outside_philadelphia, handle_missing, load_fixed_labels, load_missing_rules,
                                read_reviews_for, remap_reviews, time_coverage)
-from pipeline.common import (check_unique_key, clear_stem_cache, load_column_names, log_step, parse_datetimes,
-                             parse_integers, run_timed, save_parquet, standardize_column_names, to_json_text,
-                             write_table)
+from pipeline.common import (check_references, check_unique_key, clear_stem_cache, load_column_names, load_parquet,
+                             log_step, parse_datetimes, parse_integers, run_timed, save_parquet,
+                             standardize_column_names, to_json_text, write_table)
 from pipeline.enrichment import (category_groups, category_labels, normalize_categories, review_keywords,
                                  summarize_complaints)
+from pipeline.integration import (compare_strategies, fit_label_vectorizer, integrate_complaints, match_types,
+                                  match_within, radius_evidence, rank_candidates)
 
 ROOT = Path(__file__).resolve().parent
 RAW = ROOT / "data" / "raw"
@@ -40,17 +43,27 @@ LOCAL_TIMEZONE = "America/New_York"
 REVIEW_CHUNK_SIZE = 100_000
 MIN_DF = 5
 TOP_KEYWORDS = 10
+RADIUS_M = 200
+EVIDENCE_RADII_M = (25, 50, 100, 150, 200)
+SIMILARITY_TIE_TOLERANCE = 1e-12
+MATCH_BATCH_SIZE = 20_000
 MEMORY_SAMPLE_SECONDS = 0.1
 
+PHASES = (1, 2, 3)
 DATETIME_COLUMNS_311 = ("requested_datetime", "updated_datetime", "expected_datetime", "closed_datetime")
+STEP_COUNT_COLUMNS = ["table", "step", "rows_before", "rows_after", "cols_before", "cols_after"]
+PHASE2_TABLES = ("311", "yelp_business", "yelp_reviews", "review_keywords")
+PHASE3_TABLES = ("strategy_a_links", "strategy_b_mapping", "strategy_c_links", "radius_evidence",
+                 "complaints_integrated")
 
 
 # Function to check the run parameters
 def check_parameters():
     """
     Description:
-    - Distances and the sampling interval are positive finite numbers, the chunk size and keyword settings
-      positive integers, the swap bounds increasing valid coordinates and the time zone a known name.
+    - Distances and the sampling interval are positive finite numbers, the chunk size, keyword settings and batch
+      size positive integers, the swap bounds increasing valid coordinates and the time zone a known name.
+    - Each evidence radius is positive and not above RADIUS_M; the tie tolerance is finite and not negative.
 
     Input arguments:
         None.
@@ -59,15 +72,24 @@ def check_parameters():
         None (raises ValueError naming the first invalid parameter).
     """
     # Distances and the sampling interval: positive finite numbers
-    for name in ("OUTSIDE_PHILADELPHIA_M", "MAX_DUPLICATE_SPREAD_M", "MEMORY_SAMPLE_SECONDS"):
+    for name in ("OUTSIDE_PHILADELPHIA_M", "MAX_DUPLICATE_SPREAD_M", "RADIUS_M", "MEMORY_SAMPLE_SECONDS"):
         value = globals()[name]
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not (math.isfinite(value) and value > 0):
             raise ValueError(f"{name} must be a positive finite number, got {value!r}.")
     # Chunk size and keyword settings: positive integers
-    for name in ("REVIEW_CHUNK_SIZE", "MIN_DF", "TOP_KEYWORDS"):
+    for name in ("REVIEW_CHUNK_SIZE", "MIN_DF", "TOP_KEYWORDS", "MATCH_BATCH_SIZE"):
         value = globals()[name]
         if isinstance(value, bool) or not isinstance(value, int) or value < 1:
             raise ValueError(f"{name} must be a positive integer, got {value!r}.")
+    # Evidence radii: positive and covered by the Strategy A links
+    numbers = all(isinstance(value, (int, float)) and not isinstance(value, bool) for value in EVIDENCE_RADII_M)
+    if not (EVIDENCE_RADII_M and numbers and all(0 < value <= RADIUS_M for value in EVIDENCE_RADII_M)):
+        raise ValueError(f"EVIDENCE_RADII_M must be positive values up to RADIUS_M ({RADIUS_M}).")
+    # Tie tolerance: a finite number of at least 0
+    tolerance = SIMILARITY_TIE_TOLERANCE
+    numeric = isinstance(tolerance, (int, float)) and not isinstance(tolerance, bool)
+    if not (numeric and math.isfinite(tolerance) and tolerance >= 0):
+        raise ValueError(f"SIMILARITY_TIE_TOLERANCE must be a finite number >= 0, got {tolerance!r}.")
     # Swap bounds: two increasing valid values per axis
     for axis, limit in (("lat", 90), ("lon", 180)):
         bounds = SWAP_BOUNDS.get(axis, ())
@@ -309,8 +331,7 @@ def run_loading_and_cleaning(config, log, processed, tables):
     # Check the keys and review links before saving
     check_unique_key(requests, ["service_request_id"], "requests_clean")
     check_unique_key(reviews, ["review_id"], "reviews_clean")
-    if not reviews["business_id"].isin(business["business_id"]).all():
-        raise ValueError("reviews_clean: business_id values missing from the cleaned businesses.")
+    check_references(reviews["business_id"], business["business_id"], "reviews_clean", "business_id")
     # Save the cleaned requests and reviews
     save_parquet(requests, processed / "requests_clean.parquet")
     save_parquet(reviews, processed / "reviews_clean.parquet")
@@ -363,8 +384,7 @@ def run_review_text(reviews, business, log, processed):
     log_step(log, "review_keywords", "derive review-text feature", reviews, keywords)
     # Check the keys before saving
     check_unique_key(keywords, ["business_id"], "review_keywords")
-    if not keywords["business_id"].isin(business["business_id"]).all():
-        raise ValueError("review_keywords: business_id values missing from the cleaned businesses.")
+    check_references(keywords["business_id"], business["business_id"], "review_keywords", "business_id")
     # Save the keywords
     save_parquet(keywords, processed / "review_keywords.parquet")
     # Report the businesses with at least one keyword
@@ -426,37 +446,302 @@ def run_business_categories(business, log, processed, tables):
     return enriched
 
 
-# Function to run the full pipeline
-def main():
+# Function to load the Phase 3 inputs
+def run_integration_shared(processed):
     """
     Description:
-    - Validate the configuration, run every implemented phase in order and print the runtime and peak memory of
-      each stage and the step counts.
-    - runtime.csv is written once all its stages are implemented.
+    - Load the cleaned requests and the enriched businesses saved by Phase 2.
 
     Input arguments:
-        None.
+        processed (Path): Processed data folder.
+
+    Return:
+        tuple: (requests, businesses).
+    """
+    return (load_parquet(processed / "requests_clean.parquet"),
+            load_parquet(processed / "businesses_enriched.parquet"))
+
+
+# Function to run Strategy A
+def run_strategy_a(requests, businesses, log, processed):
+    """
+    Description:
+    - Link every complaint to every business within RADIUS_M and save the links.
+
+    Input arguments:
+        requests (pandas.DataFrame): Cleaned 311 requests.
+        businesses (pandas.DataFrame): Enriched businesses.
+        log (list): Phase 3 step counts; one row is appended.
+        processed (Path): Processed data folder.
+
+    Return:
+        pandas.DataFrame: Strategy A links (raises ValueError if a key is repeated or unknown).
+    """
+    # Link every complaint to every business within the radius
+    links = match_within(requests, businesses, RADIUS_M, MATCH_BATCH_SIZE)
+    log_step(log, "strategy_a_links", "strategy A: businesses within radius", requests, links)
+    # Check the keys and references before saving
+    check_unique_key(links, ["service_request_id", "business_id"], "strategy_a_links")
+    check_references(links["service_request_id"], requests["service_request_id"], "strategy_a_links",
+                     "service_request_id")
+    check_references(links["business_id"], businesses["business_id"], "strategy_a_links", "business_id")
+    save_parquet(links, processed / "strategy_a_links.parquet")
+    print(f"Wrote strategy_a_links.parquet: {len(links):,} links, "
+          f"{links['service_request_id'].nunique():,} complaints matched")
+    return links
+
+
+# Function to run Strategy B
+def run_strategy_b(requests, businesses, log, processed):
+    """
+    Description:
+    - Fit the TF-IDF vectorizer on the complaint types and category labels, match each type to its best labels and
+      save the mapping.
+
+    Input arguments:
+        requests (pandas.DataFrame): Cleaned 311 requests.
+        businesses (pandas.DataFrame): Enriched businesses.
+        log (list): Phase 3 step counts; one row is appended.
+        processed (Path): Processed data folder.
+
+    Return:
+        tuple: (fitted vectorizer, mapping) (raises ValueError if a key is repeated or a type is unknown).
+    """
+    # Distinct complaint types and category labels, in order of first appearance
+    types = list(pd.unique(requests["service_type"]))
+    labels = list(dict.fromkeys(label for value in businesses["categories"] for label in category_labels(value)))
+    # Fit TF-IDF once, then keep the best positive labels of each type
+    vectorizer = fit_label_vectorizer(types, labels)
+    mapping = match_types(vectorizer, types, labels, SIMILARITY_TIE_TOLERANCE)
+    log_step(log, "strategy_b_mapping", "strategy B: complaint types to category labels", (len(types), 1), mapping)
+    # Check the keys and types before saving
+    check_unique_key(mapping, ["service_type", "category_label"], "strategy_b_mapping")
+    check_references(mapping["service_type"], requests["service_type"], "strategy_b_mapping", "service_type")
+    save_parquet(mapping, processed / "strategy_b_mapping.parquet")
+    print(f"Wrote strategy_b_mapping.parquet: {mapping['service_type'].nunique()} of {len(types)} types matched")
+    return vectorizer, mapping
+
+
+# Function to run Strategy C
+def run_strategy_c(a_links, requests, businesses, vectorizer, log, processed):
+    """
+    Description:
+    - Rank the Strategy A candidates of each complaint by category similarity and save the ranked links.
+
+    Input arguments:
+        a_links (pandas.DataFrame): Strategy A links.
+        requests (pandas.DataFrame): Cleaned 311 requests.
+        businesses (pandas.DataFrame): Enriched businesses.
+        vectorizer (TfidfVectorizer): The fitted Strategy B vectorizer.
+        log (list): Phase 3 step counts; one row is appended.
+        processed (Path): Processed data folder.
+
+    Return:
+        pandas.DataFrame: Strategy C links (raises ValueError if a key, reference, score or rank is invalid).
+    """
+    # Score and rank the Strategy A candidates by category similarity
+    links = rank_candidates(a_links, requests, businesses, vectorizer)
+    log_step(log, "strategy_c_links", "strategy C: nearby businesses ranked by similarity", a_links, links)
+    # Check the keys, references, scores, ranks and Strategy A pairs before saving
+    check_unique_key(links, ["service_request_id", "business_id"], "strategy_c_links")
+    check_unique_key(links, ["service_request_id", "candidate_rank"], "strategy_c_links")
+    check_references(links["service_request_id"], requests["service_request_id"], "strategy_c_links",
+                     "service_request_id")
+    check_references(links["business_id"], businesses["business_id"], "strategy_c_links", "business_id")
+    check_candidates(links, a_links)
+    save_parquet(links, processed / "strategy_c_links.parquet")
+    print(f"Wrote strategy_c_links.parquet: {len(links):,} links, "
+          f"{links['service_request_id'].nunique():,} complaints matched")
+    return links
+
+
+# Function to check the Strategy C links against Strategy A
+def check_candidates(links, a_links):
+    """
+    Description:
+    - Every link is a Strategy A pair with a positive score, and the ranks of each complaint are exactly 1, 2, ..., n.
+
+    Input arguments:
+        links (pandas.DataFrame): Strategy C links.
+        a_links (pandas.DataFrame): Strategy A links.
+
+    Return:
+        None (raises ValueError otherwise).
+    """
+    keys = ["service_request_id", "business_id"]
+    # Each link must be a Strategy A pair
+    in_a = pd.MultiIndex.from_frame(links[keys]).isin(pd.MultiIndex.from_frame(a_links[keys]))
+    # Sorted ranks of each complaint must equal 1, 2, ..., n
+    ordered = links.sort_values(["service_request_id", "candidate_rank"], kind="stable")
+    expected = ordered.groupby("service_request_id").cumcount().to_numpy() + 1
+    consecutive = bool((ordered["candidate_rank"].to_numpy() == expected).all())
+    if not (in_a.all() and (links["cosine"] > 0).all() and consecutive):
+        raise ValueError("strategy_c_links: links must be Strategy A pairs with a positive score and ranks 1..n.")
+
+
+# Function to replace the Phase 3 rows of the step counts
+def update_step_counts(path, rows):
+    """
+    Description:
+    - Keep the existing rows of other phases in their order, drop earlier Phase 3 rows and append the new ones.
+
+    Input arguments:
+        path (Path): step_counts.csv written by Phase 2.
+        rows (list): Phase 3 step-count rows.
 
     Return:
         None.
     """
-    # Check the parameters and configuration files
+    # Keep the other phases' rows, then append the new Phase 3 rows
+    counts = pd.read_csv(path)
+    kept = counts[~counts["table"].isin(PHASE3_TABLES)]
+    write_table(pd.concat([kept, pd.DataFrame(rows, columns=STEP_COUNT_COLUMNS)], ignore_index=True), path)
+
+
+# Function to write the Phase 3 results
+def run_integration_results(requests, businesses, a_links, b_mapping, c_links, log, processed, tables):
+    """
+    Description:
+    - Write the radius evidence, the integrated complaints and the strategy comparison; add the Phase 3 rows to
+      step_counts.csv.
+
+    Input arguments:
+        requests (pandas.DataFrame): Cleaned 311 requests.
+        businesses (pandas.DataFrame): Enriched businesses.
+        a_links (pandas.DataFrame): Strategy A links.
+        b_mapping (pandas.DataFrame): Strategy B mapping.
+        c_links (pandas.DataFrame): Strategy C links.
+        log (list): Phase 3 step counts; two rows are appended.
+        processed (Path): Processed data folder.
+        tables (Path): Result table folder.
+
+    Return:
+        None (raises ValueError if the integrated table does not hold every complaint once, in order, or a flag
+            differs from its count).
+    """
+    # Same-address distances and Strategy A coverage per radius
+    evidence, totals = radius_evidence(requests, businesses, a_links, EVIDENCE_RADII_M)
+    log_step(log, "radius_evidence", "radius evidence", a_links, evidence)
+    write_table(evidence, tables / "radius_evidence.csv")
+    print(f"Radius evidence: {totals['pairs']:,} same-address pairs on {totals['addresses']:,} addresses")
+
+    # Add the match flags and counts of each strategy to every complaint
+    integrated = integrate_complaints(requests, a_links, b_mapping, c_links)
+    log_step(log, "complaints_integrated", "integrate complaints", requests, integrated)
+    # Every cleaned complaint once, in order, with each flag equal to count > 0
+    check_unique_key(integrated, ["service_request_id"], "complaints_integrated")
+    counts = {"a": "a_business_count", "b": "b_label_count", "c": "c_candidate_count"}
+    flags_match = all((integrated[f"is_matched_{name}"] == (integrated[count] > 0)).all()
+                      for name, count in counts.items())
+    if not (integrated["service_request_id"].equals(requests["service_request_id"]) and flags_match):
+        raise ValueError("complaints_integrated: complaints changed or reordered, or flags differ from counts.")
+    save_parquet(integrated, processed / "complaints_integrated.parquet")
+    write_table(compare_strategies(integrated, a_links, b_mapping, c_links, RADIUS_M),
+                tables / "strategy_comparison.csv")
+    update_step_counts(tables / "step_counts.csv", log)
+    print("Wrote radius_evidence.csv, complaints_integrated.parquet, strategy_comparison.csv, step_counts.csv")
+
+
+# Function to read the starting phase from the command line
+def parse_start(argv=None):
+    """
+    Description:
+    - --from N runs phase N and every later phase; without it, all phases run.
+
+    Input arguments:
+        argv (list[str]): Command-line arguments, e.g. ["--from", "3"]; None reads sys.argv.
+
+    Return:
+        int: the starting phase (exits with an error message for any other value).
+    """
+    parser = argparse.ArgumentParser(description="Run the pipeline from the given phase.")
+    parser.add_argument("--from", dest="start", type=int, default=1, choices=PHASES,
+                        help="first phase to run (default 1: all phases)")
+    return parser.parse_args(argv).start
+
+
+# Function to check the inputs of the starting phase
+def check_prerequisites(start):
+    """
+    Description:
+    - Phases 1 and 2 need the raw files; Phase 3 needs the cleaned requests, the enriched businesses and a
+      readable step_counts.csv with rows of every Phase 2 table and no repeated step. Nothing is written.
+
+    Input arguments:
+        start (int): Starting phase.
+
+    Return:
+        None (raises FileNotFoundError or ValueError naming the phase to rerun).
+    """
+    # Raw files and folders for a run from Phase 1 or 2
+    if start <= 2:
+        check_layout(RAW, PROCESSED, [FILE_311, *YELP_FILES.values()])
+        return
+    # Phase 2 outputs for a run from Phase 3
+    missing = [path.name for path in (PROCESSED / "requests_clean.parquet", PROCESSED / "businesses_enriched.parquet",
+                                      TABLES / "step_counts.csv") if not path.is_file()]
+    if missing:
+        raise FileNotFoundError(f"Phase 2 outputs missing {missing}: run python run.py --from 2 first.")
+    try:
+        counts = pd.read_csv(TABLES / "step_counts.csv")
+    except (pd.errors.EmptyDataError, pd.errors.ParserError, UnicodeDecodeError) as error:
+        raise ValueError("step_counts.csv is unreadable: run python run.py --from 2 first.") from error
+    # The six columns, rows of every Phase 2 table and no repeated step
+    complete = (list(counts.columns) == STEP_COUNT_COLUMNS and set(PHASE2_TABLES) <= set(counts["table"])
+                and not counts.duplicated(["table", "step"]).any())
+    if not complete:
+        raise ValueError("step_counts.csv lacks the Phase 2 rows: run python run.py --from 2 first.")
+
+
+# Function to run the pipeline
+def main(argv=None):
+    """
+    Description:
+    - Read the starting phase, validate the configuration and the inputs of that phase, run it and every later
+      phase, and print the step counts and the runtime and peak memory of each stage.
+    - runtime.csv is written once all its stages are implemented.
+
+    Input arguments:
+        argv (list[str]): Command-line arguments; None reads sys.argv.
+
+    Return:
+        None.
+    """
+    start = parse_start(argv)
+    # Check the parameters, configuration files and phase inputs before any write
     config = load_config()
-    runtime, log = [], []
-    # Phase 1: acquisition
-    run_timed("acquisition", runtime, MEMORY_SAMPLE_SECONDS, run_acquisition, RAW, PROCESSED, TABLES, FILE_311,
-              YELP_FILES)
-    # Phase 2: cleaning, then the three enrichment stages
-    requests, business, reviews = run_timed("loading_and_cleaning", runtime, MEMORY_SAMPLE_SECONDS,
-                                            run_loading_and_cleaning, config, log, PROCESSED, TABLES)
-    run_timed("complaint_text", runtime, MEMORY_SAMPLE_SECONDS, run_complaint_text, requests, log, TABLES)
-    run_timed("review_text", runtime, MEMORY_SAMPLE_SECONDS, run_review_text, reviews, business, log, PROCESSED)
-    # Release the reviews once the keywords are saved
-    del reviews
-    run_timed("business_categories", runtime, MEMORY_SAMPLE_SECONDS, run_business_categories, business, log,
-              PROCESSED, TABLES)
+    check_prerequisites(start)
+    runtime, log, phase3_log = [], [], []
+    if start <= 1:
+        # Phase 1: acquisition
+        run_timed("acquisition", runtime, MEMORY_SAMPLE_SECONDS, run_acquisition, RAW, PROCESSED, TABLES, FILE_311,
+                  YELP_FILES)
+    if start <= 2:
+        # Phase 2: cleaning, then the three enrichment stages
+        requests, business, reviews = run_timed("loading_and_cleaning", runtime, MEMORY_SAMPLE_SECONDS,
+                                                run_loading_and_cleaning, config, log, PROCESSED, TABLES)
+        run_timed("complaint_text", runtime, MEMORY_SAMPLE_SECONDS, run_complaint_text, requests, log, TABLES)
+        run_timed("review_text", runtime, MEMORY_SAMPLE_SECONDS, run_review_text, reviews, business, log,
+                  PROCESSED)
+        # Release the reviews once the keywords are saved
+        del reviews
+        run_timed("business_categories", runtime, MEMORY_SAMPLE_SECONDS, run_business_categories, business, log,
+                  PROCESSED, TABLES)
+        # Release the Phase 2 tables; Phase 3 reads the saved files
+        del requests, business
+    # Phase 3: integration
+    requests, businesses = run_timed("integration_shared", runtime, MEMORY_SAMPLE_SECONDS, run_integration_shared,
+                                     PROCESSED)
+    a_links = run_timed("strategy_a", runtime, MEMORY_SAMPLE_SECONDS, run_strategy_a, requests, businesses,
+                        phase3_log, PROCESSED)
+    vectorizer, b_mapping = run_timed("strategy_b", runtime, MEMORY_SAMPLE_SECONDS, run_strategy_b, requests,
+                                      businesses, phase3_log, PROCESSED)
+    c_links = run_timed("strategy_c", runtime, MEMORY_SAMPLE_SECONDS, run_strategy_c, a_links, requests, businesses,
+                        vectorizer, phase3_log, PROCESSED)
+    run_timed("integration_results", runtime, MEMORY_SAMPLE_SECONDS, run_integration_results, requests, businesses,
+              a_links, b_mapping, c_links, phase3_log, PROCESSED, TABLES)
     # Print the step counts, runtimes and peak memory
-    print(pd.DataFrame(log).to_string(index=False))
+    print(pd.DataFrame(log + phase3_log, columns=STEP_COUNT_COLUMNS).to_string(index=False))
     for row in runtime:
         print(f"{row['stage']}: {row['runtime_seconds']} s, peak memory {row['peak_memory_mb']} MB")
 

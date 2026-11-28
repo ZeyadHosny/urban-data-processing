@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from pipeline.common import EARTH_RADIUS_M, build_tree, nearest_distance_m, pairs_within
+from pipeline.common import EARTH_RADIUS_M, build_tree, haversine_m, nearest_distance_m, pairs_within
 
 METRES_PER_DEGREE = EARTH_RADIUS_M * math.pi / 180
 TREE_LAT = [40.0, 39.95, 39.95005, 39.9501]
@@ -32,6 +32,21 @@ class TestNearestDistance(unittest.TestCase):
         """Two latitudes, one longitude -> ValueError."""
         with self.assertRaises(ValueError):
             build_tree([0.0, 1.0], [0.0])
+
+
+class TestHaversine(unittest.TestCase):
+    """Distance between paired points."""
+
+    def test_paired_distances(self):
+        """1 degree on a meridian and the same point -> R * pi / 180 metres and 0 metres."""
+        distance = haversine_m([0.0, 39.95], [0.0, -75.16], [1.0, 39.95], [0.0, -75.16])
+        self.assertAlmostEqual(distance[0], METRES_PER_DEGREE, places=6)
+        self.assertEqual(distance[1], 0.0)
+
+    def test_lengths_must_match(self):
+        """Two first points, one second point -> ValueError."""
+        with self.assertRaises(ValueError):
+            haversine_m([0.0, 1.0], [0.0, 0.0], [0.0], [0.0])
 
 
 class TestPairsWithin(unittest.TestCase):

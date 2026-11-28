@@ -13,8 +13,8 @@ import pandas as pd
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from pipeline.common import (blank_values, check_unique_key, load_column_names, load_parquet, log_step,
-                             parse_datetimes, parse_integers, run_timed, save_parquet, save_plot,
+from pipeline.common import (blank_values, check_references, check_unique_key, load_column_names, load_parquet,
+                             log_step, parse_datetimes, parse_integers, run_timed, save_parquet, save_plot,
                              standardize_column_names, to_json_text, write_table)
 
 # Module of the common implementation, used only as a patch target (where its names are looked up).
@@ -262,7 +262,7 @@ class TestLogStep(unittest.TestCase):
 
 
 class TestParsing(unittest.TestCase):
-    """Blank values, whole numbers, datetimes, key checks and JSON text."""
+    """Blank values, whole numbers, datetimes, key and reference checks and JSON text."""
 
     def test_blank_values(self):
         """"", spaces and missing -> blank; "0" and "a" -> not blank."""
@@ -298,6 +298,12 @@ class TestParsing(unittest.TestCase):
         for ids in [[1, 1], [1, None]]:
             with self.assertRaises(ValueError):
                 check_unique_key(pd.DataFrame({"id": pd.array(ids, dtype="Int64")}), ["id"], "t")
+
+    def test_check_references(self):
+        """Values all among the keys -> no error; an unknown value -> ValueError naming the table and column."""
+        check_references(pd.Series(["b1", "b1"]), pd.Series(["b1", "b2"]), "links", "business_id")
+        with self.assertRaisesRegex(ValueError, "links: business_id"):
+            check_references(pd.Series(["b1", "b3"]), pd.Series(["b1", "b2"]), "links", "business_id")
 
     def test_to_json_text(self):
         """Dicts -> JSON text as stored, index kept; missing stays missing; input unchanged; text -> TypeError."""

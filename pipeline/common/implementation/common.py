@@ -201,6 +201,26 @@ def check_unique_key(df, key_columns, table):
         raise ValueError(f"{table}: {key_columns} must be present and unique.")
 
 
+# Function to check that values refer to existing keys
+def check_references(values, valid, table, column):
+    """
+    Description:
+    - Every value must be one of the valid keys.
+
+    Input arguments:
+        values (pandas.Series): Values to check, e.g. the business_id of each link.
+        valid (pandas.Series): Existing keys, e.g. the business_id of the cleaned businesses.
+        table (str): Table name, used in errors.
+        column (str): Column name, used in errors.
+
+    Return:
+        None (raises ValueError if a value is not a valid key).
+    """
+    # Stop if any value has no matching key
+    if not values.isin(valid).all():
+        raise ValueError(f"{table}: {column} values missing from the cleaned tables.")
+
+
 # Function to store nested values as JSON text
 def to_json_text(values, column):
     """

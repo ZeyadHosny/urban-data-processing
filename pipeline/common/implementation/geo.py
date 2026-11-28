@@ -31,6 +31,31 @@ def to_radians(lat, lon):
     return np.radians(np.column_stack([lat, lon]))
 
 
+# Function to measure the distance between paired points
+def haversine_m(lat1, lon1, lat2, lon2):
+    """
+    Description:
+    - Haversine distance between point i of the first set and point i of the second set.
+
+    Input arguments:
+        lat1 (array-like): Latitudes of the first points in degrees.
+        lon1 (array-like): Longitudes of the first points in degrees.
+        lat2 (array-like): Latitudes of the second points in degrees, same length.
+        lon2 (array-like): Longitudes of the second points in degrees, same length.
+
+    Return:
+        numpy.ndarray: distance in metres per pair (raises ValueError if the lengths differ).
+    """
+    first, second = to_radians(lat1, lon1), to_radians(lat2, lon2)
+    # Stop if the two point sets differ in length
+    if first.shape != second.shape:
+        raise ValueError(f"Point sets differ in length: {first.shape} vs {second.shape}.")
+    # Haversine formula on the sphere of radius EARTH_RADIUS_M
+    half = np.sin((second - first) / 2) ** 2
+    angle = half[:, 0] + np.cos(first[:, 0]) * np.cos(second[:, 0]) * half[:, 1]
+    return 2 * EARTH_RADIUS_M * np.arcsin(np.sqrt(angle))
+
+
 # Function to build a search tree over points
 def build_tree(lat, lon):
     """

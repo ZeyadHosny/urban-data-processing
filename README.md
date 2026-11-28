@@ -2,8 +2,7 @@
 
 Python pipeline that cleans, enriches and integrates Philadelphia 311 service requests (2025) with the Yelp Open Dataset.
 
-**Status:** Phase 1 (acquisition) and Phase 2 (cleaning and enrichment) are implemented; integration and analysis
-are in progress.
+**Status:** Phases 1-3 (acquisition, cleaning and enrichment, integration) are implemented; analysis is in progress.
 
 ## Data
 
@@ -29,11 +28,11 @@ pip install -r requirements.txt
 
 ## Run
 
-`python run.py` runs the implemented phases; `--from N` is planned.
+`python run.py` runs the implemented phases; `--from N` (2 or 3 so far) reruns phase N and the later phases.
 
 ```bash
 python run.py                     # full pipeline
-python run.py --from N            # rerun from phase N (2, 3 or 4)
+python run.py --from N            # rerun from phase N (2 or 3; 3 needs the saved Phase 2 outputs)
 python -m pytest                  # tests
 ```
 
