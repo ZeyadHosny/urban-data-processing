@@ -1,0 +1,44 @@
+dataset,original_name,standard_name,rule
+311,objectid,object_id,words joined by _; ID ends in _id
+311,service_request_id,service_request_id,unchanged
+311,status,status,unchanged
+311,status_notes,status_notes,unchanged
+311,service_name,service_name,unchanged
+311,service_code,service_code,unchanged
+311,agency_responsible,agency_responsible,unchanged
+311,service_notice,service_notice,unchanged
+311,requested_datetime,requested_datetime,unchanged
+311,updated_datetime,updated_datetime,unchanged
+311,expected_datetime,expected_datetime,unchanged
+311,address,address,unchanged
+311,zipcode,zip_code,words joined by _; same name in both datasets
+311,media_url,media_url,unchanged
+311,lat,latitude,same name in both datasets
+311,lon,longitude,same name in both datasets
+311,subject,subject,unchanged
+311,closed_datetime,closed_datetime,unchanged
+311,gdb_geomattr_data,gdb_geom_attr_data,words joined by _
+311,service_type,service_type,unchanged
+yelp_business,business_id,business_id,unchanged
+yelp_business,name,name,unchanged
+yelp_business,address,address,unchanged
+yelp_business,city,city,unchanged
+yelp_business,state,state,unchanged
+yelp_business,postal_code,zip_code,same name in both datasets
+yelp_business,latitude,latitude,unchanged
+yelp_business,longitude,longitude,unchanged
+yelp_business,stars,business_stars,names what the stars rate
+yelp_business,review_count,review_count,unchanged
+yelp_business,is_open,is_open,unchanged
+yelp_business,attributes,attributes,unchanged
+yelp_business,categories,categories,unchanged
+yelp_business,hours,hours,unchanged
+yelp_reviews,review_id,review_id,unchanged
+yelp_reviews,user_id,user_id,unchanged
+yelp_reviews,business_id,business_id,unchanged
+yelp_reviews,stars,review_stars,names what the stars rate
+yelp_reviews,useful,useful_count,count ends in _count
+yelp_reviews,funny,funny_count,count ends in _count
+yelp_reviews,cool,cool_count,count ends in _count
+yelp_reviews,text,text,unchanged
+yelp_reviews,date,review_datetime,date-time ends in _datetime

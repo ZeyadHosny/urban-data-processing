@@ -1,0 +1,247 @@
+"""
+Description:
+- Shared helpers: column names, step counts, file input and output, stage timing and memory.
+"""
+
+import math
+import re
+import threading
+from pathlib import Path
+from time import perf_counter
+
+import pandas as pd
+import psutil
+
+COLUMN_NAME_FIELDS = ("dataset", "original_name", "standard_name", "rule")
+STANDARD_NAME_PATTERN = re.compile(r"[a-z0-9]+(_[a-z0-9]+)*")
+BYTES_PER_MB = 1_000_000
+
+
+# Function to read the column-name mapping
+def load_column_names(path):
+    """
+    Description:
+    - Read the mapping file and group it by dataset.
+    - Standard names must be lowercase ASCII words joined by "_".
+
+    Input arguments:
+        path (str or Path): CSV with columns dataset, original_name, standard_name, rule.
+
+    Return:
+        dict: {dataset: {original_name: standard_name}} (raises ValueError on a missing column, a blank value,
+            a duplicate original or standard name within a dataset, or an invalid standard name).
+    """
+    table = pd.read_csv(path, dtype=str, keep_default_na=False)
+    missing_fields = [field for field in COLUMN_NAME_FIELDS if field not in table.columns]
+    if missing_fields:
+        raise ValueError(f"{path}: missing columns {missing_fields}.")
+
+    names = {}
+    for line, row in enumerate(table.itertuples(index=False), start=2):
+        if not all(value.strip() for value in (row.dataset, row.original_name, row.standard_name)):
+            raise ValueError(f"{path}, line {line}: blank dataset, original_name or standard_name.")
+        if not STANDARD_NAME_PATTERN.fullmatch(row.standard_name):
+            raise ValueError(f"{path}, line {line}: invalid standard name {row.standard_name!r}.")
+        dataset_names = names.setdefault(row.dataset, {})
+        if row.original_name in dataset_names:
+            raise ValueError(f"{path}, line {line}: {row.original_name!r} listed twice for {row.dataset}.")
+        if row.standard_name in dataset_names.values():
+            raise ValueError(f"{path}, line {line}: {row.standard_name!r} used twice for {row.dataset}.")
+        dataset_names[row.original_name] = row.standard_name
+    return names
+
+
+# Function to rename the columns of a table
+def standardize_column_names(df, names):
+    """
+    Description:
+    - Rename every column as listed; values, dtypes, index and column order stay the same.
+
+    Input arguments:
+        df (pandas.DataFrame): Table as read from its source file.
+        names (dict): {original_name: standard_name} for this table, from load_column_names.
+
+    Return:
+        pandas.DataFrame: renamed table (raises ValueError naming the columns if a column is duplicated,
+            not listed, listed but absent, or would share its new name with another column).
+    """
+    columns = list(df.columns)
+    targets = [names[column] for column in columns if column in names]
+    problems = {
+        "duplicate columns": sorted({column for column in columns if columns.count(column) > 1}),
+        "columns not listed": [column for column in columns if column not in names],
+        "listed columns absent": [column for column in names if column not in columns],
+        "duplicate new names": sorted({target for target in targets if targets.count(target) > 1}),
+    }
+    for problem, found in problems.items():
+        if found:
+            raise ValueError(f"Column names: {problem}: {found}.")
+    return df.set_axis([names[column] for column in columns], axis=1)
+
+
+# Function to record the row and column counts of one step
+def log_step(log, table, step, before, after):
+    """
+    Description:
+    - Append one row with the counts before and after a step; steps that change nothing are logged too.
+
+    Input arguments:
+        log (list): Count rows collected so far; one dict is appended.
+        table (str): Table name, e.g. "311".
+        step (str): Step name, e.g. "scope filter".
+        before (pandas.DataFrame or tuple): Table before the step, or its (rows, columns).
+        after (pandas.DataFrame or tuple): Table after the step, or its (rows, columns).
+
+    Return:
+        pandas.DataFrame or tuple: after, unchanged.
+    """
+    rows_before, cols_before = before.shape if isinstance(before, pd.DataFrame) else before
+    rows_after, cols_after = after.shape if isinstance(after, pd.DataFrame) else after
+    log.append({"table": table, "step": step, "rows_before": int(rows_before), "rows_after": int(rows_after),
+                "cols_before": int(cols_before), "cols_after": int(cols_after)})
+    return after
+
+
+# Function to save a table as Parquet
+def save_parquet(df, path):
+    """
+    Description:
+    - Write the table with pyarrow, creating the folder if needed; the index is not stored.
+
+    Input arguments:
+        df (pandas.DataFrame): Table to save.
+        path (str or Path): Target file, e.g. data/processed/requests_clean.parquet.
+
+    Return:
+        None.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(path, engine="pyarrow", index=False)
+
+
+# Function to read a table saved by an earlier phase
+def load_parquet(path):
+    """
+    Description:
+    - Read a Parquet file written by save_parquet.
+
+    Input arguments:
+        path (str or Path): File to read.
+
+    Return:
+        pandas.DataFrame: the saved table (raises FileNotFoundError if the file is missing; other errors unchanged).
+    """
+    try:
+        return pd.read_parquet(path, engine="pyarrow")
+    except FileNotFoundError as error:
+        raise FileNotFoundError(f"{path} not found: run the earlier phases first.") from error
+
+
+# Function to write a result table
+def write_table(df, path):
+    """
+    Description:
+    - Write the table as UTF-8 CSV without the index, creating the folder if needed.
+
+    Input arguments:
+        df (pandas.DataFrame): Table to write.
+        path (str or Path): Target file, e.g. results/tables/step_counts.csv.
+
+    Return:
+        None.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(path, index=False, encoding="utf-8")
+
+
+# Function to save a figure
+def save_plot(fig, path):
+    """
+    Description:
+    - Save the figure, creating the folder if needed; the format follows the file extension.
+
+    Input arguments:
+        fig (matplotlib.figure.Figure): Figure to save.
+        path (str or Path): Target file, e.g. results/plots/zip_hotspots.png.
+
+    Return:
+        None.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path)
+
+
+# Function to read the memory in use by this process
+def process_memory_bytes():
+    """
+    Description:
+    - Resident set size of the current Python process.
+
+    Input arguments:
+        None.
+
+    Return:
+        int: memory in bytes.
+    """
+    return psutil.Process().memory_info().rss
+
+
+# Function to keep the highest memory reading until stopped
+def sample_peak_memory(stop, interval_s, peak):
+    """
+    Description:
+    - Read the memory every interval_s seconds until stop is set; the wait ends as soon as stop is set.
+
+    Input arguments:
+        stop (threading.Event): Event that ends the sampling.
+        interval_s (float): Seconds between readings, e.g. 0.1.
+        peak (list): One-element list with the highest reading in bytes; updated in place.
+
+    Return:
+        None.
+    """
+    while not stop.wait(interval_s):
+        peak[0] = max(peak[0], process_memory_bytes())
+
+
+# Function to run a stage and record its runtime and peak memory
+def run_timed(stage, runtime, interval_s, function, *args, **kwargs):
+    """
+    Description:
+    - Run function(*args, **kwargs) and measure its runtime with perf_counter.
+    - Measure its peak memory from readings at the start, every interval_s seconds in a background thread,
+      and at the end.
+    - Append one row only if the function finishes; the sampler always stops and an error is re-raised.
+
+    Input arguments:
+        stage (str): Stage name, e.g. "acquisition".
+        runtime (list): Runtime rows collected so far; one dict is appended.
+        interval_s (float): Seconds between memory readings, e.g. 0.1.
+        function (callable): The stage to run.
+        args, kwargs: Arguments passed to function.
+
+    Return:
+        object: the result of function; appends {"stage", "runtime_seconds", "peak_memory_mb"}, MB = 1,000,000 bytes
+            (raises ValueError if interval_s is not positive and finite).
+    """
+    if not (interval_s > 0 and math.isfinite(interval_s)):
+        raise ValueError(f"interval_s must be a positive finite number, got {interval_s}.")
+    peak = [process_memory_bytes()]
+    stop = threading.Event()
+    sampler = threading.Thread(target=sample_peak_memory, args=(stop, interval_s, peak), name="memory-sampler",
+                               daemon=True)
+    sampler.start()
+    try:
+        start = perf_counter()
+        result = function(*args, **kwargs)
+        elapsed = perf_counter() - start
+    finally:
+        stop.set()
+        sampler.join()
+    peak_bytes = max(peak[0], process_memory_bytes())
+    runtime.append({"stage": stage, "runtime_seconds": round(elapsed, 1),
+                    "peak_memory_mb": round(peak_bytes / BYTES_PER_MB, 1)})
+    return result
