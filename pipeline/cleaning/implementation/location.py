@@ -67,24 +67,31 @@ def clean_coordinates(df, lat_col, lon_col, swap_bounds):
         tuple: (table with float coordinates, report rows of the four checks).
     """
     raw_lat, raw_lon = df[lat_col], df[lon_col]
+    # Find blank values
     blank_lat = raw_lat.isna() | raw_lat.astype(str).str.strip().eq("")
     blank_lon = raw_lon.isna() | raw_lon.astype(str).str.strip().eq("")
+    # Parse to numbers; unparseable values become missing
     lat = pd.to_numeric(raw_lat.where(~blank_lat), errors="coerce").astype(float)
     lon = pd.to_numeric(raw_lon.where(~blank_lon), errors="coerce").astype(float)
+    # Pairs missing before the checks
     already_missing = blank_lat & blank_lon
+    # Check 1: a non-numeric, infinite or half-present pair becomes missing
     invalid = ~(np.isfinite(lat) & np.isfinite(lon))
     lat, lon = lat.where(~invalid), lon.where(~invalid)
     rows = [check_row("coordinates: parse", newly_missing=int((invalid & ~already_missing).sum()),
                       already_missing=int(already_missing.sum()))]
 
+    # Check 2: swap back a pair that fits the bounds only when reversed
     swapped = lat.notna() & ~inside_bounds(lat, lon, swap_bounds) & inside_bounds(lon, lat, swap_bounds)
     lat, lon = lat.where(~swapped, lon), lon.where(~swapped, lat)
     rows.append(check_row("coordinates: swapped", changed=int(swapped.sum())))
 
+    # Check 3: a pair outside the valid range becomes missing
     out_of_range = lat.notna() & ~(lat.between(-90, 90) & lon.between(-180, 180))
     lat, lon = lat.where(~out_of_range), lon.where(~out_of_range)
     rows.append(check_row("coordinates: valid range", newly_missing=int(out_of_range.sum())))
 
+    # Check 4: a pair with a zero coordinate becomes missing
     zero = lat.notna() & ((lat == 0) | (lon == 0))
     lat, lon = lat.where(~zero), lon.where(~zero)
     rows.append(check_row("coordinates: zero", newly_missing=int(zero.sum())))
@@ -104,10 +111,15 @@ def clean_zip(zips):
     Return:
         tuple: (cleaned ZIP codes as text, report row), e.g. "19103-1234" -> "19103", "191035" -> missing.
     """
+    # Blank values stay as they are
     blank = zips.isna() | zips.astype(str).str.strip().eq("")
+    # Trim the other values
     stripped = zips.where(blank, zips.astype(str).str.strip())
+    # Valid: 5 ASCII digits not followed by another digit
     valid = ~blank & stripped.str.match(ZIP_PATTERN).fillna(False).astype(bool)
+    # Keep the first 5 digits; invalid values become missing
     cleaned = zips.where(blank, stripped.str[:5].where(valid))
+    # Valid ZIP codes changed by the format rule
     changed = valid & (cleaned != zips)
     row = check_row("zip_code: 5-digit format", changed=int(changed.sum()), newly_missing=int((~blank & ~valid).sum()),
                     already_missing=int(blank.sum()))
@@ -131,13 +143,17 @@ def flag_outside_philadelphia(business, reference_lat, reference_lon, max_distan
     Return:
         tuple: (businesses with the new column outside_philadelphia, report row).
     """
+    # Businesses with a valid point
     has_point = (business["latitude"].notna() & business["longitude"].notna()).to_numpy()
+    # Missing unless it can be evaluated
     flag = pd.array([pd.NA] * len(business), dtype="boolean")
+    # Flag a point farther than the limit from its nearest 311 point
     if has_point.any() and len(reference_lat):
         distance_m = nearest_distance_m(build_tree(reference_lat, reference_lon),
                                         business["latitude"].to_numpy()[has_point],
                                         business["longitude"].to_numpy()[has_point])
         flag[has_point] = distance_m > max_distance_m
+    # Add the flag as a new column
     flagged = business.assign(outside_philadelphia=pd.Series(flag, index=business.index))
     row = check_row("outside_philadelphia", flagged=int(flag.sum()), already_missing=int(flag.isna().sum()))
     return flagged, row

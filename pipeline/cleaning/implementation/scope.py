@@ -23,9 +23,12 @@ def filter_philadelphia(business, state="PA", zip_prefix="191"):
     Return:
         pandas.DataFrame: the selected rows in their original order.
     """
+    # Five digits starting with the prefix
     pattern = re.compile(rf"{re.escape(zip_prefix)}\d{{{5 - len(zip_prefix)}}}")
+    # Strip the ZIP codes as read; missing becomes empty
     zips = business["zip_code"].map(lambda value: value.strip() if isinstance(value, str) else "")
     in_zip = zips.map(lambda value: pattern.fullmatch(value) is not None)
+    # Keep the rows with the state and a matching ZIP
     return business[(business["state"] == state) & in_zip]
 
 
@@ -48,10 +51,14 @@ def read_reviews_for(path, business_ids, chunk_size):
     kept = []
     records_read = 0
     columns = None
+    # Read the JSON records in chunks, values as stored
     with pd.read_json(path, lines=True, chunksize=chunk_size, dtype=False) as reader:
         for chunk in reader:
+            # Count every record read
             records_read += len(chunk)
             columns = columns if columns is not None else list(chunk.columns)
+            # Keep the reviews of the given businesses
             kept.append(chunk[chunk["business_id"].isin(business_ids)])
+    # Join the kept rows; an empty match keeps the file's columns
     reviews = pd.concat(kept, ignore_index=True) if kept else pd.DataFrame(columns=columns or [])
     return reviews, records_read

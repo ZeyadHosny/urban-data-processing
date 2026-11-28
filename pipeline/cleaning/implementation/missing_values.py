@@ -27,11 +27,14 @@ def load_missing_rules(path, schemas):
             unknown dataset or column, a column listed twice or not at all, an unknown strategy or fill, a fill
             without impute or impute without fill, or a blank reason).
     """
+    # Read every value as text
     table = pd.read_csv(path, dtype=str, keep_default_na=False)
+    # Stop if a required column is missing
     missing_fields = [field for field in RULE_FIELDS if field not in table.columns]
     if missing_fields:
         raise ValueError(f"{path}: missing columns {missing_fields}.")
 
+    # Check and store each rule
     rules = {dataset: {} for dataset in schemas}
     for row in table.itertuples(index=False):
         if row.dataset not in schemas or row.column not in schemas[row.dataset]:
@@ -46,6 +49,7 @@ def load_missing_rules(path, schemas):
             raise ValueError(f"{path}: {row.dataset}.{row.column} has no reason.")
         rules[row.dataset][row.column] = {"strategy": row.strategy, "fill": row.fill, "reason": row.reason}
 
+    # Every column must have a rule
     for dataset, columns in schemas.items():
         unlisted = [column for column in columns if column not in rules[dataset]]
         if unlisted:
@@ -66,10 +70,13 @@ def missing_mask(values, column):
     Return:
         pandas.Series: True where the value is missing.
     """
+    # Null values are missing
     mask = values.isna()
+    # In text, empty or space-only values are missing too
     if values.dtype == object or pd.api.types.is_string_dtype(values):
         text = values.map(lambda value: value if isinstance(value, str) else None) if values.dtype == object else values
         mask = mask | text.str.fullmatch(r"\s*").fillna(False).astype(bool)
+        # In addresses, text without a letter or digit is missing too
         if column in ADDRESS_COLUMNS:
             mask = mask | ~text.str.contains(r"[^\W_]", regex=True).fillna(True).astype(bool)
     return mask
@@ -91,22 +98,29 @@ def handle_missing(df, dataset, rules):
         tuple: (cleaned table, report with columns table, column, missing_before, missing_after, strategy; one row
             per column that had missing values) (raises ValueError if a column to impute has no observed value).
     """
+    # Find and count the missing values of each column
     masks = {column: missing_mask(df[column], column) for column in df.columns}
     missing_before = {column: int(mask.sum()) for column, mask in masks.items()}
+    # Columns missing in every row are dropped
     empty_columns = [column for column, mask in masks.items() if len(df) and mask.all()]
+    # Columns whose missing values remove the row
     drop_row_columns = [column for column in df.columns
                         if column not in empty_columns and rules[dataset][column]["strategy"] == "drop_row"]
+    # Rows missing any of those columns
     incomplete = pd.Series(False, index=df.index)
     for column in drop_row_columns:
         incomplete = incomplete | masks[column]
 
     kept_rows = ~incomplete
     kept_columns = [column for column in df.columns if column not in empty_columns]
+    # Keep the remaining rows and columns; the input stays unchanged
     result = df.copy(deep=False) if kept_rows.all() and not empty_columns else df.loc[kept_rows, kept_columns]
+    # Set the remaining missing values to NA, imputing where configured
     for column in kept_columns:
         if not missing_before[column]:
             continue
         values = result[column].mask(masks[column][kept_rows])
+        # Impute the most frequent value; ties take the smallest
         if rules[dataset][column]["strategy"] == "impute":
             observed = values.dropna()
             if observed.empty:
@@ -115,6 +129,7 @@ def handle_missing(df, dataset, rules):
             values = values.fillna(min(counts[counts == counts.max()].index))
         result[column] = values
 
+    # One report row per column that had missing values
     report = [{"table": dataset, "column": column, "missing_before": missing_before[column],
                "missing_after": pd.NA if column in empty_columns else int(result[column].isna().sum()),
                "strategy": "drop_column" if column in empty_columns else rules[dataset][column]["strategy"]}

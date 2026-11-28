@@ -1,5 +1,5 @@
 from .implementation.scope import filter_philadelphia, read_reviews_for
-from .implementation.complaint_types import consistent_labels, load_fixed_labels, normalize_label
+from .implementation.complaint_types import check_threshold, consistent_labels, load_fixed_labels, normalize_label
 from .implementation.location import clean_coordinates, clean_zip, flag_outside_philadelphia
 from .implementation.dedup import (dedupe_311_exact, dedupe_311_same_day, dedupe_businesses, dedupe_reviews_exact,
                                    remap_reviews)

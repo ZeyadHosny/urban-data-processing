@@ -29,10 +29,13 @@ def normalize_label(value):
         str or missing: normalized label, e.g. "pothole repair"; missing stays missing and an all-space value
             becomes "" (raises TypeError for any other type).
     """
+    # Missing stays missing
     if value is None or value is pd.NA or (isinstance(value, float) and math.isnan(value)):
         return value
+    # Reject any other non-text value
     if not isinstance(value, str):
         raise TypeError(f"Label must be text or missing, got {type(value).__name__}.")
+    # Trim the ends, then case-fold
     return value.strip().casefold()
 
 
@@ -51,12 +54,14 @@ def cleaned_form(label):
         str: comparison form, e.g. "potholerepair".
     """
     words = []
+    # Apply the singular rules to words longer than 3 characters
     for word in WORD_PATTERN.findall(label):
         if len(word) > 3 and word.endswith("ies"):
             word = word[:-3] + "y"
         elif len(word) > 3 and word.endswith("s") and not word.endswith(("ss", "us", "is")):
             word = word[:-1]
         words.append(word)
+    # Join the words and reduce repeated characters to one
     return REPEATED_CHARACTER.sub(r"\1", "".join(words))
 
 
@@ -88,6 +93,7 @@ def check_threshold(threshold):
     Return:
         None (raises ValueError otherwise).
     """
+    # Reject a threshold outside (0, 1]
     if not (isinstance(threshold, (int, float)) and math.isfinite(threshold) and 0 < threshold <= 1):
         raise ValueError(f"Threshold must be in (0, 1], got {threshold}.")
 
@@ -109,15 +115,19 @@ def load_fixed_labels(path, threshold):
             comparison form, or a maps_to target that is not canonical in the same column).
     """
     check_threshold(threshold)
+    # Read every value as text
     table = pd.read_csv(path, dtype=str, keep_default_na=False)
+    # Stop if a required column is missing
     missing_fields = [field for field in LABEL_FIELDS if field not in table.columns]
     if missing_fields:
         raise ValueError(f"{path}: missing columns {missing_fields}.")
+    # Both label columns must be listed, and no other
     unknown = sorted(set(table["column"]) - set(LABEL_COLUMNS))
     absent = [column for column in LABEL_COLUMNS if column not in set(table["column"])]
     if unknown or absent:
         raise ValueError(f"{path}: unknown columns {unknown}, missing columns {absent}.")
 
+    # Check each label and store its manual target
     fixed = {column: {} for column in LABEL_COLUMNS}
     for row in table.itertuples(index=False):
         if not row.label.strip():
@@ -128,6 +138,7 @@ def load_fixed_labels(path, threshold):
             raise ValueError(f"{path}: {row.label!r} listed twice in {row.column}.")
         fixed[row.column][row.label] = row.maps_to
 
+    # Check the comparison forms and manual targets of each column
     for column, labels in fixed.items():
         forms = {}
         for label, target in labels.items():
@@ -137,6 +148,7 @@ def load_fixed_labels(path, threshold):
             forms[form] = label
             if target and labels.get(target, None) != "":
                 raise ValueError(f"{path}: {column} {label!r} maps to {target!r}, which is not canonical there.")
+        # Warn about canonical labels scoring >= threshold
         canonical = [label for label, target in labels.items() if not target]
         for position, first in enumerate(canonical):
             for second in canonical[position + 1:]:
@@ -160,24 +172,31 @@ def match_label(label, labels, threshold):
     Return:
         dict: final_label, how, reason, score, closest_fixed_label.
     """
+    # A manual mapping comes first
     if labels.get(label):
         return {"final_label": labels[label], "how": "mapped (manual)", "reason": "manual mapping",
                 "score": pd.NA, "closest_fixed_label": labels[label]}
+    # A fixed label is kept
     if label in labels:
         return {"final_label": label, "how": "fixed", "reason": "exact", "score": 1.0,
                 "closest_fixed_label": label}
+    # Nothing to compare: kept as new
     if not cleaned_form(label):
         return {"final_label": label, "how": "new", "reason": "empty cleaned form", "score": pd.NA,
                 "closest_fixed_label": pd.NA}
 
+    # Score the label against every canonical label
     scores = {candidate: label_similarity(label, candidate) for candidate, target in labels.items() if not target}
     best = max(scores.values())
+    # Every candidate with the best score
     closest = sorted(candidate for candidate, score in scores.items() if score == best)
     result = {"final_label": label, "how": "new", "score": best, "closest_fixed_label": " | ".join(closest)}
+    # Kept as new if the best score is too low or tied
     if best < threshold:
         return {**result, "reason": "below threshold"}
     if len(closest) > 1:
         return {**result, "reason": "tie"}
+    # Map to the unique best label
     return {**result, "final_label": closest[0], "how": "mapped", "reason": "score >= threshold"}
 
 
@@ -202,16 +221,22 @@ def consistent_labels(requests, fixed, threshold):
     check_threshold(threshold)
     new_columns = {}
     report_rows = []
+    # Normalize and match each label column
     for column in LABEL_COLUMNS:
         values = requests[column]
         normalized = values.map(normalize_label)
+        # Blanks are left for the missing-values step
         blank = normalized.isna() | (normalized == "")
+        # Decide each distinct label once
         decisions = {label: match_label(label, fixed[column], threshold) for label in pd.unique(normalized[~blank])}
+        # Replace each label by its final label
         new_columns[column] = normalized.map(
             lambda label: decisions[label]["final_label"] if label in decisions else label)
+        # One report row per original label
         for original, rows in values[~blank].value_counts().sort_index().items():
             report_rows.append({"column": column, "original_label": original,
                                 **decisions[normalize_label(original)], "threshold": threshold, "rows": int(rows)})
+        # One report row for all blanks
         report_rows.append({"column": column, "original_label": "", "final_label": "", "how": "blank",
                             "reason": "missing or blank", "score": pd.NA, "closest_fixed_label": pd.NA,
                             "threshold": threshold, "rows": int(blank.sum())})

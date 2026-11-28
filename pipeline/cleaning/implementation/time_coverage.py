@@ -20,10 +20,13 @@ def date_range(values, column):
         tuple: (first_date, last_date), both missing for an empty column (raises ValueError if the column is not
             datetime or a value is missing).
     """
+    # Stop if the column is not datetime or has a missing value
     if not pd.api.types.is_datetime64_any_dtype(values.dtype) or values.isna().any():
         raise ValueError(f"{column}: missing or unparseable dates.")
+    # No dates for an empty column
     if values.empty:
         return pd.NA, pd.NA
+    # First and last calendar date, as stored
     return values.min().date().isoformat(), values.max().date().isoformat()
 
 
@@ -44,8 +47,10 @@ def time_coverage(business, reviews, requests):
             businesses; closed_businesses missing for reviews and requests) (raises ValueError naming the column
             if a date is missing).
     """
+    # Date ranges of the reviews and requests
     review_first, review_last = date_range(reviews["review_datetime"], "review_datetime")
     request_first, request_last = date_range(requests["requested_datetime"], "requested_datetime")
+    # One row per table
     rows = [
         {"dataset": "Yelp businesses", "records": len(business), "first_date": pd.NA, "last_date": pd.NA,
          "closed_businesses": int((business["is_open"] == 0).sum())},

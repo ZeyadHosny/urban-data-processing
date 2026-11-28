@@ -1,9 +1,10 @@
 """
 Description:
-- Shared helpers: column names, step counts, type parsing, key checks, file input and output, stage timing and
-  memory.
+- Shared helpers: column names, step counts, type parsing, key checks, JSON text, file input and output, stage
+  timing and memory.
 """
 
+import json
 import math
 import re
 import threading
@@ -32,11 +33,14 @@ def load_column_names(path):
         dict: {dataset: {original_name: standard_name}} (raises ValueError on a missing column, a blank value,
             a duplicate original or standard name within a dataset, or an invalid standard name).
     """
+    # Read every value as text
     table = pd.read_csv(path, dtype=str, keep_default_na=False)
+    # Stop if a required column is missing
     missing_fields = [field for field in COLUMN_NAME_FIELDS if field not in table.columns]
     if missing_fields:
         raise ValueError(f"{path}: missing columns {missing_fields}.")
 
+    # Check each row and group the names by dataset
     names = {}
     for line, row in enumerate(table.itertuples(index=False), start=2):
         if not all(value.strip() for value in (row.dataset, row.original_name, row.standard_name)):
@@ -68,15 +72,18 @@ def standardize_column_names(df, names):
     """
     columns = list(df.columns)
     targets = [names[column] for column in columns if column in names]
+    # Collect every naming problem
     problems = {
         "duplicate columns": sorted({column for column in columns if columns.count(column) > 1}),
         "columns not listed": [column for column in columns if column not in names],
         "listed columns absent": [column for column in names if column not in columns],
         "duplicate new names": sorted({target for target in targets if targets.count(target) > 1}),
     }
+    # Stop at the first problem found
     for problem, found in problems.items():
         if found:
             raise ValueError(f"Column names: {problem}: {found}.")
+    # Rename the columns, keeping their order
     return df.set_axis([names[column] for column in columns], axis=1)
 
 
@@ -96,8 +103,10 @@ def log_step(log, table, step, before, after):
     Return:
         pandas.DataFrame or tuple: after, unchanged.
     """
+    # Read the counts from a table or a (rows, columns) pair
     rows_before, cols_before = before.shape if isinstance(before, pd.DataFrame) else before
     rows_after, cols_after = after.shape if isinstance(after, pd.DataFrame) else after
+    # Append one count row
     log.append({"table": table, "step": step, "rows_before": int(rows_before), "rows_after": int(rows_after),
                 "cols_before": int(cols_before), "cols_after": int(cols_after)})
     return after
@@ -132,12 +141,17 @@ def parse_integers(values, column):
         pandas.Series: Int64 values (raises ValueError naming the column if a non-blank value is not a valid Int64
             integer).
     """
+    # Blank values become missing
     blank = blank_values(values)
+    # Parse numbers using nullable numeric types
     numbers = pd.to_numeric(values.where(~blank), errors="coerce", dtype_backend="numpy_nullable")
+    # Find non-blank values that are not whole numbers in the Int64 range
     invalid = ~blank & (numbers.isna() | (numbers % 1 != 0) | ~numbers.between(-(2 ** 63), 2 ** 63 - 1))
+    # Stop with the first invalid value as an example
     if invalid.any():
         example = values[invalid].iloc[0]
         raise ValueError(f"{column}: {int(invalid.sum())} values are not valid Int64 integers, e.g. {example!r}.")
+    # Return the values as nullable Int64
     return numbers.astype("Int64")
 
 
@@ -155,9 +169,13 @@ def parse_datetimes(values, column, utc):
     Return:
         pandas.Series: datetimes (raises ValueError naming the column if a non-blank value cannot be parsed).
     """
+    # Blank values become missing
     blank = blank_values(values)
+    # Parse ISO 8601 text; unparseable values become missing
     parsed = pd.to_datetime(values.where(~blank), format="ISO8601", utc=utc, errors="coerce")
+    # Find non-blank values that did not parse
     invalid = ~blank & parsed.isna()
+    # Stop with the first invalid value as an example
     if invalid.any():
         raise ValueError(f"{column}: {int(invalid.sum())} values are not dates, e.g. {values[invalid].iloc[0]!r}.")
     return parsed
@@ -178,8 +196,30 @@ def check_unique_key(df, key_columns, table):
         None (raises ValueError if a key value is missing or repeated).
     """
     keys = df[key_columns]
+    # Stop if a key value is missing or repeated
     if keys.isna().any().any() or keys.duplicated().any():
         raise ValueError(f"{table}: {key_columns} must be present and unique.")
+
+
+# Function to store nested values as JSON text
+def to_json_text(values, column):
+    """
+    Description:
+    - Convert each dict to JSON text, keys and characters as stored; missing values stay missing.
+
+    Input arguments:
+        values (pandas.Series): Values as read, e.g. {"WiFi": "u'free'"}.
+        column (str): Column name, used in errors.
+
+    Return:
+        pandas.Series: JSON text or missing (raises TypeError naming the column for any other value).
+    """
+    # Reject values that are neither dicts nor missing
+    is_dict = values.map(lambda value: isinstance(value, dict))
+    if (~is_dict & values.notna()).any():
+        raise TypeError(f"{column}: values must be dicts or missing.")
+    # Write each dict as JSON text; missing values stay missing
+    return values.map(lambda value: json.dumps(value, ensure_ascii=False) if isinstance(value, dict) else pd.NA)
 
 
 # Function to save a table as Parquet
@@ -196,7 +236,9 @@ def save_parquet(df, path):
         None.
     """
     path = Path(path)
+    # Create the folder if needed
     path.parent.mkdir(parents=True, exist_ok=True)
+    # Write with pyarrow, without the index
     df.to_parquet(path, engine="pyarrow", index=False)
 
 
@@ -212,6 +254,7 @@ def load_parquet(path):
     Return:
         pandas.DataFrame: the saved table (raises FileNotFoundError if the file is missing; other errors unchanged).
     """
+    # Suggest running the earlier phases if the file is missing
     try:
         return pd.read_parquet(path, engine="pyarrow")
     except FileNotFoundError as error:
@@ -232,7 +275,9 @@ def write_table(df, path):
         None.
     """
     path = Path(path)
+    # Create the folder if needed
     path.parent.mkdir(parents=True, exist_ok=True)
+    # Write UTF-8 CSV without the index
     df.to_csv(path, index=False, encoding="utf-8")
 
 
@@ -250,7 +295,9 @@ def save_plot(fig, path):
         None.
     """
     path = Path(path)
+    # Create the folder if needed
     path.parent.mkdir(parents=True, exist_ok=True)
+    # Save in the format given by the file extension
     fig.savefig(path)
 
 
@@ -283,6 +330,7 @@ def sample_peak_memory(stop, interval_s, peak):
     Return:
         None.
     """
+    # Keep the highest reading until stopped
     while not stop.wait(interval_s):
         peak[0] = max(peak[0], process_memory_bytes())
 
@@ -307,21 +355,28 @@ def run_timed(stage, runtime, interval_s, function, *args, **kwargs):
         object: the result of function; appends {"stage", "runtime_seconds", "peak_memory_mb"}, MB = 1,000,000 bytes
             (raises ValueError if interval_s is not positive and finite).
     """
+    # Reject an interval that is not positive and finite
     if not (interval_s > 0 and math.isfinite(interval_s)):
         raise ValueError(f"interval_s must be a positive finite number, got {interval_s}.")
+    # Start from the reading before the stage
     peak = [process_memory_bytes()]
+    # Start the background memory sampler
     stop = threading.Event()
     sampler = threading.Thread(target=sample_peak_memory, args=(stop, interval_s, peak), name="memory-sampler",
                                daemon=True)
     sampler.start()
+    # Time the stage
     try:
         start = perf_counter()
         result = function(*args, **kwargs)
         elapsed = perf_counter() - start
     finally:
+        # Always stop the sampler, also after an error
         stop.set()
         sampler.join()
+    # Include the reading after the stage
     peak_bytes = max(peak[0], process_memory_bytes())
+    # Record the runtime and peak memory, rounded to 1 decimal
     runtime.append({"stage": stage, "runtime_seconds": round(elapsed, 1),
                     "peak_memory_mb": round(peak_bytes / BYTES_PER_MB, 1)})
     return result

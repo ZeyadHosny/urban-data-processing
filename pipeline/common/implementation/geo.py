@@ -24,8 +24,10 @@ def to_radians(lat, lon):
     """
     lat = np.asarray(lat, dtype=float)
     lon = np.asarray(lon, dtype=float)
+    # Reject coordinate arrays of different shapes
     if lat.shape != lon.shape:
         raise ValueError(f"lat and lon differ in length: {lat.shape} vs {lon.shape}.")
+    # Stack as [latitude, longitude] in radians
     return np.radians(np.column_stack([lat, lon]))
 
 
@@ -60,9 +62,12 @@ def nearest_distance_m(tree, lat, lon):
         numpy.ndarray: distance in metres per query point, in query order.
     """
     points = to_radians(lat, lon)
+    # No query points, no distances
     if len(points) == 0:
         return np.empty(0)
+    # Nearest tree point of each query point
     distance, _ = tree.query(points, k=1)
+    # Convert radians to metres
     return distance[:, 0] * EARTH_RADIUS_M
 
 
@@ -84,6 +89,7 @@ def pairs_within(tree, lat, lon, radius_m, batch_size):
         tuple: (query_index, tree_index, distance_m) numpy arrays of equal length
             (raises ValueError if radius_m is not positive or batch_size is below 1).
     """
+    # Check the radius and the batch size
     if not radius_m > 0:
         raise ValueError(f"radius_m must be positive, got {radius_m}.")
     if batch_size < 1:
@@ -91,18 +97,24 @@ def pairs_within(tree, lat, lon, radius_m, batch_size):
 
     points = to_radians(lat, lon)
     query_parts, tree_parts, distance_parts = [], [], []
+    # Query the points in batches
     for start in range(0, len(points), batch_size):
+        # Every tree point within the radius, given in radians
         indices, distances = tree.query_radius(points[start:start + batch_size], r=radius_m / EARTH_RADIUS_M,
                                                return_distance=True)
+        # Flatten the matches into one row per pair, distances in metres
         counts = [len(tree_rows) for tree_rows in indices]
         query_index = np.repeat(np.arange(start, start + len(indices), dtype=np.int64), counts)
         tree_index = np.concatenate(indices).astype(np.int64)
         distance_m = np.concatenate(distances) * EARTH_RADIUS_M
+        # Order the pairs by query row, then tree row
         order = np.lexsort((tree_index, query_index))
         query_parts.append(query_index[order])
         tree_parts.append(tree_index[order])
         distance_parts.append(distance_m[order])
 
+    # No query points, no pairs
     if not query_parts:
         return np.empty(0, dtype=np.int64), np.empty(0, dtype=np.int64), np.empty(0)
+    # Join the batches
     return np.concatenate(query_parts), np.concatenate(tree_parts), np.concatenate(distance_parts)

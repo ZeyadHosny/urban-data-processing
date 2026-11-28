@@ -49,9 +49,10 @@ class TestCheckParameters(unittest.TestCase):
         run.check_parameters()
 
     def test_invalid_parameters_rejected(self):
-        """Negative or NaN distance, zero chunk size, reversed bounds or an unknown time zone -> ValueError."""
+        """Bad distance, zero or fractional chunk/keyword setting, reversed bounds or bad zone -> ValueError."""
         cases = [("OUTSIDE_PHILADELPHIA_M", -1), ("MAX_DUPLICATE_SPREAD_M", float("nan")), ("REVIEW_CHUNK_SIZE", 0),
-                 ("SWAP_BOUNDS", {"lat": (40.1, 39.9), "lon": (-75.3, -74.9)}), ("LOCAL_TIMEZONE", "Mars/Base")]
+                 ("MIN_DF", 0), ("TOP_KEYWORDS", 2.5), ("SWAP_BOUNDS", {"lat": (40.1, 39.9), "lon": (-75.3, -74.9)}),
+                 ("LOCAL_TIMEZONE", "Mars/Base")]
         for name, value in cases:
             with patch(f"run.{name}", value):
                 with self.assertRaises(ValueError):

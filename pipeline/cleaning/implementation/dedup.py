@@ -25,10 +25,15 @@ def drop_repeats(df, key_columns, order_columns, eligible=None):
     Return:
         pandas.DataFrame: table without the repeated rows.
     """
+    # Only eligible rows can be grouped
     candidates = df if eligible is None else df[eligible]
+    # Rows that share their key with another row
     grouped = candidates[candidates.duplicated(subset=key_columns, keep=False)]
+    # Sort each group by the order columns
     ordered = grouped.sort_values(order_columns, kind="stable")
+    # All but the first row of each group
     repeated = ordered.index[ordered.duplicated(subset=key_columns, keep="first")]
+    # Drop them; the other rows keep their positions
     return df.drop(index=repeated)
 
 
@@ -45,9 +50,12 @@ def dedupe_311_exact(requests):
     Return:
         pandas.DataFrame: table without the copies.
     """
+    # Every field except the two IDs
     keys = [column for column in requests.columns if column not in ("object_id", "service_request_id")]
+    # Compare the IDs as integers
     order = requests.assign(request_number=parse_integers(requests["service_request_id"], "service_request_id"))
     kept = drop_repeats(order, keys, ["request_number"])
+    # Return the kept rows without the helper column
     return requests.loc[kept.index]
 
 
@@ -66,13 +74,18 @@ def dedupe_311_same_day(requests, timezone):
     Return:
         pandas.DataFrame: table without the repeated reports.
     """
+    # Only rows with every key field present
     complete = (~blank_values(requests["service_name"]) & ~blank_values(requests["service_type"])
                 & requests["latitude"].notna() & requests["longitude"].notna()
                 & requests["requested_datetime"].notna())
+    # Information requests are never grouped
     eligible = complete & requests["service_name"].ne(INFORMATION_REQUEST)
+    # Local calendar day of each request
     keyed = requests.assign(local_day=requests["requested_datetime"].dt.tz_convert(timezone).dt.date)
+    # Keep the earliest request, then the smallest ID
     kept = drop_repeats(keyed, ["service_name", "service_type", "latitude", "longitude", "local_day"],
                         ["requested_datetime", "service_request_id"], eligible)
+    # Return the kept rows without the helper column
     return requests.loc[kept.index]
 
 
@@ -90,7 +103,9 @@ def within_spread(lat, lon, max_spread_m):
     Return:
         bool: whether the whole group lies within the spread.
     """
+    # Every pair of points within the spread
     query_index, _, _ = pairs_within(build_tree(lat, lon), lat, lon, max_spread_m, len(lat))
+    # True only if all pairs are included
     return len(query_index) == len(lat) ** 2
 
 
@@ -112,20 +127,27 @@ def dedupe_businesses(business, keys, max_spread_m):
         tuple: (businesses without the removed listings, {removed business_id: kept business_id}).
     """
     key_columns = ["name", "address", "zip_code"]
+    # A blank key field or an address without a letter or digit forms no group
     valid_key = ~(blank_values(keys["name"]) | blank_values(keys["address"]) | blank_values(keys["zip_code"])
                   | ~keys["address"].astype(str).str.contains(r"[^\W_]", regex=True))
+    # Listings that share a valid key with another listing
     grouped = keys[valid_key & keys.duplicated(subset=key_columns, keep=False)]
     id_map = {}
     for _, group in grouped.groupby(key_columns, sort=True):
         members = business.loc[group.index]
+        # Every member needs a valid point
         if members["latitude"].isna().any() or members["longitude"].isna().any():
             continue
+        # The whole group must lie within the spread
         if not within_spread(members["latitude"].to_numpy(), members["longitude"].to_numpy(), max_spread_m):
             continue
+        # Keep the open listing, then more reviews, then the smallest ID
         ranked = members.sort_values(["is_open", "review_count", "business_id"], ascending=[False, False, True],
                                      kind="stable")
         kept_id = ranked["business_id"].iloc[0]
+        # Map each removed listing to the kept one
         id_map.update({removed_id: kept_id for removed_id in ranked["business_id"].iloc[1:]})
+    # Drop the removed listings
     return business[~business["business_id"].isin(id_map)], id_map
 
 
@@ -143,8 +165,11 @@ def dedupe_reviews_exact(reviews):
     Return:
         pandas.DataFrame: reviews without the copies.
     """
+    # Every field except review_id
     keys = [column for column in reviews.columns if column != "review_id"]
+    # Compare the text only among rows equal in every other field
     candidates = reviews.duplicated(subset=[column for column in keys if column != "text"], keep=False)
+    # Keep the smallest review_id
     return drop_repeats(reviews, keys, ["review_id"], candidates)
 
 

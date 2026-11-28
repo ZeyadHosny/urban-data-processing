@@ -55,12 +55,16 @@ def check_layout(raw, processed, files):
         None (raises FileNotFoundError for a missing folder or file; ValueError if the folders overlap or a file
             is outside the raw folder).
     """
+    # Resolve both folders to absolute paths
     raw, processed = Path(raw).resolve(), Path(processed).resolve()
+    # Both folders must exist
     for folder in (raw, processed):
         if not folder.is_dir():
             raise FileNotFoundError(f"Folder not found: {folder}")
+    # The folders must not overlap
     if raw == processed or raw in processed.parents or processed in raw.parents:
         raise ValueError(f"Raw and processed data must be in separate folders: {raw}, {processed}")
+    # Every raw file must exist inside the raw folder
     for file in files:
         file = Path(file).resolve()
         if raw not in file.parents:
@@ -87,18 +91,23 @@ def scan_json_lines(path):
     records = blank_lines = 0
     field_types = {}
     field_present = {}
+    # Read the file one line at a time
     with open(path, "rb") as file:
         for line_number, line in enumerate(file, start=1):
+            # Count blank lines
             if not line.strip():
                 blank_lines += 1
                 continue
+            # Parse the line as one JSON record
             try:
                 record = json.loads(line)
             except json.JSONDecodeError as error:
                 raise ValueError(f"{Path(path).name}, line {line_number}: not valid JSON ({error})") from error
+            # Each record must be a JSON object
             if not isinstance(record, dict):
                 raise ValueError(f"{Path(path).name}, line {line_number}: record is not a JSON object")
             records += 1
+            # Record the JSON types and presence of each field
             for field, value in record.items():
                 field_types.setdefault(field, set()).add(JSON_TYPE[type(value)])
                 field_present[field] = field_present.get(field, 0) + 1
@@ -124,11 +133,13 @@ def inventory(file_311, raw_311, yelp_files, yelp_scans):
             fields_in_every_record, fields (MB = 1,000,000 bytes; blank_lines and fields_in_every_record missing
             for the CSV).
     """
+    # One row for the 311 CSV
     rows = [{
         "dataset": "Philadelphia 311 (2025)", "file": Path(file_311).name, "format": "CSV",
         "size_mb": round(Path(file_311).stat().st_size / 1e6, 1), "records": len(raw_311), "blank_lines": pd.NA,
         "n_fields": raw_311.shape[1], "fields_in_every_record": pd.NA, "fields": ", ".join(raw_311.columns),
     }]
+    # One row per Yelp file
     for name, path in yelp_files.items():
         scan = yelp_scans[name]
         rows.append({
@@ -157,8 +168,10 @@ def compare_311_columns(actual):
             ("as expected", "missing from file" or "extra column").
     """
     rows = []
+    # Expected columns first, then extra columns in file order
     for column in EXPECTED_311_COLUMNS + [name for name in actual if name not in EXPECTED_311_COLUMNS]:
         in_expected, in_actual = column in EXPECTED_311_COLUMNS, column in actual
+        # Label each column by where it was found
         difference = "as expected" if in_expected and in_actual else (
             "missing from file" if in_expected else "extra column")
         rows.append({"column": column, "in_expected": in_expected, "in_actual": in_actual, "difference": difference})
@@ -182,13 +195,16 @@ def compare_311_yelp(columns_311, yelp_scans):
     """
     rows = []
     for aspect, columns, yelp_file, fields, correspondence in FIELD_PAIRS:
+        # Stop if a listed 311 column is missing
         missing_311 = [column for column in columns if column not in columns_311]
         if missing_311:
             raise ValueError(f"{aspect}: columns not found in the 311 file: {missing_311}")
+        # Stop if a listed Yelp field is missing
         types = yelp_scans[yelp_file]["field_types"]
         missing_yelp = [field for field in fields if field not in types]
         if missing_yelp:
             raise ValueError(f"{aspect}: fields not found in Yelp {yelp_file}: {missing_yelp}")
+        # Describe the pair with the Yelp JSON types
         rows.append({
             "aspect": aspect, "fields_311": ", ".join(columns) if columns else "(none)", "yelp_file": yelp_file,
             "fields_yelp": ", ".join(fields),

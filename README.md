@@ -2,7 +2,8 @@
 
 Python pipeline that cleans, enriches and integrates Philadelphia 311 service requests (2025) with the Yelp Open Dataset.
 
-**Status:** project structure only; the pipeline is not implemented yet.
+**Status:** Phase 1 (acquisition) and Phase 2 (cleaning and enrichment) are implemented; integration and analysis
+are in progress.
 
 ## Data
 
@@ -26,9 +27,9 @@ py -3.12 -m venv .venv            # macOS/Linux: python3.12 -m venv .venv
 pip install -r requirements.txt
 ```
 
-## Run (planned)
+## Run
 
-`run.py` currently prints a placeholder message; no tests exist yet.
+`python run.py` runs the implemented phases; `--from N` is planned.
 
 ```bash
 python run.py                     # full pipeline

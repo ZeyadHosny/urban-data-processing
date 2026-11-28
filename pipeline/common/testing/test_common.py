@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 
 from pipeline.common import (blank_values, check_unique_key, load_column_names, load_parquet, log_step,
                              parse_datetimes, parse_integers, run_timed, save_parquet, save_plot,
-                             standardize_column_names, write_table)
+                             standardize_column_names, to_json_text, write_table)
 
 # Module of the common implementation, used only as a patch target (where its names are looked up).
 COMMON_MODULE = "pipeline.common.implementation.common"
@@ -262,7 +262,7 @@ class TestLogStep(unittest.TestCase):
 
 
 class TestParsing(unittest.TestCase):
-    """Blank values, whole numbers, datetimes and key checks."""
+    """Blank values, whole numbers, datetimes, key checks and JSON text."""
 
     def test_blank_values(self):
         """"", spaces and missing -> blank; "0" and "a" -> not blank."""
@@ -298,6 +298,18 @@ class TestParsing(unittest.TestCase):
         for ids in [[1, 1], [1, None]]:
             with self.assertRaises(ValueError):
                 check_unique_key(pd.DataFrame({"id": pd.array(ids, dtype="Int64")}), ["id"], "t")
+
+    def test_to_json_text(self):
+        """Dicts -> JSON text as stored, index kept; missing stays missing; input unchanged; text -> TypeError."""
+        values = pd.Series([{"WiFi": "u'free'", "Café": True}, None, float("nan")], index=[7, 8, 9])
+        before = values.copy()
+        converted = to_json_text(values, "attributes")
+        self.assertEqual(converted.index.tolist(), [7, 8, 9])
+        self.assertEqual(converted[7], '{"WiFi": "u\'free\'", "Café": true}')
+        self.assertTrue(converted[[8, 9]].isna().all())
+        pd.testing.assert_series_equal(values, before)
+        with self.assertRaisesRegex(TypeError, "attributes"):
+            to_json_text(pd.Series(["{}"]), "attributes")
 
 
 class TestFiles(unittest.TestCase):
