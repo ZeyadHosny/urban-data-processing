@@ -10,6 +10,9 @@ import pandas as pd
 
 import run
 
+STAGE_RESULTS = {"loading_and_cleaning": (None, None, None), "integration_shared": (None, None),
+                 "strategy_b": (None, None)}
+
 
 # Function to build a small raw data layout
 def make_layout(root):
@@ -34,6 +37,24 @@ def make_layout(root):
     return raw, processed, tables, file_311, yelp_files
 
 
+# Function to stand in for run_timed
+def fake_run_timed(stage, runtime, interval_s, function, *args, **kwargs):
+    """
+    Description:
+    - Record the stage without running it.
+
+    Input arguments:
+        stage (str): Stage name.
+        runtime (list): Runtime rows; one row is appended.
+        interval_s, function, args, kwargs: Ignored.
+
+    Return:
+        object: a placeholder shaped like the stage's result.
+    """
+    runtime.append({"stage": stage, "runtime_seconds": 1.0, "peak_memory_mb": 2.0})
+    return STAGE_RESULTS.get(stage)
+
+
 # Function to build one step-count row
 def phase_row(table, rows=5):
     """
@@ -55,11 +76,12 @@ class TestLoadConfig(unittest.TestCase):
     """The committed configuration files."""
 
     def test_committed_config_is_valid(self):
-        """Committed files -> names for 3 tables, labels for 2 columns, rules for 3 tables (15 business columns)."""
+        """Committed files -> names for 3 tables, labels for 2 columns, 15 business rules, 10 heatmap types."""
         config = run.load_config()
         self.assertEqual(sorted(config["names"]), ["311", "yelp_business", "yelp_reviews"])
         self.assertEqual(sorted(config["labels"]), ["service_name", "service_type"])
         self.assertEqual(len(config["missing_rules"]["yelp_business"]), 15)
+        self.assertEqual(len(config["heatmap_types"]), 10)
 
 
 class TestCheckParameters(unittest.TestCase):
@@ -74,7 +96,7 @@ class TestCheckParameters(unittest.TestCase):
         cases = [("OUTSIDE_PHILADELPHIA_M", -1), ("MAX_DUPLICATE_SPREAD_M", float("nan")), ("REVIEW_CHUNK_SIZE", 0),
                  ("MIN_DF", 0), ("TOP_KEYWORDS", 2.5), ("SWAP_BOUNDS", {"lat": (40.1, 39.9), "lon": (-75.3, -74.9)}),
                  ("LOCAL_TIMEZONE", "Mars/Base"), ("RADIUS_M", 0), ("MATCH_BATCH_SIZE", 0),
-                 ("SIMILARITY_TIE_TOLERANCE", -1)]
+                 ("SIMILARITY_TIE_TOLERANCE", -1), ("TOP_ZIPS", 0), ("HEXBIN_WIDTH_M", -400)]
         for name, value in cases:
             with patch(f"run.{name}", value):
                 with self.assertRaises(ValueError):
@@ -92,8 +114,8 @@ class TestStartPhase(unittest.TestCase):
     """--from argument and the inputs of the starting phase."""
 
     def test_start_phase_values(self):
-        """No argument -> 1; --from 3 -> 3; --from 5 or --from x -> exit with an error."""
-        self.assertEqual((run.parse_start([]), run.parse_start(["--from", "3"])), (1, 3))
+        """No argument -> 1; --from 3 or 4 -> 3 or 4; --from 5 or --from x -> exit with an error."""
+        self.assertEqual([run.parse_start(argv) for argv in ([], ["--from", "3"], ["--from", "4"])], [1, 3, 4])
         for bad in ["5", "x"]:
             with contextlib.redirect_stderr(io.StringIO()):
                 with self.assertRaises(SystemExit):
@@ -120,6 +142,33 @@ class TestStartPhase(unittest.TestCase):
                     run.check_prerequisites(3)
                 pd.DataFrame(complete).to_csv(tables / "step_counts.csv", index=False)
                 run.check_prerequisites(3)
+
+
+    def test_phase_4_needs_phase_3_outputs(self):
+        """Missing integrated complaints -> FileNotFoundError naming --from 3; all three files -> ok."""
+        with tempfile.TemporaryDirectory() as folder:
+            processed = Path(folder)
+            with patch("run.PROCESSED", processed):
+                with self.assertRaisesRegex(FileNotFoundError, "--from 3"):
+                    run.check_prerequisites(4)
+                for name in ("complaints_integrated.parquet", "businesses_enriched.parquet",
+                             "strategy_a_links.parquet"):
+                    (processed / name).write_bytes(b"")
+                run.check_prerequisites(4)
+
+
+class TestRuntimeFile(unittest.TestCase):
+    """runtime.csv is written by full runs only."""
+
+    def test_full_run_only(self):
+        """Stages mocked: --from 4 -> no runtime.csv; full run -> runtime.csv with one row per stage (11)."""
+        with (tempfile.TemporaryDirectory() as folder, patch("run.TABLES", Path(folder)),
+              patch("run.check_prerequisites"), patch("run.run_timed", fake_run_timed),
+              contextlib.redirect_stdout(io.StringIO())):
+            run.main(["--from", "4"])
+            self.assertFalse((Path(folder) / "runtime.csv").exists())
+            run.main([])
+            self.assertEqual(len(pd.read_csv(Path(folder) / "runtime.csv")), 11)
 
 
 class TestUpdateStepCounts(unittest.TestCase):

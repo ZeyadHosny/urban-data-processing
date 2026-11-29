@@ -1,7 +1,7 @@
 """
 Description:
 - Run the pipeline: python run.py (all phases) or python run.py --from N (phase N and later).
-- Implemented so far: Phase 1 (acquisition), Phase 2 (cleaning and enrichment) and Phase 3 (integration).
+- Phases: 1 acquisition, 2 cleaning and enrichment, 3 integration, 4 analysis.
 """
 
 import argparse
@@ -9,15 +9,19 @@ import math
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+import numpy as np
 import pandas as pd
 
 from pipeline.acquisition import check_layout, compare_311_columns, compare_311_yelp, inventory, scan_json_lines
+from pipeline.analysis import (group_type_shares, heatmap_row_order, load_heatmap_types, plot_complaint_hexbin,
+                               plot_group_type_shares, plot_zip_correlation, plot_zip_hotspots, shared_zips,
+                               zip_correlation, zip_counts)
 from pipeline.cleaning import (clean_coordinates, clean_zip, consistent_labels, dedupe_311_exact, dedupe_311_same_day,
                                dedupe_businesses, dedupe_reviews_exact, drop_dependent_reviews, filter_philadelphia,
                                flag_outside_philadelphia, handle_missing, load_fixed_labels, load_missing_rules,
                                read_reviews_for, remap_reviews, time_coverage)
 from pipeline.common import (check_references, check_unique_key, clear_stem_cache, load_column_names, load_parquet,
-                             log_step, parse_datetimes, parse_integers, run_timed, save_parquet,
+                             log_step, parse_datetimes, parse_integers, run_timed, save_parquet, save_plot,
                              standardize_column_names, to_json_text, write_table)
 from pipeline.enrichment import (category_groups, category_labels, normalize_categories, review_keywords,
                                  summarize_complaints)
@@ -28,12 +32,14 @@ ROOT = Path(__file__).resolve().parent
 RAW = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
 TABLES = ROOT / "results" / "tables"
+PLOTS = ROOT / "results" / "plots"
 FILE_311 = RAW / "Philadelphia_311_2025.csv"
 YELP_FILES = {name: RAW / "yelp_dataset" / f"yelp_academic_dataset_{name}.json"
               for name in ("business", "review", "tip", "checkin", "user")}
 COLUMN_NAMES = ROOT / "pipeline" / "common" / "column_names.csv"
 COMPLAINT_LABELS = ROOT / "pipeline" / "cleaning" / "complaint_labels.csv"
 MISSING_VALUE_RULES = ROOT / "pipeline" / "cleaning" / "missing_value_rules.csv"
+HEATMAP_TYPES = ROOT / "pipeline" / "analysis" / "heatmap_complaint_types.csv"
 
 LABEL_SIMILARITY_THRESHOLD = 0.95
 SWAP_BOUNDS = {"lat": (39.87433, 40.13702), "lon": (-75.27983, -74.95795)}
@@ -47,9 +53,11 @@ RADIUS_M = 200
 EVIDENCE_RADII_M = (25, 50, 100, 150, 200)
 SIMILARITY_TIE_TOLERANCE = 1e-12
 MATCH_BATCH_SIZE = 20_000
+TOP_ZIPS = 10
+HEXBIN_WIDTH_M = 400
 MEMORY_SAMPLE_SECONDS = 0.1
 
-PHASES = (1, 2, 3)
+PHASES = (1, 2, 3, 4)
 DATETIME_COLUMNS_311 = ("requested_datetime", "updated_datetime", "expected_datetime", "closed_datetime")
 STEP_COUNT_COLUMNS = ["table", "step", "rows_before", "rows_after", "cols_before", "cols_after"]
 PHASE2_TABLES = ("311", "yelp_business", "yelp_reviews", "review_keywords")
@@ -61,8 +69,9 @@ PHASE3_TABLES = ("strategy_a_links", "strategy_b_mapping", "strategy_c_links", "
 def check_parameters():
     """
     Description:
-    - Distances and the sampling interval are positive finite numbers, the chunk size, keyword settings and batch
-      size positive integers, the swap bounds increasing valid coordinates and the time zone a known name.
+    - Distances and the sampling interval are positive finite numbers; the chunk size, keyword settings, batch
+      size and number of top ZIP codes positive integers; the swap bounds increasing valid coordinates; the time
+      zone a known name.
     - Each evidence radius is positive and not above RADIUS_M; the tie tolerance is finite and not negative.
 
     Input arguments:
@@ -72,12 +81,13 @@ def check_parameters():
         None (raises ValueError naming the first invalid parameter).
     """
     # Distances and the sampling interval: positive finite numbers
-    for name in ("OUTSIDE_PHILADELPHIA_M", "MAX_DUPLICATE_SPREAD_M", "RADIUS_M", "MEMORY_SAMPLE_SECONDS"):
+    for name in ("OUTSIDE_PHILADELPHIA_M", "MAX_DUPLICATE_SPREAD_M", "RADIUS_M", "HEXBIN_WIDTH_M",
+                 "MEMORY_SAMPLE_SECONDS"):
         value = globals()[name]
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not (math.isfinite(value) and value > 0):
             raise ValueError(f"{name} must be a positive finite number, got {value!r}.")
     # Chunk size and keyword settings: positive integers
-    for name in ("REVIEW_CHUNK_SIZE", "MIN_DF", "TOP_KEYWORDS", "MATCH_BATCH_SIZE"):
+    for name in ("REVIEW_CHUNK_SIZE", "MIN_DF", "TOP_KEYWORDS", "MATCH_BATCH_SIZE", "TOP_ZIPS"):
         value = globals()[name]
         if isinstance(value, bool) or not isinstance(value, int) or value < 1:
             raise ValueError(f"{name} must be a positive integer, got {value!r}.")
@@ -107,14 +117,14 @@ def check_parameters():
 def load_config():
     """
     Description:
-    - Check the run parameters, then read the column names, the fixed complaint labels and the missing-value
-      rules; each file is validated.
+    - Check the run parameters, then read the column names, the fixed complaint labels, the missing-value rules
+      and the heatmap complaint types; each file is validated (the heatmap types against the cleaned types later).
 
     Input arguments:
         None.
 
     Return:
-        dict: {"names", "labels", "missing_rules"}.
+        dict: {"names", "labels", "missing_rules", "heatmap_types"}.
     """
     check_parameters()
     names = load_column_names(COLUMN_NAMES)
@@ -123,7 +133,8 @@ def load_config():
     schemas["yelp_business"] = schemas["yelp_business"] + ["outside_philadelphia"]
     # Read and check the fixed labels and the missing-value rules
     return {"names": names, "labels": load_fixed_labels(COMPLAINT_LABELS, LABEL_SIMILARITY_THRESHOLD),
-            "missing_rules": load_missing_rules(MISSING_VALUE_RULES, schemas)}
+            "missing_rules": load_missing_rules(MISSING_VALUE_RULES, schemas),
+            "heatmap_types": load_heatmap_types(HEATMAP_TYPES)}
 
 
 # Function to run Phase 1 (acquisition)
@@ -642,6 +653,60 @@ def run_integration_results(requests, businesses, a_links, b_mapping, c_links, l
     print("Wrote radius_evidence.csv, complaints_integrated.parquet, strategy_comparison.csv, step_counts.csv")
 
 
+# Function to run Phase 4 (analysis)
+def run_analysis(processed, tables, plots):
+    """
+    Description:
+    - ZIP hotspots (table, bar chart, hexbin map) and business vs complaint count by ZIP code (Spearman, scatter)
+      use the ZIP codes found in both cleaned tables.
+    - Complaint-type shares near the category groups (table, heatmap) use all cleaned complaints and businesses:
+      nearness comes from the 200 m Strategy A links, not from ZIP codes.
+
+    Input arguments:
+        processed (Path): Processed data folder.
+        tables (Path): Result table folder.
+        plots (Path): Result plot folder.
+
+    Return:
+        None (raises ValueError if a heatmap type is not a cleaned complaint type).
+    """
+    # Load the integrated complaints, enriched businesses and Strategy A links
+    complaints = load_parquet(processed / "complaints_integrated.parquet")
+    businesses = load_parquet(processed / "businesses_enriched.parquet")
+    a_links = load_parquet(processed / "strategy_a_links.parquet")
+    # Check the heatmap types against the cleaned types before any write
+    heatmap_types = load_heatmap_types(HEATMAP_TYPES, complaints["service_type"])
+    # ZIP analyses: complaints and businesses in the shared ZIP codes
+    zips = shared_zips(complaints, businesses)
+    shared_zip_complaints = complaints[complaints["zip_code"].isin(zips)]
+    shared_zip_businesses = businesses[businesses["zip_code"].isin(zips)]
+    print(f"Shared ZIP codes: {len(zips)}, {len(shared_zip_complaints):,} complaints, "
+          f"{len(shared_zip_businesses):,} businesses")
+
+    # Hotspots: counts per ZIP code, top ZIP codes and the hexbin map
+    counts = zip_counts(complaints, businesses)
+    write_table(counts, tables / "zip_counts.csv")
+    save_plot(plot_zip_hotspots(counts, TOP_ZIPS), plots / "zip_hotspots.png")
+    hexbin, cells = plot_complaint_hexbin(shared_zip_complaints, HEXBIN_WIDTH_M)
+    save_plot(hexbin, plots / "complaint_hexbin.png")
+    print(f"Hexbin: {len(cells):,} cells, {int(cells.sum()):,} complaints, median {np.median(cells):.0f}, "
+          f"max {int(cells.max())}")
+
+    # Business count vs complaint count by ZIP code
+    correlation = zip_correlation(counts)
+    write_table(correlation, tables / "zip_correlation.csv")
+    save_plot(plot_zip_correlation(counts, correlation), plots / "zip_correlation.png")
+    print(f"Spearman rho {correlation['rho'].iloc[0]:.2f}, nominal p {correlation['p_value_nominal'].iloc[0]:.3f}, "
+          f"n {correlation['zip_count'].iloc[0]}")
+
+    # Complaint-type shares near the category groups, on all cleaned complaints and businesses
+    shares = group_type_shares(complaints, businesses, a_links)
+    write_table(shares, tables / "group_type_shares.csv")
+    row_order = heatmap_row_order(complaints, businesses, a_links, heatmap_types)
+    save_plot(plot_group_type_shares(shares, row_order, RADIUS_M), plots / "group_type_shares.png")
+    print("Wrote zip_counts.csv, zip_correlation.csv, group_type_shares.csv and the 4 plots")
+
+
 # Function to read the starting phase from the command line
 def parse_start(argv=None):
     """
@@ -665,7 +730,9 @@ def check_prerequisites(start):
     """
     Description:
     - Phases 1 and 2 need the raw files; Phase 3 needs the cleaned requests, the enriched businesses and a
-      readable step_counts.csv with rows of every Phase 2 table and no repeated step. Nothing is written.
+      readable step_counts.csv with rows of every Phase 2 table and no repeated step; Phase 4 needs the integrated
+      complaints, the enriched businesses and the Strategy A links. Every run also needs the heatmap types, read
+      by load_config. Nothing is written.
 
     Input arguments:
         start (int): Starting phase.
@@ -676,6 +743,13 @@ def check_prerequisites(start):
     # Raw files and folders for a run from Phase 1 or 2
     if start <= 2:
         check_layout(RAW, PROCESSED, [FILE_311, *YELP_FILES.values()])
+        return
+    # Phase 3 outputs for a run from Phase 4
+    if start == 4:
+        missing = [name for name in ("complaints_integrated.parquet", "businesses_enriched.parquet",
+                                     "strategy_a_links.parquet") if not (PROCESSED / name).is_file()]
+        if missing:
+            raise FileNotFoundError(f"Phase 3 outputs missing {missing}: run python run.py --from 3 first.")
         return
     # Phase 2 outputs for a run from Phase 3
     missing = [path.name for path in (PROCESSED / "requests_clean.parquet", PROCESSED / "businesses_enriched.parquet",
@@ -699,7 +773,7 @@ def main(argv=None):
     Description:
     - Read the starting phase, validate the configuration and the inputs of that phase, run it and every later
       phase, and print the step counts and the runtime and peak memory of each stage.
-    - runtime.csv is written once all its stages are implemented.
+    - A full run (no --from, or --from 1) also writes runtime.csv; a partial run leaves it as it was.
 
     Input arguments:
         argv (list[str]): Command-line arguments; None reads sys.argv.
@@ -729,19 +803,28 @@ def main(argv=None):
                   PROCESSED, TABLES)
         # Release the Phase 2 tables; Phase 3 reads the saved files
         del requests, business
-    # Phase 3: integration
-    requests, businesses = run_timed("integration_shared", runtime, MEMORY_SAMPLE_SECONDS, run_integration_shared,
-                                     PROCESSED)
-    a_links = run_timed("strategy_a", runtime, MEMORY_SAMPLE_SECONDS, run_strategy_a, requests, businesses,
-                        phase3_log, PROCESSED)
-    vectorizer, b_mapping = run_timed("strategy_b", runtime, MEMORY_SAMPLE_SECONDS, run_strategy_b, requests,
-                                      businesses, phase3_log, PROCESSED)
-    c_links = run_timed("strategy_c", runtime, MEMORY_SAMPLE_SECONDS, run_strategy_c, a_links, requests, businesses,
-                        vectorizer, phase3_log, PROCESSED)
-    run_timed("integration_results", runtime, MEMORY_SAMPLE_SECONDS, run_integration_results, requests, businesses,
-              a_links, b_mapping, c_links, phase3_log, PROCESSED, TABLES)
+    if start <= 3:
+        # Phase 3: integration
+        requests, businesses = run_timed("integration_shared", runtime, MEMORY_SAMPLE_SECONDS,
+                                         run_integration_shared, PROCESSED)
+        a_links = run_timed("strategy_a", runtime, MEMORY_SAMPLE_SECONDS, run_strategy_a, requests, businesses,
+                            phase3_log, PROCESSED)
+        vectorizer, b_mapping = run_timed("strategy_b", runtime, MEMORY_SAMPLE_SECONDS, run_strategy_b, requests,
+                                          businesses, phase3_log, PROCESSED)
+        c_links = run_timed("strategy_c", runtime, MEMORY_SAMPLE_SECONDS, run_strategy_c, a_links, requests,
+                            businesses, vectorizer, phase3_log, PROCESSED)
+        run_timed("integration_results", runtime, MEMORY_SAMPLE_SECONDS, run_integration_results, requests,
+                  businesses, a_links, b_mapping, c_links, phase3_log, PROCESSED, TABLES)
+        # Release the Phase 3 tables; Phase 4 reads the saved files
+        del requests, businesses, a_links, vectorizer, b_mapping, c_links
+    # Phase 4: analysis
+    run_timed("analysis", runtime, MEMORY_SAMPLE_SECONDS, run_analysis, PROCESSED, TABLES, PLOTS)
+    # Runtime and peak memory of every stage, written by a full run only
+    if start == 1:
+        write_table(pd.DataFrame(runtime), TABLES / "runtime.csv")
     # Print the step counts, runtimes and peak memory
-    print(pd.DataFrame(log + phase3_log, columns=STEP_COUNT_COLUMNS).to_string(index=False))
+    if log or phase3_log:
+        print(pd.DataFrame(log + phase3_log, columns=STEP_COUNT_COLUMNS).to_string(index=False))
     for row in runtime:
         print(f"{row['stage']}: {row['runtime_seconds']} s, peak memory {row['peak_memory_mb']} MB")
 

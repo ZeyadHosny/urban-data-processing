@@ -1,0 +1,69 @@
+"""Unit tests for analysis.plots."""
+import math
+import unittest
+
+import pandas as pd
+
+from pipeline.analysis import plot_complaint_hexbin, plot_group_type_shares, plot_zip_correlation, plot_zip_hotspots
+
+
+# Function to build a small ZIP count table
+def counts_table():
+    """
+    Description:
+    - Three shared ZIP codes and one complaint-only ZIP code.
+
+    Input arguments:
+        None.
+
+    Return:
+        pandas.DataFrame: columns zip_code, complaint_count, business_count, is_in_both_datasets.
+    """
+    return pd.DataFrame({"zip_code": ["19103", "19104", "19107", "88888"],
+                         "complaint_count": pd.array([30, 20, 10, 4], dtype="Int64"),
+                         "business_count": pd.array([5, 9, 2, None], dtype="Int64"),
+                         "is_in_both_datasets": [True, True, True, False]})
+
+
+class TestPlots(unittest.TestCase):
+    """Figures built from small tables."""
+
+    def test_zip_hotspots_top_shared_zips(self):
+        """Top 2 -> the 2 shared ZIP codes with the most complaints, highest at the top."""
+        labels = plot_zip_hotspots(counts_table(), 2).axes[0].get_yticklabels()
+        top_down = sorted(labels, key=lambda label: -label.get_position()[1])
+        self.assertEqual([label.get_text() for label in top_down], ["19103", "19104"])
+
+    def test_hexbin_regular_cells_count_every_complaint(self):
+        """Five complaints -> counts sum to 5; hexagons 0.4 km wide, height 2 / sqrt(3) times the width."""
+        complaints = pd.DataFrame({"latitude": [39.95, 39.95, 39.96, 39.97, 39.98],
+                                   "longitude": [-75.16, -75.16, -75.15, -75.14, -75.13]})
+        fig, cells = plot_complaint_hexbin(complaints, 400)
+        self.assertEqual(cells.sum(), 5)
+        vertices = fig.axes[0].collections[0].get_paths()[0].vertices
+        width, height = vertices[:, 0].max() - vertices[:, 0].min(), vertices[:, 1].max() - vertices[:, 1].min()
+        self.assertAlmostEqual(width, 0.4, places=6)
+        self.assertAlmostEqual(height / width, 2 / math.sqrt(3), places=6)
+
+    def test_zip_correlation_shared_points_only(self):
+        """Three shared ZIP codes -> three points."""
+        correlation = pd.DataFrame([{"method": "Spearman", "zip_count": 3, "rho": 0.5, "p_value_nominal": 0.67}])
+        axes = plot_zip_correlation(counts_table(), correlation).axes[0]
+        self.assertEqual(len(axes.collections[0].get_offsets()), 3)
+
+    def test_group_heatmap_order_and_coverage(self):
+        """Shares for food, shopping and a group without shown types -> given row order, groups sorted, 0.0-80.0%."""
+        shares = pd.DataFrame({"category_group": ["shopping", "food", "food", "pets"],
+                               "service_type": ["graffiti removal", "graffiti removal", "rubbish collection",
+                                                "noise complaint"],
+                               "share": [0.8, 0.4, 0.2, 1.0]})
+        fig = plot_group_type_shares(shares, [("rubbish collection", 9), ("graffiti removal", 5)], 200)
+        axes = fig.axes[0]
+        self.assertEqual([label.get_text() for label in axes.get_yticklabels()],
+                         ["rubbish collection", "graffiti removal"])
+        self.assertEqual([label.get_text() for label in axes.get_xticklabels()], ["food", "pets", "shopping"])
+        self.assertIn("0.0-80.0%", " ".join(text.get_text() for text in fig.texts))
+
+
+if __name__ == "__main__":
+    unittest.main()
