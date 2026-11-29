@@ -14,7 +14,7 @@
 
 - Import project names from feature packages only: `from pipeline.cleaning import dedupe_311_exact`.
 - Never modify inputs; return new tables. Keep column and row order.
-- Comments: short, clear and precise.
+- Comments: short, clear and precise; one short line above each important step (no period), never at line ends.
 - One `# Function to ...` line above each function and test helper, then this docstring:
 
 ```python

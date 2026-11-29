@@ -1,0 +1,12 @@
+table,check,changed_count,newly_missing_count,already_missing_count,flagged_count
+311,coordinates: parse,,0,269986,
+311,coordinates: swapped,0,,,
+311,coordinates: valid range,,0,,
+311,coordinates: zero,,0,,
+311,zip_code: 5-digit format,0,0,274208,
+yelp_business,coordinates: parse,,0,0,
+yelp_business,coordinates: swapped,0,,,
+yelp_business,coordinates: valid range,,0,,
+yelp_business,coordinates: zero,,0,,
+yelp_business,zip_code: 5-digit format,0,0,0,
+yelp_business,outside_philadelphia,,,0,29

@@ -1,0 +1,1703 @@
+category_group,group_business_count,group_complaint_count,service_type,complaint_count,share
+active life,617,45460,graffiti removal,4828,0.10620325560932688
+active life,617,45460,rubbish collection,4123,0.09069511658600968
+active life,617,45460,illegal dumping,3622,0.07967443906731192
+active life,617,45460,information request,3187,0.07010558732952046
+active life,617,45460,abandoned vehicle,2624,0.05772107347118346
+active life,617,45460,recyclables collection,2500,0.05499340079190497
+active life,617,45460,sanitation violation,1653,0.03636163660360757
+active life,617,45460,street light outage,1595,0.03508578970523537
+active life,617,45460,other (streets),1298,0.02855257369115706
+active life,617,45460,property maintenance exterior,1155,0.025406951165860097
+active life,617,45460,pothole repair,1077,0.02369115706115266
+active life,617,45460,cave-in repair,1072,0.02358117025956885
+active life,617,45460,traffic signal emergency,1054,0.023185217773867135
+active life,617,45460,ditch repair,1019,0.022415310162780467
+active life,617,45460,dangerous sidewalk,855,0.0188077430708315
+active life,617,45460,short dumping,777,0.017091948966124065
+active life,617,45460,traffic (other),771,0.016959964804223494
+active life,617,45460,unlicensed business complaint,721,0.015860096788385392
+active life,617,45460,street trees,705,0.015508139023317201
+active life,617,45460,property maintenance interior,695,0.015288165420149581
+active life,617,45460,work underway without permits,671,0.014760228772547294
+active life,617,45460,inlet cleaning,581,0.012780466344038715
+active life,617,45460,vacant lot,532,0.011702595688517378
+active life,617,45460,row,531,0.011680598328200616
+active life,617,45460,homeless encampment,491,0.010800703915530136
+active life,617,45460,service not needed,479,0.010536735591728992
+active life,617,45460,work underway in violation of permit requirements,398,0.008754949406071272
+active life,617,45460,exterior high weeds,397,0.00873295204575451
+active life,617,45460,street light(other),395,0.008688957325120986
+active life,617,45460,vacant property,369,0.008117025956885173
+active life,617,45460,traffic calming request,361,0.007941047074351077
+active life,617,45460,icy road surface,293,0.006445226572811263
+active life,617,45460,shoveling,288,0.006335239771227453
+active life,617,45460,sidewalk sterilization,232,0.005103387593488782
+active life,617,45460,depression,222,0.0048834139903211615
+active life,617,45460,dumpster violation,219,0.004817421909370875
+active life,617,45460,building structurally dangerous (occupied),176,0.00387153541575011
+active life,617,45460,stop sign repair,175,0.003849538055433348
+active life,617,45460,residence without heat (october 1 to april 15th),171,0.0037615486141663003
+active life,617,45460,grounds maintenance,167,0.003673559172899252
+active life,617,45460,residential fire safety complaint,167,0.003673559172899252
+active life,617,45460,line striping,165,0.003629564452265728
+active life,617,45460,smoke detector,165,0.003629564452265728
+active life,617,45460,mechanical maintenance,150,0.0032996040475142983
+active life,617,45460,dead animal in street,136,0.0029916410030796305
+active life,617,45460,demolition complaint,136,0.0029916410030796305
+active life,617,45460,broken main drain/raw sewage within property,133,0.0029256489221293445
+active life,617,45460,building structurally dangerous (vacant),132,0.0029036515618125823
+active life,617,45460,street paving,130,0.0028596568411790586
+active life,617,45460,private tree complaint,127,0.0027936647602287727
+active life,617,45460,hydrant knocked down,124,0.0027276726792784868
+active life,617,45460,alley light outage,106,0.0023317201935767707
+active life,617,45460,tree maintenance,105,0.002309722833260009
+active life,617,45460,multi-family (3 or more) dwelling complaint,100,0.002199736031676199
+active life,617,45460,manhole other problem,94,0.002067751869775627
+active life,617,45460,complaint (streets),93,0.0020457545094588647
+active life,617,45460,restaurant or commercial complaint,91,0.002001759788825341
+active life,617,45460,vendor complaint,89,0.001957765068191817
+active life,617,45460,ada curb ramp,83,0.0018257809062912451
+active life,617,45460,short term rental complaint,83,0.0018257809062912451
+active life,617,45460,licenses,68,0.0014958205015398152
+active life,617,45460,janitorial maintenance,63,0.0013858336999560052
+active life,617,45460,needle collection,61,0.0013418389793224813
+active life,617,45460,kb escalations,44,0.0009678838539375275
+active life,617,45460,manhole cover missing,44,0.0009678838539375275
+active life,617,45460,high rise complaint,38,0.0008358996920369556
+active life,617,45460,plastic bag complaint,34,0.0007479102507699076
+active life,617,45460,abandoned bike,32,0.0007039155301363836
+active life,617,45460,eclipse help,31,0.0006819181698196217
+active life,617,45460,digital navigator request,30,0.0006599208095028596
+active life,617,45460,push-up,27,0.0005939287285525737
+active life,617,45460,snow removal,23,0.0005059392872855257
+active life,617,45460,parks and rec safety and maintenance,15,0.0003299604047514298
+active life,617,45460,complaint against fire or ems,12,0.0002639683238011439
+active life,617,45460,tax issue,12,0.0002639683238011439
+active life,617,45460,eclipse,10,0.0002199736031676199
+active life,617,45460,police complaint,9,0.0001979762428508579
+active life,617,45460,miscellaneous,7,0.0001539815222173339
+active life,617,45460,permit,5,0.00010998680158380995
+active life,617,45460,programs,5,0.00010998680158380995
+active life,617,45460,emergency transfer,1,2.199736031676199e-05
+active life,617,45460,other from 311-hwy,1,2.199736031676199e-05
+arts & entertainment,571,39677,graffiti removal,4376,0.1102905965672808
+arts & entertainment,571,39677,rubbish collection,3707,0.09342944275020792
+arts & entertainment,571,39677,illegal dumping,3360,0.08468382186153187
+arts & entertainment,571,39677,information request,2845,0.07170400987977922
+arts & entertainment,571,39677,recyclables collection,2118,0.05338105199485848
+arts & entertainment,571,39677,abandoned vehicle,1939,0.048869622199259014
+arts & entertainment,571,39677,sanitation violation,1576,0.039720745016004234
+arts & entertainment,571,39677,street light outage,1410,0.03553696095974998
+arts & entertainment,571,39677,other (streets),1159,0.02921087783854626
+arts & entertainment,571,39677,property maintenance exterior,930,0.023439272122388284
+arts & entertainment,571,39677,pothole repair,899,0.02265796305164201
+arts & entertainment,571,39677,traffic signal emergency,868,0.021876653980895732
+arts & entertainment,571,39677,ditch repair,843,0.02124656602061648
+arts & entertainment,571,39677,cave-in repair,822,0.020717292133981904
+arts & entertainment,571,39677,dangerous sidewalk,758,0.019104266955667012
+arts & entertainment,571,39677,short dumping,692,0.01744083474052978
+arts & entertainment,571,39677,property maintenance interior,687,0.017314817148473927
+arts & entertainment,571,39677,traffic (other),676,0.017037578445951055
+arts & entertainment,571,39677,unlicensed business complaint,651,0.016407490485671798
+arts & entertainment,571,39677,vacant lot,645,0.016256269375204777
+arts & entertainment,571,39677,work underway without permits,633,0.015953827154270735
+arts & entertainment,571,39677,street trees,561,0.014139173828666482
+arts & entertainment,571,39677,row,500,0.0126017592055851
+arts & entertainment,571,39677,inlet cleaning,493,0.012425334576706908
+arts & entertainment,571,39677,service not needed,424,0.010686291806336165
+arts & entertainment,571,39677,homeless encampment,402,0.01013181440129042
+arts & entertainment,571,39677,work underway in violation of permit requirements,377,0.009501726441011165
+arts & entertainment,571,39677,street light(other),351,0.00884643496232074
+arts & entertainment,571,39677,vacant property,324,0.008165939965219145
+arts & entertainment,571,39677,shoveling,275,0.006930967563071805
+arts & entertainment,571,39677,traffic calming request,274,0.0069057640446606346
+arts & entertainment,571,39677,exterior high weeds,266,0.006704135897371273
+arts & entertainment,571,39677,sidewalk sterilization,233,0.005872419789802657
+arts & entertainment,571,39677,icy road surface,224,0.005645588124102124
+arts & entertainment,571,39677,dumpster violation,216,0.0054439599768127634
+arts & entertainment,571,39677,residence without heat (october 1 to april 15th),165,0.004158580537843083
+arts & entertainment,571,39677,residential fire safety complaint,161,0.004057766464198402
+arts & entertainment,571,39677,depression,158,0.0039821559089648914
+arts & entertainment,571,39677,building structurally dangerous (occupied),152,0.0038309347984978705
+arts & entertainment,571,39677,stop sign repair,147,0.003704917206442019
+arts & entertainment,571,39677,smoke detector,144,0.0036293066512085087
+arts & entertainment,571,39677,demolition complaint,136,0.0034276785039191473
+arts & entertainment,571,39677,broken main drain/raw sewage within property,121,0.003049625727751594
+arts & entertainment,571,39677,line striping,117,0.002948811654106913
+arts & entertainment,571,39677,street paving,117,0.002948811654106913
+arts & entertainment,571,39677,dead animal in street,114,0.0028732010988734027
+arts & entertainment,571,39677,private tree complaint,112,0.002822794062051062
+arts & entertainment,571,39677,hydrant knocked down,110,0.0027723870252287217
+arts & entertainment,571,39677,building structurally dangerous (vacant),96,0.002419537767472339
+arts & entertainment,571,39677,vendor complaint,93,0.0023439272122388285
+arts & entertainment,571,39677,multi-family (3 or more) dwelling complaint,90,0.002268316657005318
+arts & entertainment,571,39677,alley light outage,89,0.0022431131385941476
+arts & entertainment,571,39677,grounds maintenance,88,0.0022179096201829776
+arts & entertainment,571,39677,restaurant or commercial complaint,88,0.0022179096201829776
+arts & entertainment,571,39677,manhole other problem,80,0.0020162814728936157
+arts & entertainment,571,39677,ada curb ramp,77,0.0019406709176601053
+arts & entertainment,571,39677,mechanical maintenance,77,0.0019406709176601053
+arts & entertainment,571,39677,complaint (streets),73,0.0018398568440154246
+arts & entertainment,571,39677,licenses,58,0.0014618040678478716
+arts & entertainment,571,39677,short term rental complaint,57,0.0014366005494367013
+arts & entertainment,571,39677,needle collection,51,0.0012853794389696802
+arts & entertainment,571,39677,kb escalations,43,0.0010837512916803186
+arts & entertainment,571,39677,plastic bag complaint,40,0.0010081407364468079
+arts & entertainment,571,39677,manhole cover missing,38,0.0009577336996244676
+arts & entertainment,571,39677,high rise complaint,36,0.0009073266628021272
+arts & entertainment,571,39677,tree maintenance,33,0.0008317161075686166
+arts & entertainment,571,39677,janitorial maintenance,28,0.0007056985155127656
+arts & entertainment,571,39677,eclipse help,27,0.0006804949971015954
+arts & entertainment,571,39677,abandoned bike,26,0.0006552914786904252
+arts & entertainment,571,39677,digital navigator request,23,0.0005796809234569146
+arts & entertainment,571,39677,push-up,22,0.0005544774050457444
+arts & entertainment,571,39677,snow removal,17,0.0004284598129898934
+arts & entertainment,571,39677,tax issue,11,0.0002772387025228722
+arts & entertainment,571,39677,eclipse,9,0.0002268316657005318
+arts & entertainment,571,39677,parks and rec safety and maintenance,8,0.0002016281472893616
+arts & entertainment,571,39677,police complaint,8,0.0002016281472893616
+arts & entertainment,571,39677,complaint against fire or ems,7,0.0001764246288781914
+arts & entertainment,571,39677,miscellaneous,7,0.0001764246288781914
+arts & entertainment,571,39677,programs,5,0.00012601759205585098
+arts & entertainment,571,39677,permit,3,7.561055523351059e-05
+arts & entertainment,571,39677,other from 311-hwy,1,2.52035184111702e-05
+automotive,645,55408,abandoned vehicle,5011,0.09043820386947733
+automotive,645,55408,rubbish collection,4949,0.08931923187987294
+automotive,645,55408,illegal dumping,4463,0.08054793531619983
+automotive,645,55408,graffiti removal,3899,0.07036889979786312
+automotive,645,55408,information request,3388,0.061146404851285016
+automotive,645,55408,recyclables collection,2824,0.05096736933294831
+automotive,645,55408,property maintenance exterior,1998,0.036059774761767256
+automotive,645,55408,sanitation violation,1919,0.03463398787178747
+automotive,645,55408,street light outage,1784,0.032197516604100494
+automotive,645,55408,other (streets),1591,0.028714265088073926
+automotive,645,55408,pothole repair,1449,0.02615145827317355
+automotive,645,55408,traffic signal emergency,1254,0.022632110886514584
+automotive,645,55408,ditch repair,1155,0.0208453652902108
+automotive,645,55408,unlicensed business complaint,1139,0.020556598325151602
+automotive,645,55408,property maintenance interior,1025,0.018499133699104824
+automotive,645,55408,vacant lot,1024,0.018481085763788624
+automotive,645,55408,cave-in repair,1020,0.01840889402252382
+automotive,645,55408,dangerous sidewalk,938,0.016928963326595436
+automotive,645,55408,short dumping,938,0.016928963326595436
+automotive,645,55408,work underway without permits,885,0.015972422754836846
+automotive,645,55408,exterior high weeds,861,0.015539272307248051
+automotive,645,55408,traffic (other),858,0.01548512850129945
+automotive,645,55408,street trees,809,0.01460077967080566
+automotive,645,55408,vacant property,748,0.01349985561651747
+automotive,645,55408,inlet cleaning,638,0.011514582731735489
+automotive,645,55408,homeless encampment,589,0.010630233901241699
+automotive,645,55408,service not needed,557,0.010052699971123303
+automotive,645,55408,row,449,0.008103522956973723
+automotive,645,55408,smoke detector,433,0.007814755991914526
+automotive,645,55408,traffic calming request,431,0.007778660121282126
+automotive,645,55408,street light(other),402,0.00725526999711233
+automotive,645,55408,work underway in violation of permit requirements,381,0.006876263355472134
+automotive,645,55408,shoveling,339,0.006118250072191741
+automotive,645,55408,icy road surface,308,0.005558764077389547
+automotive,645,55408,private tree complaint,278,0.005017326017903552
+automotive,645,55408,dumpster violation,252,0.004548079699682356
+automotive,645,55408,residential fire safety complaint,243,0.004385648281836558
+automotive,645,55408,residence without heat (october 1 to april 15th),239,0.004313456540571759
+automotive,645,55408,depression,235,0.004241264799306959
+automotive,645,55408,broken main drain/raw sewage within property,224,0.0040427375108287615
+automotive,645,55408,sidewalk sterilization,221,0.0039885937048801615
+automotive,645,55408,alley light outage,219,0.003952497834247762
+automotive,645,55408,building structurally dangerous (occupied),210,0.0037900664164019636
+automotive,645,55408,street paving,204,0.0036817788045047646
+automotive,645,55408,dead animal in street,194,0.0035012994513427664
+automotive,645,55408,stop sign repair,191,0.003447155645394167
+automotive,645,55408,building structurally dangerous (vacant),186,0.003356915968813168
+automotive,645,55408,line striping,165,0.0029779093271729714
+automotive,645,55408,hydrant knocked down,146,0.0026349985561651746
+automotive,645,55408,demolition complaint,144,0.0025989026855327752
+automotive,645,55408,vendor complaint,131,0.0023642795264221775
+automotive,645,55408,complaint (streets),126,0.002274039849841178
+automotive,645,55408,grounds maintenance,120,0.002165752237943979
+automotive,645,55408,restaurant or commercial complaint,116,0.00209356049667918
+automotive,645,55408,manhole other problem,112,0.0020213687554143807
+automotive,645,55408,multi-family (3 or more) dwelling complaint,91,0.0016423621137741842
+automotive,645,55408,short term rental complaint,82,0.0014799306959283858
+automotive,645,55408,mechanical maintenance,81,0.001461882760612186
+automotive,645,55408,licenses,78,0.0014077389546635864
+automotive,645,55408,ada curb ramp,74,0.0013355472133987872
+automotive,645,55408,needle collection,64,0.001155067860236789
+automotive,645,55408,tree maintenance,62,0.0011189719896043892
+automotive,645,55408,manhole cover missing,52,0.000938492636442391
+automotive,645,55408,digital navigator request,46,0.000830205024545192
+automotive,645,55408,kb escalations,45,0.0008121570892289922
+automotive,645,55408,eclipse help,44,0.0007941091539127923
+automotive,645,55408,janitorial maintenance,41,0.0007399653479641929
+automotive,645,55408,high rise complaint,31,0.0005594859948021946
+automotive,645,55408,plastic bag complaint,31,0.0005594859948021946
+automotive,645,55408,push-up,31,0.0005594859948021946
+automotive,645,55408,abandoned bike,27,0.00048729425353739533
+automotive,645,55408,snow removal,22,0.00039705457695639616
+automotive,645,55408,police complaint,18,0.0003248628356915969
+automotive,645,55408,eclipse,15,0.0002707190297429974
+automotive,645,55408,tax issue,13,0.00023462315911059774
+automotive,645,55408,complaint against fire or ems,12,0.0002165752237943979
+automotive,645,55408,miscellaneous,12,0.0002165752237943979
+automotive,645,55408,permit,11,0.00019852728847819808
+automotive,645,55408,parks and rec safety and maintenance,9,0.00016243141784579845
+automotive,645,55408,emergency transfer,2,3.6095870632399656e-05
+automotive,645,55408,other from 311-hwy,1,1.8047935316199828e-05
+automotive,645,55408,programs,1,1.8047935316199828e-05
+beauty & spas,1301,71958,rubbish collection,7011,0.09743183523722171
+beauty & spas,1301,71958,illegal dumping,6071,0.08436865949581701
+beauty & spas,1301,71958,graffiti removal,5717,0.07944912309958586
+beauty & spas,1301,71958,abandoned vehicle,5200,0.07226437644181329
+beauty & spas,1301,71958,information request,4139,0.05751966424858945
+beauty & spas,1301,71958,recyclables collection,3875,0.053850857444620474
+beauty & spas,1301,71958,sanitation violation,2661,0.03697990494455099
+beauty & spas,1301,71958,street light outage,2408,0.03346396509074738
+beauty & spas,1301,71958,property maintenance exterior,2297,0.031921398593624056
+beauty & spas,1301,71958,other (streets),2079,0.028891853581255733
+beauty & spas,1301,71958,pothole repair,1718,0.023875038216737542
+beauty & spas,1301,71958,ditch repair,1598,0.022207398760388006
+beauty & spas,1301,71958,cave-in repair,1503,0.020887184190777952
+beauty & spas,1301,71958,unlicensed business complaint,1472,0.02045637733122099
+beauty & spas,1301,71958,property maintenance interior,1411,0.019608660607576642
+beauty & spas,1301,71958,traffic signal emergency,1408,0.019566969621167902
+beauty & spas,1301,71958,short dumping,1302,0.01809388810139248
+beauty & spas,1301,71958,dangerous sidewalk,1263,0.01755190527807888
+beauty & spas,1301,71958,street trees,1231,0.017107201423052335
+beauty & spas,1301,71958,work underway without permits,1131,0.01571750187609439
+beauty & spas,1301,71958,vacant lot,1127,0.01566191389421607
+beauty & spas,1301,71958,traffic (other),1122,0.015592428916868174
+beauty & spas,1301,71958,inlet cleaning,1014,0.01409155340615359
+beauty & spas,1301,71958,exterior high weeds,937,0.01302148475499597
+beauty & spas,1301,71958,vacant property,831,0.011548403235220545
+beauty & spas,1301,71958,service not needed,735,0.010214291670140915
+beauty & spas,1301,71958,row,655,0.009102532032574558
+beauty & spas,1301,71958,homeless encampment,638,0.008866283109591706
+beauty & spas,1301,71958,work underway in violation of permit requirements,549,0.0076294505127991324
+beauty & spas,1301,71958,traffic calming request,543,0.007546068539981656
+beauty & spas,1301,71958,street light(other),519,0.007212540648711748
+beauty & spas,1301,71958,smoke detector,516,0.00717084966230301
+beauty & spas,1301,71958,shoveling,446,0.006198059979432446
+beauty & spas,1301,71958,icy road surface,376,0.005225270296561883
+beauty & spas,1301,71958,depression,364,0.00505850635092693
+beauty & spas,1301,71958,residential fire safety complaint,339,0.004711081464187443
+beauty & spas,1301,71958,broken main drain/raw sewage within property,334,0.004641596486839546
+beauty & spas,1301,71958,dumpster violation,329,0.004572111509491648
+beauty & spas,1301,71958,residence without heat (october 1 to april 15th),320,0.0044470385502654326
+beauty & spas,1301,71958,building structurally dangerous (occupied),309,0.0042941716001000585
+beauty & spas,1301,71958,private tree complaint,309,0.0042941716001000585
+beauty & spas,1301,71958,sidewalk sterilization,305,0.00423858361822174
+beauty & spas,1301,71958,alley light outage,284,0.003946746713360571
+beauty & spas,1301,71958,street paving,242,0.0033630729036382336
+beauty & spas,1301,71958,stop sign repair,234,0.0032518969398815977
+beauty & spas,1301,71958,building structurally dangerous (vacant),219,0.0030434420078379056
+beauty & spas,1301,71958,dead animal in street,218,0.003029545012368326
+beauty & spas,1301,71958,line striping,208,0.002890575057672531
+beauty & spas,1301,71958,demolition complaint,207,0.0028766780622029517
+beauty & spas,1301,71958,complaint (streets),194,0.0026960171210984184
+beauty & spas,1301,71958,grounds maintenance,167,0.002320798243419773
+beauty & spas,1301,71958,hydrant knocked down,165,0.0022930042524806136
+beauty & spas,1301,71958,vendor complaint,145,0.002015064343089024
+beauty & spas,1301,71958,multi-family (3 or more) dwelling complaint,143,0.001987270352149865
+beauty & spas,1301,71958,restaurant or commercial complaint,142,0.0019733733566802856
+beauty & spas,1301,71958,mechanical maintenance,131,0.0018205064065149115
+beauty & spas,1301,71958,manhole other problem,121,0.0016815364518191168
+beauty & spas,1301,71958,ada curb ramp,105,0.0014591845243058451
+beauty & spas,1301,71958,short term rental complaint,101,0.0014035965424275272
+beauty & spas,1301,71958,licenses,94,0.0013063175741404708
+beauty & spas,1301,71958,needle collection,81,0.0011256566330359375
+beauty & spas,1301,71958,tree maintenance,81,0.0011256566330359375
+beauty & spas,1301,71958,janitorial maintenance,63,0.0008755107145835071
+beauty & spas,1301,71958,digital navigator request,54,0.0007504377553572918
+beauty & spas,1301,71958,manhole cover missing,52,0.0007226437644181328
+beauty & spas,1301,71958,eclipse help,49,0.0006809527780093944
+beauty & spas,1301,71958,kb escalations,45,0.0006253647961310764
+beauty & spas,1301,71958,high rise complaint,43,0.0005975708051919175
+beauty & spas,1301,71958,plastic bag complaint,43,0.0005975708051919175
+beauty & spas,1301,71958,abandoned bike,42,0.0005836738097223381
+beauty & spas,1301,71958,push-up,41,0.0005697768142527586
+beauty & spas,1301,71958,snow removal,24,0.00033352789126990745
+beauty & spas,1301,71958,eclipse,21,0.00029183690486116903
+beauty & spas,1301,71958,parks and rec safety and maintenance,16,0.00022235192751327164
+beauty & spas,1301,71958,police complaint,16,0.00022235192751327164
+beauty & spas,1301,71958,complaint against fire or ems,15,0.00020845493204369215
+beauty & spas,1301,71958,tax issue,13,0.0001806609411045332
+beauty & spas,1301,71958,miscellaneous,9,0.0001250729592262153
+beauty & spas,1301,71958,permit,7,9.727896828705634e-05
+beauty & spas,1301,71958,emergency transfer,5,6.948497734789738e-05
+beauty & spas,1301,71958,programs,5,6.948497734789738e-05
+beauty & spas,1301,71958,maintenance residential,1,1.3896995469579478e-05
+education,205,24696,graffiti removal,2639,0.106859410430839
+education,205,24696,rubbish collection,2454,0.09936831875607385
+education,205,24696,illegal dumping,1946,0.07879818594104308
+education,205,24696,information request,1897,0.0768140589569161
+education,205,24696,recyclables collection,1182,0.047862001943634595
+education,205,24696,street light outage,1014,0.04105928085519922
+education,205,24696,abandoned vehicle,1011,0.040937803692905735
+education,205,24696,sanitation violation,928,0.03757693553611921
+education,205,24696,other (streets),774,0.03134110787172012
+education,205,24696,traffic signal emergency,618,0.0250242954324587
+education,205,24696,property maintenance exterior,606,0.02453838678328474
+education,205,24696,pothole repair,581,0.02352607709750567
+education,205,24696,ditch repair,559,0.022635244574020084
+education,205,24696,cave-in repair,533,0.02158244250080985
+education,205,24696,property maintenance interior,490,0.01984126984126984
+education,205,24696,dangerous sidewalk,467,0.018909944930353095
+education,205,24696,traffic (other),433,0.017533203757693554
+education,205,24696,short dumping,422,0.01708778749595076
+education,205,24696,street trees,390,0.015792031098153546
+education,205,24696,unlicensed business complaint,374,0.01514415289925494
+education,205,24696,work underway without permits,341,0.013807904114026564
+education,205,24696,service not needed,338,0.013686426951733074
+education,205,24696,inlet cleaning,330,0.01336248785228377
+education,205,24696,row,307,0.012431162941367023
+education,205,24696,street light(other),246,0.009961127308066083
+education,205,24696,work underway in violation of permit requirements,215,0.008705863297700032
+education,205,24696,homeless encampment,211,0.00854389374797538
+education,205,24696,vacant lot,186,0.007531584062196307
+education,205,24696,sidewalk sterilization,173,0.007005183025591189
+education,205,24696,traffic calming request,171,0.006924198250728863
+education,205,24696,vacant property,158,0.006397797214123745
+education,205,24696,shoveling,153,0.00619533527696793
+education,205,24696,icy road surface,152,0.006154842889536767
+education,205,24696,dumpster violation,146,0.00591188856494979
+education,205,24696,exterior high weeds,140,0.005668934240362812
+education,205,24696,residence without heat (october 1 to april 15th),104,0.004211208292840946
+education,205,24696,depression,103,0.004170715905409783
+education,205,24696,building structurally dangerous (occupied),98,0.003968253968253968
+education,205,24696,line striping,95,0.0038467768059604794
+education,205,24696,residential fire safety complaint,91,0.0036848072562358277
+education,205,24696,smoke detector,88,0.0035633300939423387
+education,205,24696,demolition complaint,79,0.0031988986070618725
+education,205,24696,stop sign repair,76,0.0030774214447683835
+education,205,24696,building structurally dangerous (vacant),75,0.0030369290573372208
+education,205,24696,dead animal in street,73,0.002955944282474895
+education,205,24696,mechanical maintenance,72,0.0029154518950437317
+education,205,24696,street paving,70,0.002834467120181406
+education,205,24696,grounds maintenance,69,0.002793974732750243
+education,205,24696,private tree complaint,69,0.002793974732750243
+education,205,24696,hydrant knocked down,68,0.00275348234531908
+education,205,24696,ada curb ramp,67,0.0027129899578879173
+education,205,24696,manhole other problem,64,0.0025915127955944283
+education,205,24696,broken main drain/raw sewage within property,61,0.0024700356333009392
+education,205,24696,multi-family (3 or more) dwelling complaint,61,0.0024700356333009392
+education,205,24696,restaurant or commercial complaint,59,0.0023890508584386134
+education,205,24696,complaint (streets),55,0.0022270813087139616
+education,205,24696,vendor complaint,54,0.002186588921282799
+education,205,24696,alley light outage,48,0.001943634596695821
+education,205,24696,kb escalations,41,0.0016601878846776805
+education,205,24696,short term rental complaint,40,0.0016196954972465176
+education,205,24696,licenses,37,0.0014982183349530288
+education,205,24696,plastic bag complaint,29,0.0011742792355037253
+education,205,24696,needle collection,27,0.0010932944606413995
+education,205,24696,tree maintenance,27,0.0010932944606413995
+education,205,24696,abandoned bike,24,0.0009718172983479105
+education,205,24696,eclipse help,24,0.0009718172983479105
+education,205,24696,digital navigator request,22,0.0008908325234855847
+education,205,24696,high rise complaint,22,0.0008908325234855847
+education,205,24696,manhole cover missing,21,0.0008503401360544217
+education,205,24696,janitorial maintenance,18,0.0007288629737609329
+education,205,24696,push-up,17,0.00068837058632977
+education,205,24696,snow removal,14,0.0005668934240362812
+education,205,24696,parks and rec safety and maintenance,8,0.00032393909944930353
+education,205,24696,tax issue,8,0.00032393909944930353
+education,205,24696,complaint against fire or ems,7,0.0002834467120181406
+education,205,24696,eclipse,7,0.0002834467120181406
+education,205,24696,police complaint,6,0.00024295432458697764
+education,205,24696,miscellaneous,5,0.0002024619371558147
+education,205,24696,programs,4,0.00016196954972465177
+education,205,24696,permit,3,0.00012147716229348882
+education,205,24696,emergency transfer,1,4.049238743116294e-05
+event planning & services,736,49898,rubbish collection,4642,0.09302978075273557
+event planning & services,736,49898,graffiti removal,4555,0.09128622389674937
+event planning & services,736,49898,illegal dumping,4100,0.0821676219487755
+event planning & services,736,49898,information request,3272,0.06557377049180328
+event planning & services,736,49898,abandoned vehicle,3208,0.0642911539540663
+event planning & services,736,49898,recyclables collection,2691,0.05393001723515973
+event planning & services,736,49898,street light outage,1753,0.03513166860395206
+event planning & services,736,49898,sanitation violation,1718,0.03443023768487715
+event planning & services,736,49898,other (streets),1478,0.02962042566836346
+event planning & services,736,49898,property maintenance exterior,1440,0.02885887209908213
+event planning & services,736,49898,pothole repair,1263,0.025311635736903284
+event planning & services,736,49898,traffic signal emergency,1217,0.024389755100404826
+event planning & services,736,49898,cave-in repair,1116,0.02236562587678865
+event planning & services,736,49898,ditch repair,1099,0.02202493085895226
+event planning & services,736,49898,dangerous sidewalk,945,0.018938634815022646
+event planning & services,736,49898,property maintenance interior,921,0.01845765361337128
+event planning & services,736,49898,unlicensed business complaint,852,0.01707483265862359
+event planning & services,736,49898,short dumping,838,0.016794260290993627
+event planning & services,736,49898,traffic (other),810,0.016233115555733698
+event planning & services,736,49898,street trees,799,0.016012665838310153
+event planning & services,736,49898,vacant lot,780,0.015631889053669485
+event planning & services,736,49898,work underway without permits,756,0.015150907852018117
+event planning & services,736,49898,inlet cleaning,593,0.011884243857469237
+event planning & services,736,49898,vacant property,546,0.01094232233756864
+event planning & services,736,49898,service not needed,497,0.009960319050863762
+event planning & services,736,49898,exterior high weeds,486,0.009739869333440218
+event planning & services,736,49898,row,478,0.009579542266223096
+event planning & services,736,49898,homeless encampment,430,0.008617579862920357
+event planning & services,736,49898,street light(other),403,0.008076476011062568
+event planning & services,736,49898,work underway in violation of permit requirements,381,0.00763557657621548
+event planning & services,736,49898,traffic calming request,359,0.007194677141368392
+event planning & services,736,49898,icy road surface,336,0.006733736823119163
+event planning & services,736,49898,shoveling,287,0.005751733536414285
+event planning & services,736,49898,smoke detector,278,0.005571365585795022
+event planning & services,736,49898,depression,253,0.005070343500741513
+event planning & services,736,49898,dumpster violation,244,0.004889975550122249
+event planning & services,736,49898,sidewalk sterilization,228,0.0045693214156880034
+event planning & services,736,49898,residential fire safety complaint,216,0.004328830814862319
+event planning & services,736,49898,residence without heat (october 1 to april 15th),214,0.004288749048058038
+event planning & services,736,49898,alley light outage,194,0.003887931380015231
+event planning & services,736,49898,building structurally dangerous (occupied),189,0.0037877269630045294
+event planning & services,736,49898,stop sign repair,186,0.003727604312798108
+event planning & services,736,49898,broken main drain/raw sewage within property,181,0.0036273998957874064
+event planning & services,736,49898,private tree complaint,173,0.0034670728285702834
+event planning & services,736,49898,grounds maintenance,161,0.003226582227744599
+event planning & services,736,49898,street paving,157,0.0031464186941360375
+event planning & services,736,49898,line striping,155,0.003106336927331757
+event planning & services,736,49898,building structurally dangerous (vacant),137,0.0027456010260932303
+event planning & services,736,49898,demolition complaint,135,0.0027055192592889497
+event planning & services,736,49898,mechanical maintenance,129,0.0025852739588761073
+event planning & services,736,49898,complaint (streets),124,0.0024850695418654053
+event planning & services,736,49898,hydrant knocked down,116,0.0023247424746482824
+event planning & services,736,49898,dead animal in street,113,0.0022646198244418614
+event planning & services,736,49898,manhole other problem,111,0.0022245380576375808
+event planning & services,736,49898,multi-family (3 or more) dwelling complaint,110,0.0022044971742354405
+event planning & services,736,49898,restaurant or commercial complaint,110,0.0022044971742354405
+event planning & services,736,49898,vendor complaint,105,0.0021042927572247384
+event planning & services,736,49898,ada curb ramp,92,0.0018437612729969137
+event planning & services,736,49898,licenses,73,0.0014629844883562468
+event planning & services,736,49898,tree maintenance,72,0.0014429436049541065
+event planning & services,736,49898,needle collection,65,0.0013026574211391238
+event planning & services,736,49898,janitorial maintenance,58,0.0011623712373241412
+event planning & services,736,49898,short term rental complaint,58,0.0011623712373241412
+event planning & services,736,49898,kb escalations,44,0.0008817988696941761
+event planning & services,736,49898,manhole cover missing,44,0.0008817988696941761
+event planning & services,736,49898,eclipse help,40,0.0008016353360856146
+event planning & services,736,49898,high rise complaint,40,0.0008016353360856146
+event planning & services,736,49898,plastic bag complaint,40,0.0008016353360856146
+event planning & services,736,49898,snow removal,37,0.0007415126858791936
+event planning & services,736,49898,digital navigator request,31,0.0006212673854663513
+event planning & services,736,49898,abandoned bike,30,0.000601226502064211
+event planning & services,736,49898,push-up,23,0.0004609403182492284
+event planning & services,736,49898,tax issue,17,0.00034069501783638625
+event planning & services,736,49898,parks and rec safety and maintenance,12,0.0002404906008256844
+event planning & services,736,49898,police complaint,12,0.0002404906008256844
+event planning & services,736,49898,miscellaneous,11,0.00022044971742354402
+event planning & services,736,49898,eclipse,9,0.0001803679506192633
+event planning & services,736,49898,complaint against fire or ems,8,0.00016032706721712294
+event planning & services,736,49898,emergency transfer,5,0.00010020441701070183
+event planning & services,736,49898,permit,5,0.00010020441701070183
+event planning & services,736,49898,programs,4,8.016353360856147e-05
+financial services,145,15802,graffiti removal,1375,0.08701430198709025
+financial services,145,15802,information request,1323,0.08372357929376029
+financial services,145,15802,illegal dumping,1255,0.07942032654094418
+financial services,145,15802,rubbish collection,1220,0.07720541703581825
+financial services,145,15802,abandoned vehicle,898,0.05682824958865966
+financial services,145,15802,street light outage,709,0.044867738260979624
+financial services,145,15802,recyclables collection,703,0.04448803948867232
+financial services,145,15802,sanitation violation,611,0.03866599164662701
+financial services,145,15802,other (streets),500,0.03164156435894191
+financial services,145,15802,property maintenance exterior,477,0.030186052398430578
+financial services,145,15802,traffic signal emergency,444,0.02809770915074041
+financial services,145,15802,pothole repair,413,0.026135932160486014
+financial services,145,15802,ditch repair,349,0.02208581192254145
+financial services,145,15802,cave-in repair,311,0.019681053031261865
+financial services,145,15802,property maintenance interior,308,0.019491203645108215
+financial services,145,15802,dangerous sidewalk,292,0.018478673585622073
+financial services,145,15802,unlicensed business complaint,292,0.018478673585622073
+financial services,145,15802,traffic (other),272,0.017213011011264396
+financial services,145,15802,service not needed,253,0.016010631565624604
+financial services,145,15802,short dumping,250,0.015820782179470954
+financial services,145,15802,work underway without permits,247,0.0156309327933173
+financial services,145,15802,vacant lot,212,0.013416023288191367
+financial services,145,15802,street light(other),202,0.01278319200101253
+financial services,145,15802,inlet cleaning,200,0.012656625743576762
+financial services,145,15802,street trees,198,0.012530059486140995
+financial services,145,15802,homeless encampment,179,0.011327680040501203
+financial services,145,15802,exterior high weeds,142,0.0089862042779395
+financial services,145,15802,row,129,0.008163523604607011
+financial services,145,15802,work underway in violation of permit requirements,121,0.007657258574863941
+financial services,145,15802,shoveling,118,0.00746740918871029
+financial services,145,15802,vacant property,109,0.006897861030249336
+financial services,145,15802,dumpster violation,101,0.006391596000506265
+financial services,145,15802,sidewalk sterilization,88,0.005568915327173776
+financial services,145,15802,traffic calming request,88,0.005568915327173776
+financial services,145,15802,smoke detector,85,0.005379065941020124
+financial services,145,15802,icy road surface,80,0.005062650297430705
+financial services,145,15802,line striping,67,0.0042399696240982155
+financial services,145,15802,depression,66,0.004176686495380332
+financial services,145,15802,residence without heat (october 1 to april 15th),66,0.004176686495380332
+financial services,145,15802,building structurally dangerous (occupied),64,0.004050120237944564
+financial services,145,15802,residential fire safety complaint,61,0.0038602708517909124
+financial services,145,15802,vendor complaint,52,0.0032907226933299584
+financial services,145,15802,restaurant or commercial complaint,47,0.002974307049740539
+financial services,145,15802,street paving,46,0.0029110239210226553
+financial services,145,15802,building structurally dangerous (vacant),44,0.002784457663586888
+financial services,145,15802,demolition complaint,44,0.002784457663586888
+financial services,145,15802,broken main drain/raw sewage within property,43,0.002721174534869004
+financial services,145,15802,ada curb ramp,41,0.002594608277433236
+financial services,145,15802,dead animal in street,41,0.002594608277433236
+financial services,145,15802,hydrant knocked down,40,0.0025313251487153526
+financial services,145,15802,kb escalations,40,0.0025313251487153526
+financial services,145,15802,multi-family (3 or more) dwelling complaint,40,0.0025313251487153526
+financial services,145,15802,private tree complaint,40,0.0025313251487153526
+financial services,145,15802,complaint (streets),38,0.0024047588912795848
+financial services,145,15802,stop sign repair,38,0.0024047588912795848
+financial services,145,15802,manhole other problem,33,0.002088343247690166
+financial services,145,15802,alley light outage,28,0.0017719276041007468
+financial services,145,15802,short term rental complaint,28,0.0017719276041007468
+financial services,145,15802,licenses,23,0.0014555119605113276
+financial services,145,15802,needle collection,23,0.0014555119605113276
+financial services,145,15802,plastic bag complaint,21,0.00132894570307556
+financial services,145,15802,high rise complaint,19,0.0012023794456397924
+financial services,145,15802,grounds maintenance,17,0.0010758131882040247
+financial services,145,15802,digital navigator request,16,0.001012530059486141
+financial services,145,15802,eclipse help,14,0.0008859638020503734
+financial services,145,15802,mechanical maintenance,14,0.0008859638020503734
+financial services,145,15802,tree maintenance,14,0.0008859638020503734
+financial services,145,15802,abandoned bike,13,0.0008226806733324896
+financial services,145,15802,manhole cover missing,13,0.0008226806733324896
+financial services,145,15802,snow removal,10,0.0006328312871788382
+financial services,145,15802,eclipse,8,0.0005062650297430705
+financial services,145,15802,police complaint,8,0.0005062650297430705
+financial services,145,15802,push-up,8,0.0005062650297430705
+financial services,145,15802,complaint against fire or ems,5,0.0003164156435894191
+financial services,145,15802,janitorial maintenance,3,0.00018984938615365145
+financial services,145,15802,miscellaneous,3,0.00018984938615365145
+financial services,145,15802,parks and rec safety and maintenance,3,0.00018984938615365145
+financial services,145,15802,tax issue,3,0.00018984938615365145
+financial services,145,15802,permit,2,0.00012656625743576763
+financial services,145,15802,emergency transfer,1,6.328312871788382e-05
+food,3063,100760,rubbish collection,9514,0.094422389837237
+food,3063,100760,illegal dumping,8332,0.08269154426359666
+food,3063,100760,abandoned vehicle,8078,0.08017070265978563
+food,3063,100760,graffiti removal,7256,0.07201270345375149
+food,3063,100760,information request,5663,0.056202858277094085
+food,3063,100760,recyclables collection,5448,0.05406907502977372
+food,3063,100760,sanitation violation,3603,0.03575823739579198
+food,3063,100760,property maintenance exterior,3442,0.034160381103612546
+food,3063,100760,street light outage,3258,0.032334259626836045
+food,3063,100760,other (streets),2898,0.028761413259229852
+food,3063,100760,pothole repair,2455,0.024364827312425567
+food,3063,100760,ditch repair,2164,0.02147677649861056
+food,3063,100760,traffic signal emergency,2114,0.02098054783644303
+food,3063,100760,cave-in repair,2111,0.02095077411671298
+food,3063,100760,vacant lot,2039,0.020236204843191743
+food,3063,100760,property maintenance interior,2006,0.019908693926161174
+food,3063,100760,unlicensed business complaint,1841,0.01827113934100834
+food,3063,100760,short dumping,1781,0.017675664946407304
+food,3063,100760,dangerous sidewalk,1673,0.016603811036125446
+food,3063,100760,street trees,1661,0.016484716157205242
+food,3063,100760,work underway without permits,1610,0.01597856292179436
+food,3063,100760,traffic (other),1515,0.015035728463676063
+food,3063,100760,exterior high weeds,1432,0.014211988884477967
+food,3063,100760,vacant property,1378,0.013676061929337038
+food,3063,100760,inlet cleaning,1323,0.013130210400952759
+food,3063,100760,row,909,0.009021437078205637
+food,3063,100760,homeless encampment,872,0.008654227868201667
+food,3063,100760,service not needed,858,0.00851528384279476
+food,3063,100760,traffic calming request,827,0.008207622072250894
+food,3063,100760,smoke detector,761,0.0075526002381897574
+food,3063,100760,work underway in violation of permit requirements,739,0.007334259626836046
+food,3063,100760,icy road surface,698,0.006927352123858674
+food,3063,100760,street light(other),676,0.006709011512504962
+food,3063,100760,shoveling,623,0.006183009130607384
+food,3063,100760,private tree complaint,508,0.005041683207622072
+food,3063,100760,depression,471,0.004674473997618102
+food,3063,100760,residence without heat (october 1 to april 15th),462,0.004585152838427947
+food,3063,100760,broken main drain/raw sewage within property,460,0.004565303691941246
+food,3063,100760,residential fire safety complaint,454,0.004505756252481143
+food,3063,100760,building structurally dangerous (occupied),440,0.004366812227074236
+food,3063,100760,alley light outage,432,0.004287415641127432
+food,3063,100760,dumpster violation,427,0.004237792774910679
+food,3063,100760,stop sign repair,390,0.003870583564906709
+food,3063,100760,sidewalk sterilization,383,0.003801111552203255
+food,3063,100760,dead animal in street,362,0.003592695514092894
+food,3063,100760,building structurally dangerous (vacant),339,0.0033644303294958315
+food,3063,100760,street paving,329,0.003265184597062326
+food,3063,100760,line striping,297,0.0029475982532751093
+food,3063,100760,demolition complaint,279,0.0027689559348947996
+food,3063,100760,complaint (streets),263,0.002610162763001191
+food,3063,100760,grounds maintenance,255,0.0025307661770543866
+food,3063,100760,hydrant knocked down,246,0.0024414450178642318
+food,3063,100760,vendor complaint,207,0.002054386661373561
+food,3063,100760,mechanical maintenance,205,0.00203453751488686
+food,3063,100760,multi-family (3 or more) dwelling complaint,182,0.0018062723302897975
+food,3063,100760,restaurant or commercial complaint,178,0.0017665740373163953
+food,3063,100760,manhole other problem,177,0.0017566494640730449
+food,3063,100760,licenses,134,0.001329892814608972
+food,3063,100760,tree maintenance,133,0.0013199682413656212
+food,3063,100760,ada curb ramp,130,0.0012901945216355697
+food,3063,100760,short term rental complaint,130,0.0012901945216355697
+food,3063,100760,needle collection,116,0.0011512504962286623
+food,3063,100760,janitorial maintenance,100,0.0009924573243350536
+food,3063,100760,manhole cover missing,99,0.000982532751091703
+food,3063,100760,digital navigator request,85,0.0008435887256847955
+food,3063,100760,eclipse help,69,0.0006847955537911869
+food,3063,100760,snow removal,57,0.0005657006748709805
+food,3063,100760,plastic bag complaint,55,0.0005458515283842794
+food,3063,100760,high rise complaint,52,0.0005160778086542279
+food,3063,100760,push-up,52,0.0005160778086542279
+food,3063,100760,kb escalations,51,0.0005061532354108773
+food,3063,100760,abandoned bike,45,0.00044660579595077413
+food,3063,100760,police complaint,26,0.00025803890432711394
+food,3063,100760,parks and rec safety and maintenance,24,0.00023818975784041285
+food,3063,100760,eclipse,21,0.00020841603811036125
+food,3063,100760,tax issue,18,0.00017864231838030965
+food,3063,100760,complaint against fire or ems,17,0.0001687177451369591
+food,3063,100760,miscellaneous,16,0.00015879317189360857
+food,3063,100760,permit,11,0.0001091703056768559
+food,3063,100760,programs,7,6.947201270345376e-05
+food,3063,100760,emergency transfer,6,5.954743946010321e-05
+food,3063,100760,maintenance residential,2,1.984914648670107e-05
+health & medical,969,52436,rubbish collection,5095,0.09716606911282324
+health & medical,969,52436,graffiti removal,4379,0.08351132809520177
+health & medical,969,52436,illegal dumping,3918,0.07471965825005722
+health & medical,969,52436,abandoned vehicle,3439,0.06558471279273781
+health & medical,969,52436,information request,3354,0.06396368906857884
+health & medical,969,52436,recyclables collection,2960,0.05644976733541841
+health & medical,969,52436,street light outage,1993,0.0380082386146922
+health & medical,969,52436,sanitation violation,1976,0.037684033869860405
+health & medical,969,52436,other (streets),1558,0.029712411320466856
+health & medical,969,52436,property maintenance exterior,1540,0.029369135708292013
+health & medical,969,52436,pothole repair,1391,0.026527576474178045
+health & medical,969,52436,ditch repair,1256,0.023953009382866732
+health & medical,969,52436,traffic signal emergency,1239,0.023628804638034937
+health & medical,969,52436,cave-in repair,1156,0.022045922648562057
+health & medical,969,52436,dangerous sidewalk,961,0.01832710351666794
+health & medical,969,52436,property maintenance interior,925,0.017640552292318253
+health & medical,969,52436,unlicensed business complaint,917,0.01748798535357388
+health & medical,969,52436,short dumping,907,0.017297276680143414
+health & medical,969,52436,street trees,898,0.017125638874055993
+health & medical,969,52436,traffic (other),896,0.017087497139369898
+health & medical,969,52436,work underway without permits,793,0.015123197803036082
+health & medical,969,52436,vacant lot,720,0.013731024486993669
+health & medical,969,52436,inlet cleaning,714,0.013616599282935389
+health & medical,969,52436,exterior high weeds,562,0.01071782744679228
+health & medical,969,52436,service not needed,562,0.01071782744679228
+health & medical,969,52436,row,546,0.010412693569303532
+health & medical,969,52436,vacant property,474,0.009039591120604165
+health & medical,969,52436,homeless encampment,438,0.008353039896254482
+health & medical,969,52436,street light(other),428,0.008162331222824015
+health & medical,969,52436,traffic calming request,390,0.007437638263788237
+health & medical,969,52436,work underway in violation of permit requirements,377,0.0071897169883286295
+health & medical,969,52436,shoveling,374,0.0071325043862994885
+health & medical,969,52436,icy road surface,371,0.007075291784270348
+health & medical,969,52436,smoke detector,283,0.005397055458082233
+health & medical,969,52436,depression,268,0.0051109924479365324
+health & medical,969,52436,dumpster violation,247,0.004710504233732551
+health & medical,969,52436,sidewalk sterilization,243,0.004634220764360363
+health & medical,969,52436,residential fire safety complaint,230,0.004386299488900756
+health & medical,969,52436,stop sign repair,201,0.003833244335952399
+health & medical,969,52436,residence without heat (october 1 to april 15th),196,0.003737889999237165
+health & medical,969,52436,broken main drain/raw sewage within property,190,0.003623464795178885
+health & medical,969,52436,alley light outage,183,0.0034899687237775574
+health & medical,969,52436,line striping,182,0.0034708978564345107
+health & medical,969,52436,building structurally dangerous (occupied),181,0.003451826989091464
+health & medical,969,52436,street paving,171,0.0032611183156609964
+health & medical,969,52436,private tree complaint,168,0.003203905713631856
+health & medical,969,52436,dead animal in street,153,0.0029178427034861547
+health & medical,969,52436,demolition complaint,142,0.0027080631627126404
+health & medical,969,52436,hydrant knocked down,140,0.0026699214280265465
+health & medical,969,52436,complaint (streets),133,0.0025364253566252195
+health & medical,969,52436,building structurally dangerous (vacant),132,0.0025173544892821724
+health & medical,969,52436,grounds maintenance,129,0.0024601418872530322
+health & medical,969,52436,restaurant or commercial complaint,116,0.0022122206117934245
+health & medical,969,52436,mechanical maintenance,106,0.002021511938362957
+health & medical,969,52436,manhole other problem,105,0.0020024410710199098
+health & medical,969,52436,ada curb ramp,98,0.0018689449996185826
+health & medical,969,52436,multi-family (3 or more) dwelling complaint,97,0.0018498741322755358
+health & medical,969,52436,vendor complaint,96,0.0018308032649324891
+health & medical,969,52436,tree maintenance,72,0.001373102448699367
+health & medical,969,52436,licenses,70,0.0013349607140132733
+health & medical,969,52436,short term rental complaint,69,0.0013158898466702265
+health & medical,969,52436,needle collection,54,0.0010298268365245252
+health & medical,969,52436,janitorial maintenance,49,0.0009344724998092913
+health & medical,969,52436,kb escalations,44,0.0008391181630940575
+health & medical,969,52436,eclipse help,40,0.0007628346937218705
+health & medical,969,52436,digital navigator request,39,0.0007437638263788237
+health & medical,969,52436,plastic bag complaint,39,0.0007437638263788237
+health & medical,969,52436,manhole cover missing,37,0.0007056220916927302
+health & medical,969,52436,snow removal,36,0.0006865512243496835
+health & medical,969,52436,abandoned bike,35,0.0006674803570066366
+health & medical,969,52436,push-up,35,0.0006674803570066366
+health & medical,969,52436,high rise complaint,34,0.0006484094896635899
+health & medical,969,52436,tax issue,15,0.0002860630101457014
+health & medical,969,52436,police complaint,14,0.00026699214280265465
+health & medical,969,52436,eclipse,13,0.0002479212754596079
+health & medical,969,52436,miscellaneous,11,0.00020977954077351437
+health & medical,969,52436,parks and rec safety and maintenance,11,0.00020977954077351437
+health & medical,969,52436,complaint against fire or ems,7,0.00013349607140132733
+health & medical,969,52436,permit,6,0.00011442520405828057
+health & medical,969,52436,programs,5,9.535433671523382e-05
+health & medical,969,52436,emergency transfer,4,7.628346937218705e-05
+home services,906,72727,rubbish collection,6647,0.09139659273722277
+home services,906,72727,abandoned vehicle,6237,0.0857590715965185
+home services,906,72727,illegal dumping,5783,0.0795165481870557
+home services,906,72727,graffiti removal,5722,0.0786777950417314
+home services,906,72727,information request,4277,0.0588089705336395
+home services,906,72727,recyclables collection,3972,0.05461520480701803
+home services,906,72727,property maintenance exterior,2541,0.03493888102080383
+home services,906,72727,sanitation violation,2517,0.034608879783299185
+home services,906,72727,street light outage,2268,0.031185116944188542
+home services,906,72727,other (streets),2078,0.0285726071472768
+home services,906,72727,pothole repair,1745,0.023993839976899915
+home services,906,72727,ditch repair,1544,0.021230079612798547
+home services,906,72727,cave-in repair,1527,0.02099632873623276
+home services,906,72727,property maintenance interior,1517,0.020858828220605828
+home services,906,72727,vacant lot,1428,0.01963507363152612
+home services,906,72727,unlicensed business complaint,1344,0.018480069300259874
+home services,906,72727,traffic signal emergency,1337,0.018383818939321023
+home services,906,72727,dangerous sidewalk,1249,0.017173814401804006
+home services,906,72727,short dumping,1202,0.01652756197835742
+home services,906,72727,work underway without permits,1189,0.016348811308042405
+home services,906,72727,street trees,1093,0.015028806358023842
+home services,906,72727,traffic (other),1078,0.014822555584583442
+home services,906,72727,exterior high weeds,1062,0.014602554759580349
+home services,906,72727,inlet cleaning,886,0.012182545684546317
+home services,906,72727,vacant property,886,0.012182545684546317
+home services,906,72727,service not needed,690,0.009487535578258419
+home services,906,72727,row,683,0.009391285217319564
+home services,906,72727,homeless encampment,614,0.008442531659493723
+home services,906,72727,work underway in violation of permit requirements,581,0.007988779957924842
+home services,906,72727,traffic calming request,567,0.0077962792360471355
+home services,906,72727,smoke detector,517,0.007108776657912467
+home services,906,72727,street light(other),504,0.006930025987597454
+home services,906,72727,icy road surface,499,0.006861275729783987
+home services,906,72727,shoveling,401,0.005513770676640038
+home services,906,72727,depression,371,0.005101269129759237
+home services,906,72727,residence without heat (october 1 to april 15th),350,0.004812518046942676
+home services,906,72727,residential fire safety complaint,348,0.004785017943817289
+home services,906,72727,private tree complaint,327,0.004496266861000729
+home services,906,72727,building structurally dangerous (occupied),305,0.004193765726621475
+home services,906,72727,dumpster violation,303,0.004166265623496088
+home services,906,72727,broken main drain/raw sewage within property,295,0.004056265210994541
+home services,906,72727,sidewalk sterilization,287,0.0039462647984929945
+home services,906,72727,alley light outage,283,0.0038912645922422207
+home services,906,72727,stop sign repair,274,0.003767514128177981
+home services,906,72727,dead animal in street,233,0.003203762014107553
+home services,906,72727,street paving,233,0.003203762014107553
+home services,906,72727,building structurally dangerous (vacant),231,0.003176261910982166
+home services,906,72727,demolition complaint,211,0.002901260879728299
+home services,906,72727,complaint (streets),198,0.0027225102094132854
+home services,906,72727,line striping,192,0.002640009900037125
+home services,906,72727,hydrant knocked down,176,0.0024200090750340314
+home services,906,72727,grounds maintenance,174,0.0023925089719086445
+home services,906,72727,multi-family (3 or more) dwelling complaint,139,0.001911257167214377
+home services,906,72727,vendor complaint,139,0.001911257167214377
+home services,906,72727,mechanical maintenance,138,0.0018975071156516836
+home services,906,72727,restaurant or commercial complaint,130,0.0017875067031501368
+home services,906,72727,manhole other problem,129,0.0017737566515874435
+home services,906,72727,licenses,108,0.0014850055687708828
+home services,906,72727,ada curb ramp,92,0.001265004743767789
+home services,906,72727,short term rental complaint,90,0.0012375046406424024
+home services,906,72727,needle collection,84,0.0011550043312662421
+home services,906,72727,janitorial maintenance,74,0.0010175038156393086
+home services,906,72727,tree maintenance,72,0.000990003712513922
+home services,906,72727,digital navigator request,67,0.0009212534547004552
+home services,906,72727,high rise complaint,64,0.000880003300012375
+home services,906,72727,eclipse help,55,0.0007562528359481348
+home services,906,72727,manhole cover missing,55,0.0007562528359481348
+home services,906,72727,kb escalations,49,0.0006737525265719746
+home services,906,72727,plastic bag complaint,46,0.0006325023718838945
+home services,906,72727,snow removal,39,0.0005362520109450411
+home services,906,72727,push-up,36,0.000495001856256961
+home services,906,72727,abandoned bike,34,0.00046750175313157424
+home services,906,72727,tax issue,21,0.00028875108281656054
+home services,906,72727,police complaint,19,0.0002612509796911738
+home services,906,72727,eclipse,15,0.0002062507734404004
+home services,906,72727,parks and rec safety and maintenance,15,0.0002062507734404004
+home services,906,72727,complaint against fire or ems,13,0.00017875067031501368
+home services,906,72727,miscellaneous,10,0.0001375005156269336
+home services,906,72727,permit,10,0.0001375005156269336
+home services,906,72727,programs,5,6.87502578134668e-05
+home services,906,72727,emergency transfer,3,4.125015468808008e-05
+hotels & travel,369,19072,graffiti removal,1846,0.09679110738255034
+hotels & travel,369,19072,information request,1761,0.09233431208053691
+hotels & travel,369,19072,rubbish collection,1524,0.07990771812080537
+hotels & travel,369,19072,illegal dumping,1499,0.07859689597315436
+hotels & travel,369,19072,abandoned vehicle,991,0.051960989932885907
+hotels & travel,369,19072,street light outage,918,0.048133389261744965
+hotels & travel,369,19072,recyclables collection,779,0.04084521812080537
+hotels & travel,369,19072,sanitation violation,631,0.03308515100671141
+hotels & travel,369,19072,other (streets),630,0.03303271812080537
+hotels & travel,369,19072,traffic signal emergency,592,0.03104026845637584
+hotels & travel,369,19072,property maintenance exterior,471,0.024695889261744968
+hotels & travel,369,19072,pothole repair,456,0.023909395973154363
+hotels & travel,369,19072,dangerous sidewalk,373,0.01955746644295302
+hotels & travel,369,19072,property maintenance interior,370,0.0194001677852349
+hotels & travel,369,19072,ditch repair,347,0.018194211409395974
+hotels & travel,369,19072,cave-in repair,341,0.01787961409395973
+hotels & travel,369,19072,traffic (other),341,0.01787961409395973
+hotels & travel,369,19072,short dumping,339,0.017774748322147652
+hotels & travel,369,19072,unlicensed business complaint,334,0.01751258389261745
+hotels & travel,369,19072,service not needed,318,0.016673657718120804
+hotels & travel,369,19072,work underway without permits,297,0.015572567114093959
+hotels & travel,369,19072,street trees,260,0.01363255033557047
+hotels & travel,369,19072,street light(other),240,0.012583892617449664
+hotels & travel,369,19072,homeless encampment,202,0.010591442953020135
+hotels & travel,369,19072,inlet cleaning,202,0.010591442953020135
+hotels & travel,369,19072,vacant lot,201,0.010539010067114093
+hotels & travel,369,19072,row,186,0.00975251677852349
+hotels & travel,369,19072,exterior high weeds,153,0.00802223154362416
+hotels & travel,369,19072,icy road surface,129,0.006763842281879194
+hotels & travel,369,19072,vacant property,126,0.006606543624161074
+hotels & travel,369,19072,work underway in violation of permit requirements,126,0.006606543624161074
+hotels & travel,369,19072,traffic calming request,116,0.006082214765100671
+hotels & travel,369,19072,sidewalk sterilization,110,0.00576761744966443
+hotels & travel,369,19072,depression,109,0.00571518456375839
+hotels & travel,369,19072,shoveling,92,0.004823825503355705
+hotels & travel,369,19072,building structurally dangerous (occupied),88,0.004614093959731544
+hotels & travel,369,19072,residence without heat (october 1 to april 15th),82,0.004299496644295302
+hotels & travel,369,19072,dumpster violation,78,0.004089765100671141
+hotels & travel,369,19072,smoke detector,78,0.004089765100671141
+hotels & travel,369,19072,residential fire safety complaint,74,0.00388003355704698
+hotels & travel,369,19072,line striping,72,0.0037751677852348995
+hotels & travel,369,19072,stop sign repair,70,0.0036703020134228187
+hotels & travel,369,19072,manhole other problem,67,0.003513003355704698
+hotels & travel,369,19072,dead animal in street,62,0.0032508389261744967
+hotels & travel,369,19072,street paving,57,0.0029886744966442953
+hotels & travel,369,19072,demolition complaint,56,0.002936241610738255
+hotels & travel,369,19072,restaurant or commercial complaint,55,0.002883808724832215
+hotels & travel,369,19072,vendor complaint,52,0.002726510067114094
+hotels & travel,369,19072,broken main drain/raw sewage within property,50,0.0026216442953020135
+hotels & travel,369,19072,grounds maintenance,50,0.0026216442953020135
+hotels & travel,369,19072,hydrant knocked down,50,0.0026216442953020135
+hotels & travel,369,19072,complaint (streets),47,0.0024643456375838925
+hotels & travel,369,19072,ada curb ramp,45,0.002359479865771812
+hotels & travel,369,19072,alley light outage,42,0.002202181208053691
+hotels & travel,369,19072,multi-family (3 or more) dwelling complaint,42,0.002202181208053691
+hotels & travel,369,19072,mechanical maintenance,41,0.002149748322147651
+hotels & travel,369,19072,kb escalations,40,0.0020973154362416107
+hotels & travel,369,19072,building structurally dangerous (vacant),38,0.0019924496644295304
+hotels & travel,369,19072,private tree complaint,38,0.0019924496644295304
+hotels & travel,369,19072,needle collection,31,0.0016254194630872484
+hotels & travel,369,19072,licenses,30,0.001572986577181208
+hotels & travel,369,19072,high rise complaint,27,0.0014156879194630872
+hotels & travel,369,19072,eclipse help,26,0.001363255033557047
+hotels & travel,369,19072,janitorial maintenance,23,0.0012059563758389262
+hotels & travel,369,19072,short term rental complaint,23,0.0012059563758389262
+hotels & travel,369,19072,tree maintenance,22,0.001153523489932886
+hotels & travel,369,19072,manhole cover missing,17,0.0008913590604026846
+hotels & travel,369,19072,plastic bag complaint,14,0.0007340604026845638
+hotels & travel,369,19072,snow removal,14,0.0007340604026845638
+hotels & travel,369,19072,digital navigator request,13,0.0006816275167785235
+hotels & travel,369,19072,abandoned bike,11,0.000576761744966443
+hotels & travel,369,19072,push-up,10,0.0005243288590604027
+hotels & travel,369,19072,miscellaneous,7,0.0003670302013422819
+hotels & travel,369,19072,police complaint,5,0.00026216442953020134
+hotels & travel,369,19072,tax issue,5,0.00026216442953020134
+hotels & travel,369,19072,complaint against fire or ems,3,0.0001572986577181208
+hotels & travel,369,19072,eclipse,3,0.0001572986577181208
+hotels & travel,369,19072,parks and rec safety and maintenance,2,0.00010486577181208053
+hotels & travel,369,19072,permit,1,5.243288590604027e-05
+hotels & travel,369,19072,programs,1,5.243288590604027e-05
+local flavor,184,23033,graffiti removal,2633,0.1143142447792298
+local flavor,184,23033,rubbish collection,2122,0.09212868493031737
+local flavor,184,23033,illegal dumping,1884,0.08179568445274171
+local flavor,184,23033,information request,1841,0.07992879781183519
+local flavor,184,23033,recyclables collection,1176,0.05105717883037381
+local flavor,184,23033,abandoned vehicle,1011,0.04389354404549994
+local flavor,184,23033,street light outage,907,0.03937828333260973
+local flavor,184,23033,sanitation violation,903,0.039204619459037034
+local flavor,184,23033,other (streets),681,0.02956627447575218
+local flavor,184,23033,traffic signal emergency,576,0.025007597794468806
+local flavor,184,23033,property maintenance exterior,552,0.023965614553032605
+local flavor,184,23033,ditch repair,520,0.022576303564451006
+local flavor,184,23033,pothole repair,477,0.02070941692354448
+local flavor,184,23033,cave-in repair,468,0.020318673208005903
+local flavor,184,23033,dangerous sidewalk,420,0.018234706725133505
+local flavor,184,23033,unlicensed business complaint,417,0.01810445881995398
+local flavor,184,23033,short dumping,395,0.01714930751530413
+local flavor,184,23033,traffic (other),375,0.01628098814744063
+local flavor,184,23033,property maintenance interior,361,0.01567316458993618
+local flavor,184,23033,service not needed,321,0.013936525854209177
+local flavor,184,23033,work underway without permits,314,0.013632614075456953
+local flavor,184,23033,inlet cleaning,309,0.013415534233491079
+local flavor,184,23033,street trees,303,0.013155038423132029
+local flavor,184,23033,vacant lot,271,0.011765727434550427
+local flavor,184,23033,homeless encampment,249,0.010810576129900577
+local flavor,184,23033,row,249,0.010810576129900577
+local flavor,184,23033,street light(other),249,0.010810576129900577
+local flavor,184,23033,work underway in violation of permit requirements,189,0.008205618026310077
+local flavor,184,23033,vacant property,177,0.007684626405591977
+local flavor,184,23033,traffic calming request,150,0.006512395258976252
+local flavor,184,23033,sidewalk sterilization,145,0.006295315417010376
+local flavor,184,23033,exterior high weeds,143,0.006208483480224026
+local flavor,184,23033,shoveling,122,0.0052967481439673515
+local flavor,184,23033,icy road surface,109,0.004732340554856076
+local flavor,184,23033,depression,102,0.004428428776103851
+local flavor,184,23033,dumpster violation,94,0.004081101028958451
+local flavor,184,23033,building structurally dangerous (occupied),90,0.003907437155385751
+local flavor,184,23033,residence without heat (october 1 to april 15th),86,0.003733773281813051
+local flavor,184,23033,stop sign repair,78,0.003386445534667651
+local flavor,184,23033,alley light outage,76,0.0032996135978813007
+local flavor,184,23033,line striping,76,0.0032996135978813007
+local flavor,184,23033,smoke detector,76,0.0032996135978813007
+local flavor,184,23033,street paving,76,0.0032996135978813007
+local flavor,184,23033,broken main drain/raw sewage within property,74,0.0032127816610949505
+local flavor,184,23033,residential fire safety complaint,74,0.0032127816610949505
+local flavor,184,23033,grounds maintenance,72,0.0031259497243086008
+local flavor,184,23033,dead animal in street,71,0.003082533755915426
+local flavor,184,23033,private tree complaint,62,0.0026917900403768506
+local flavor,184,23033,building structurally dangerous (vacant),61,0.0026483740719836757
+local flavor,184,23033,demolition complaint,59,0.0025615421351973255
+local flavor,184,23033,multi-family (3 or more) dwelling complaint,58,0.0025181261668041507
+local flavor,184,23033,complaint (streets),57,0.0024747101984109753
+local flavor,184,23033,vendor complaint,56,0.0024312942300178005
+local flavor,184,23033,restaurant or commercial complaint,53,0.0023010463248382754
+local flavor,184,23033,mechanical maintenance,50,0.0021707984196587503
+local flavor,184,23033,ada curb ramp,48,0.0020839664828724005
+local flavor,184,23033,hydrant knocked down,45,0.0019537185776928754
+local flavor,184,23033,kb escalations,40,0.0017366387357270004
+local flavor,184,23033,manhole other problem,40,0.0017366387357270004
+local flavor,184,23033,licenses,38,0.0016498067989406504
+local flavor,184,23033,janitorial maintenance,37,0.0016063908305474753
+local flavor,184,23033,needle collection,34,0.0014761429253679504
+local flavor,184,23033,tree maintenance,29,0.0012590630834020753
+local flavor,184,23033,short term rental complaint,24,0.0010419832414362003
+local flavor,184,23033,high rise complaint,23,0.0009985672730430252
+local flavor,184,23033,eclipse help,21,0.0009117353362566752
+local flavor,184,23033,manhole cover missing,20,0.0008683193678635002
+local flavor,184,23033,abandoned bike,18,0.0007814874310771502
+local flavor,184,23033,plastic bag complaint,17,0.0007380714626839752
+local flavor,184,23033,digital navigator request,14,0.0006078235575044501
+local flavor,184,23033,push-up,12,0.0005209916207181001
+local flavor,184,23033,snow removal,11,0.0004775756523249251
+local flavor,184,23033,complaint against fire or ems,6,0.00026049581035905006
+local flavor,184,23033,eclipse,6,0.00026049581035905006
+local flavor,184,23033,miscellaneous,6,0.00026049581035905006
+local flavor,184,23033,tax issue,6,0.00026049581035905006
+local flavor,184,23033,police complaint,5,0.00021707984196587504
+local flavor,184,23033,parks and rec safety and maintenance,4,0.00017366387357270005
+local flavor,184,23033,permit,4,0.00017366387357270005
+local flavor,184,23033,programs,4,0.00017366387357270005
+local flavor,184,23033,emergency transfer,1,4.341596839317501e-05
+local services,901,68837,rubbish collection,6578,0.09555907433502332
+local services,901,68837,graffiti removal,5597,0.08130801749059371
+local services,901,68837,illegal dumping,5597,0.08130801749059371
+local services,901,68837,abandoned vehicle,5103,0.07413164431918881
+local services,901,68837,information request,4046,0.05877653006377384
+local services,901,68837,recyclables collection,3695,0.05367752807356509
+local services,901,68837,sanitation violation,2525,0.03668085477286924
+local services,901,68837,property maintenance exterior,2280,0.033121722329561135
+local services,901,68837,street light outage,2162,0.031407527928294376
+local services,901,68837,other (streets),2045,0.029707860598224792
+local services,901,68837,pothole repair,1690,0.024550750323227333
+local services,901,68837,cave-in repair,1470,0.021354794659848627
+local services,901,68837,ditch repair,1435,0.02084634716794747
+local services,901,68837,traffic signal emergency,1352,0.01964060025858187
+local services,901,68837,unlicensed business complaint,1326,0.019262896407455293
+local services,901,68837,property maintenance interior,1290,0.01873992184435696
+local services,901,68837,vacant lot,1263,0.01834769092203321
+local services,901,68837,short dumping,1167,0.01695309208710432
+local services,901,68837,dangerous sidewalk,1166,0.016938565015907143
+local services,901,68837,work underway without permits,1154,0.01676424016154103
+local services,901,68837,street trees,1133,0.016459171666400336
+local services,901,68837,traffic (other),1061,0.015413222540203669
+local services,901,68837,exterior high weeds,942,0.013684501067739732
+local services,901,68837,inlet cleaning,881,0.012798349724712001
+local services,901,68837,vacant property,844,0.012260848090416492
+local services,901,68837,row,680,0.009878408414079637
+local services,901,68837,service not needed,653,0.009486177491755888
+local services,901,68837,homeless encampment,625,0.00907941949823496
+local services,901,68837,work underway in violation of permit requirements,560,0.008135159870418525
+local services,901,68837,traffic calming request,527,0.007655766520911719
+local services,901,68837,street light(other),488,0.007089210744221857
+local services,901,68837,smoke detector,482,0.007002048317038802
+local services,901,68837,shoveling,426,0.006188532329996949
+local services,901,68837,icy road surface,374,0.005433124627743801
+local services,901,68837,depression,342,0.0049682583494341705
+local services,901,68837,private tree complaint,322,0.004677716925490652
+local services,901,68837,dumpster violation,313,0.004546973284716069
+local services,901,68837,residential fire safety complaint,309,0.004488864999927364
+local services,901,68837,residence without heat (october 1 to april 15th),297,0.0043145401455612535
+local services,901,68837,sidewalk sterilization,293,0.004256431860772549
+local services,901,68837,alley light outage,287,0.004169269433589494
+local services,901,68837,building structurally dangerous (occupied),273,0.003965890436829031
+local services,901,68837,broken main drain/raw sewage within property,260,0.0037770385112657436
+local services,901,68837,stop sign repair,240,0.003486497087322225
+local services,901,68837,dead animal in street,231,0.0033557534465476417
+local services,901,68837,street paving,219,0.0031814285921815304
+local services,901,68837,building structurally dangerous (vacant),210,0.003050684951406947
+local services,901,68837,hydrant knocked down,203,0.0029489954530267154
+local services,901,68837,demolition complaint,199,0.0028908871682380116
+local services,901,68837,complaint (streets),198,0.0028763600970408356
+local services,901,68837,line striping,190,0.002760143527463428
+local services,901,68837,grounds maintenance,156,0.0022662231067594463
+local services,901,68837,vendor complaint,140,0.0020337899676046312
+local services,901,68837,manhole other problem,137,0.0019902087540131035
+local services,901,68837,multi-family (3 or more) dwelling complaint,136,0.0019756816828159275
+local services,901,68837,mechanical maintenance,133,0.0019321004692243997
+local services,901,68837,restaurant or commercial complaint,128,0.00185946511323852
+local services,901,68837,ada curb ramp,105,0.0015253424757034734
+local services,901,68837,licenses,104,0.0015108154045062976
+local services,901,68837,short term rental complaint,95,0.001380071763731714
+local services,901,68837,needle collection,84,0.0012202739805627788
+local services,901,68837,manhole cover missing,64,0.00092973255661926
+local services,901,68837,janitorial maintenance,62,0.0009006784142249081
+local services,901,68837,tree maintenance,53,0.0007699347734503247
+local services,901,68837,eclipse help,52,0.0007554077022531488
+local services,901,68837,digital navigator request,50,0.0007263535598587969
+local services,901,68837,kb escalations,43,0.0006246640614785653
+local services,901,68837,plastic bag complaint,43,0.0006246640614785653
+local services,901,68837,push-up,41,0.0005956099190842134
+local services,901,68837,high rise complaint,40,0.0005810828478870375
+local services,901,68837,abandoned bike,37,0.0005375016342955097
+local services,901,68837,snow removal,31,0.00045033920711245404
+local services,901,68837,police complaint,18,0.0002614872815491669
+local services,901,68837,tax issue,18,0.0002614872815491669
+local services,901,68837,eclipse,16,0.000232433139154815
+local services,901,68837,complaint against fire or ems,12,0.00017432485436611126
+local services,901,68837,miscellaneous,12,0.00017432485436611126
+local services,901,68837,parks and rec safety and maintenance,9,0.00013074364077458344
+local services,901,68837,permit,6,8.716242718305563e-05
+local services,901,68837,emergency transfer,4,5.810828478870375e-05
+local services,901,68837,programs,4,5.810828478870375e-05
+local services,901,68837,other from 311-hwy,1,1.4527071197175937e-05
+mass media,25,3849,information request,612,0.15900233826968044
+mass media,25,3849,illegal dumping,303,0.07872174590802807
+mass media,25,3849,rubbish collection,298,0.07742270719667446
+mass media,25,3849,graffiti removal,274,0.07118732138217719
+mass media,25,3849,street light outage,199,0.051701740711873216
+mass media,25,3849,traffic signal emergency,140,0.036373083917900756
+mass media,25,3849,other (streets),122,0.0316965445570278
+mass media,25,3849,sanitation violation,115,0.029877890361132763
+mass media,25,3849,service not needed,99,0.025720966484801246
+mass media,25,3849,abandoned vehicle,98,0.025461158742530528
+mass media,25,3849,recyclables collection,97,0.025201351000259806
+mass media,25,3849,property maintenance exterior,87,0.02260327357755261
+mass media,25,3849,dangerous sidewalk,84,0.021823850350740453
+mass media,25,3849,property maintenance interior,84,0.021823850350740453
+mass media,25,3849,pothole repair,78,0.020265003897116135
+mass media,25,3849,street light(other),74,0.019225772928033256
+mass media,25,3849,short dumping,70,0.018186541958950378
+mass media,25,3849,cave-in repair,69,0.017926734216679657
+mass media,25,3849,traffic (other),65,0.016887503247596778
+mass media,25,3849,unlicensed business complaint,58,0.01506884905170174
+mass media,25,3849,ditch repair,56,0.014549233567160301
+mass media,25,3849,inlet cleaning,55,0.014289425824889582
+mass media,25,3849,row,45,0.011691348402182385
+mass media,25,3849,homeless encampment,43,0.011171732917640946
+mass media,25,3849,work underway without permits,42,0.010911925175370226
+mass media,25,3849,street trees,40,0.010392309690828787
+mass media,25,3849,vacant lot,37,0.009612886464016628
+mass media,25,3849,dumpster violation,35,0.009093270979475189
+mass media,25,3849,sidewalk sterilization,32,0.00831384775266303
+mass media,25,3849,residence without heat (october 1 to april 15th),24,0.006235385814497272
+mass media,25,3849,work underway in violation of permit requirements,21,0.005455962587685113
+mass media,25,3849,vacant property,20,0.005196154845414394
+mass media,25,3849,depression,19,0.004936347103143674
+mass media,25,3849,kb escalations,19,0.004936347103143674
+mass media,25,3849,ada curb ramp,18,0.004676539360872954
+mass media,25,3849,manhole other problem,18,0.004676539360872954
+mass media,25,3849,restaurant or commercial complaint,18,0.004676539360872954
+mass media,25,3849,multi-family (3 or more) dwelling complaint,16,0.004156923876331515
+mass media,25,3849,street paving,15,0.003897116134060795
+mass media,25,3849,building structurally dangerous (occupied),14,0.0036373083917900753
+mass media,25,3849,shoveling,14,0.0036373083917900753
+mass media,25,3849,traffic calming request,14,0.0036373083917900753
+mass media,25,3849,exterior high weeds,13,0.0033775006495193557
+mass media,25,3849,vendor complaint,13,0.0033775006495193557
+mass media,25,3849,grounds maintenance,11,0.0028578851649779164
+mass media,25,3849,licenses,11,0.0028578851649779164
+mass media,25,3849,residential fire safety complaint,11,0.0028578851649779164
+mass media,25,3849,hydrant knocked down,10,0.002598077422707197
+mass media,25,3849,line striping,10,0.002598077422707197
+mass media,25,3849,broken main drain/raw sewage within property,8,0.0020784619381657575
+mass media,25,3849,building structurally dangerous (vacant),8,0.0020784619381657575
+mass media,25,3849,demolition complaint,8,0.0020784619381657575
+mass media,25,3849,eclipse help,8,0.0020784619381657575
+mass media,25,3849,short term rental complaint,8,0.0020784619381657575
+mass media,25,3849,complaint (streets),7,0.0018186541958950377
+mass media,25,3849,icy road surface,7,0.0018186541958950377
+mass media,25,3849,stop sign repair,7,0.0018186541958950377
+mass media,25,3849,dead animal in street,6,0.001558846453624318
+mass media,25,3849,high rise complaint,6,0.001558846453624318
+mass media,25,3849,needle collection,6,0.001558846453624318
+mass media,25,3849,push-up,6,0.001558846453624318
+mass media,25,3849,janitorial maintenance,5,0.0012990387113535984
+mass media,25,3849,mechanical maintenance,5,0.0012990387113535984
+mass media,25,3849,tree maintenance,5,0.0012990387113535984
+mass media,25,3849,parks and rec safety and maintenance,4,0.0010392309690828788
+mass media,25,3849,miscellaneous,3,0.000779423226812159
+mass media,25,3849,smoke detector,3,0.000779423226812159
+mass media,25,3849,snow removal,3,0.000779423226812159
+mass media,25,3849,abandoned bike,2,0.0005196154845414394
+mass media,25,3849,complaint against fire or ems,2,0.0005196154845414394
+mass media,25,3849,digital navigator request,2,0.0005196154845414394
+mass media,25,3849,police complaint,2,0.0005196154845414394
+mass media,25,3849,private tree complaint,2,0.0005196154845414394
+mass media,25,3849,tax issue,2,0.0005196154845414394
+mass media,25,3849,alley light outage,1,0.0002598077422707197
+mass media,25,3849,eclipse,1,0.0002598077422707197
+mass media,25,3849,manhole cover missing,1,0.0002598077422707197
+mass media,25,3849,plastic bag complaint,1,0.0002598077422707197
+nightlife,1458,65555,rubbish collection,6297,0.09605674624361224
+nightlife,1458,65555,graffiti removal,5698,0.08691938067271757
+nightlife,1458,65555,illegal dumping,5235,0.07985660895431317
+nightlife,1458,65555,abandoned vehicle,4689,0.07152772481122721
+nightlife,1458,65555,information request,4218,0.06434291816032339
+nightlife,1458,65555,recyclables collection,3613,0.05511402639005415
+nightlife,1458,65555,sanitation violation,2455,0.03744946991076196
+nightlife,1458,65555,street light outage,2190,0.033407062771718406
+nightlife,1458,65555,other (streets),1948,0.02971550606361071
+nightlife,1458,65555,property maintenance exterior,1879,0.02866295477080314
+nightlife,1458,65555,pothole repair,1545,0.023567996338952023
+nightlife,1458,65555,cave-in repair,1468,0.02239341011364503
+nightlife,1458,65555,ditch repair,1418,0.021630691785523605
+nightlife,1458,65555,traffic signal emergency,1403,0.021401876287087177
+nightlife,1458,65555,short dumping,1153,0.017588284646480056
+nightlife,1458,65555,property maintenance interior,1147,0.017496758447105482
+nightlife,1458,65555,dangerous sidewalk,1145,0.017466249713980628
+nightlife,1458,65555,unlicensed business complaint,1125,0.01716116238273206
+nightlife,1458,65555,traffic (other),1086,0.016566242086797345
+nightlife,1458,65555,work underway without permits,1045,0.015940813057737778
+nightlife,1458,65555,street trees,1013,0.015452673327740066
+nightlife,1458,65555,vacant lot,990,0.01510182289680421
+nightlife,1458,65555,inlet cleaning,917,0.01398825413774693
+nightlife,1458,65555,exterior high weeds,760,0.011593318587445656
+nightlife,1458,65555,vacant property,700,0.010678056593699947
+nightlife,1458,65555,row,698,0.010647547860575089
+nightlife,1458,65555,service not needed,595,0.009076348104644954
+nightlife,1458,65555,homeless encampment,576,0.008786515139958814
+nightlife,1458,65555,work underway in violation of permit requirements,559,0.00852719090839753
+nightlife,1458,65555,traffic calming request,502,0.007657692014339104
+nightlife,1458,65555,street light(other),497,0.007581420181526962
+nightlife,1458,65555,shoveling,430,0.006559377621844253
+nightlife,1458,65555,icy road surface,395,0.006025474792159256
+nightlife,1458,65555,smoke detector,344,0.005247502097475402
+nightlife,1458,65555,dumpster violation,311,0.004744108000915262
+nightlife,1458,65555,depression,291,0.004439020669666692
+nightlife,1458,65555,sidewalk sterilization,279,0.00425596827091755
+nightlife,1458,65555,residential fire safety complaint,275,0.004194950804667836
+nightlife,1458,65555,residence without heat (october 1 to april 15th),259,0.00395088093966898
+nightlife,1458,65555,building structurally dangerous (occupied),258,0.003935626573106552
+nightlife,1458,65555,stop sign repair,256,0.003905117839981695
+nightlife,1458,65555,private tree complaint,249,0.0037983372740446955
+nightlife,1458,65555,broken main drain/raw sewage within property,228,0.003477995576233697
+nightlife,1458,65555,street paving,228,0.003477995576233697
+nightlife,1458,65555,alley light outage,226,0.0034474868431088397
+nightlife,1458,65555,dead animal in street,220,0.003355960643734269
+nightlife,1458,65555,line striping,200,0.003050873312485699
+nightlife,1458,65555,demolition complaint,196,0.002989855846235985
+nightlife,1458,65555,hydrant knocked down,178,0.002715277248112272
+nightlife,1458,65555,building structurally dangerous (vacant),172,0.002623751048737701
+nightlife,1458,65555,complaint (streets),171,0.0026084966821752725
+nightlife,1458,65555,grounds maintenance,168,0.0025627335824879873
+nightlife,1458,65555,multi-family (3 or more) dwelling complaint,135,0.002059339485927847
+nightlife,1458,65555,manhole other problem,133,0.0020288307528029898
+nightlife,1458,65555,restaurant or commercial complaint,130,0.0019830676531157046
+nightlife,1458,65555,mechanical maintenance,127,0.001937304553428419
+nightlife,1458,65555,vendor complaint,125,0.0019067958203035618
+nightlife,1458,65555,ada curb ramp,112,0.0017084890549919915
+nightlife,1458,65555,short term rental complaint,102,0.0015559453893677065
+nightlife,1458,65555,tree maintenance,91,0.001388147357180993
+nightlife,1458,65555,licenses,89,0.001357638624056136
+nightlife,1458,65555,needle collection,68,0.0010372969262451377
+nightlife,1458,65555,manhole cover missing,66,0.0010067881931202806
+nightlife,1458,65555,janitorial maintenance,61,0.0009305163603081382
+nightlife,1458,65555,kb escalations,47,0.0007169552284341392
+nightlife,1458,65555,digital navigator request,46,0.0007017008618717108
+nightlife,1458,65555,high rise complaint,43,0.0006559377621844253
+nightlife,1458,65555,eclipse help,42,0.0006406833956219968
+nightlife,1458,65555,plastic bag complaint,38,0.0005796659293722828
+nightlife,1458,65555,push-up,35,0.0005339028296849973
+nightlife,1458,65555,abandoned bike,34,0.0005186484631225689
+nightlife,1458,65555,snow removal,30,0.0004576309968728549
+nightlife,1458,65555,parks and rec safety and maintenance,17,0.00025932423156128443
+nightlife,1458,65555,tax issue,17,0.00025932423156128443
+nightlife,1458,65555,police complaint,16,0.00024406986499885593
+nightlife,1458,65555,miscellaneous,13,0.00019830676531157045
+nightlife,1458,65555,eclipse,12,0.00018305239874914195
+nightlife,1458,65555,complaint against fire or ems,10,0.00015254366562428496
+nightlife,1458,65555,permit,9,0.00013728929906185646
+nightlife,1458,65555,programs,6,9.152619937457097e-05
+nightlife,1458,65555,emergency transfer,3,4.576309968728549e-05
+pets,218,29422,rubbish collection,2983,0.10138671742233703
+pets,218,29422,graffiti removal,2922,0.09931343892325471
+pets,218,29422,illegal dumping,2483,0.08439263136428522
+pets,218,29422,information request,1873,0.06365984637346203
+pets,218,29422,recyclables collection,1653,0.056182448507919244
+pets,218,29422,abandoned vehicle,1591,0.054075181836720825
+pets,218,29422,sanitation violation,1133,0.03850859900754537
+pets,218,29422,street light outage,1015,0.03449799469784515
+pets,218,29422,other (streets),879,0.02987560329005506
+pets,218,29422,ditch repair,804,0.027326490381347292
+pets,218,29422,pothole repair,772,0.026238868873631978
+pets,218,29422,cave-in repair,730,0.024811365644755626
+pets,218,29422,property maintenance exterior,715,0.02430154306301407
+pets,218,29422,dangerous sidewalk,567,0.019271293589830738
+pets,218,29422,short dumping,562,0.01910135272925022
+pets,218,29422,traffic signal emergency,551,0.018727482835973083
+pets,218,29422,traffic (other),506,0.01719801509074842
+pets,218,29422,unlicensed business complaint,456,0.01549860648494324
+pets,218,29422,vacant lot,452,0.015362653796478826
+pets,218,29422,street trees,450,0.015294677452246618
+pets,218,29422,property maintenance interior,444,0.015090748419549996
+pets,218,29422,work underway without permits,440,0.014954795731085583
+pets,218,29422,row,380,0.012915505404119367
+pets,218,29422,inlet cleaning,361,0.012269730133913399
+pets,218,29422,service not needed,293,0.009958534430018354
+pets,218,29422,work underway in violation of permit requirements,270,0.00917680647134797
+pets,218,29422,homeless encampment,264,0.008972877438651349
+pets,218,29422,vacant property,232,0.007885255930936034
+pets,218,29422,street light(other),225,0.007647338726123309
+pets,218,29422,exterior high weeds,223,0.007579362381891102
+pets,218,29422,shoveling,198,0.006729658078988512
+pets,218,29422,traffic calming request,197,0.006695669906872408
+pets,218,29422,icy road surface,167,0.005676024743389301
+pets,218,29422,depression,145,0.004928284956835022
+pets,218,29422,dumpster violation,143,0.004860308612602815
+pets,218,29422,residence without heat (october 1 to april 15th),131,0.004452450547209571
+pets,218,29422,sidewalk sterilization,128,0.00435048603086126
+pets,218,29422,building structurally dangerous (occupied),126,0.004282509686629053
+pets,218,29422,residential fire safety complaint,110,0.0037386989327713956
+pets,218,29422,smoke detector,110,0.0037386989327713956
+pets,218,29422,demolition complaint,95,0.003228876351029842
+pets,218,29422,private tree complaint,94,0.003194888178913738
+pets,218,29422,line striping,91,0.003092923662565427
+pets,218,29422,stop sign repair,90,0.0030589354904493236
+pets,218,29422,hydrant knocked down,87,0.0029569709741010127
+pets,218,29422,street paving,87,0.0029569709741010127
+pets,218,29422,broken main drain/raw sewage within property,86,0.0029229828019849092
+pets,218,29422,alley light outage,85,0.0028889946298688057
+pets,218,29422,building structurally dangerous (vacant),73,0.0024811365644755623
+pets,218,29422,dead animal in street,73,0.0024811365644755623
+pets,218,29422,grounds maintenance,71,0.0024131602202433554
+pets,218,29422,mechanical maintenance,66,0.002243219359662837
+pets,218,29422,manhole other problem,59,0.0020053021548501124
+pets,218,29422,complaint (streets),58,0.0019713139827340085
+pets,218,29422,vendor complaint,56,0.0019033376385018013
+pets,218,29422,restaurant or commercial complaint,54,0.0018353612942695941
+pets,218,29422,ada curb ramp,49,0.0016654204336890761
+pets,218,29422,short term rental complaint,48,0.0016314322615729726
+pets,218,29422,multi-family (3 or more) dwelling complaint,46,0.0015634559173407655
+pets,218,29422,tree maintenance,44,0.0014954795731085583
+pets,218,29422,licenses,36,0.0012235741961797294
+pets,218,29422,plastic bag complaint,30,0.001019645163483108
+pets,218,29422,manhole cover missing,29,0.0009856569913670042
+pets,218,29422,needle collection,28,0.0009516688192509006
+pets,218,29422,janitorial maintenance,25,0.0008497043029025899
+pets,218,29422,push-up,23,0.0007817279586703827
+pets,218,29422,high rise complaint,21,0.0007137516144381756
+pets,218,29422,abandoned bike,20,0.0006797634423220719
+pets,218,29422,kb escalations,20,0.0006797634423220719
+pets,218,29422,eclipse help,17,0.0005777989259737611
+pets,218,29422,snow removal,17,0.0005777989259737611
+pets,218,29422,digital navigator request,16,0.0005438107538576575
+pets,218,29422,parks and rec safety and maintenance,10,0.00033988172116103594
+pets,218,29422,eclipse,8,0.00027190537692882877
+pets,218,29422,tax issue,7,0.00023791720481272516
+pets,218,29422,permit,5,0.00016994086058051797
+pets,218,29422,complaint against fire or ems,4,0.00013595268846441439
+pets,218,29422,miscellaneous,4,0.00013595268846441439
+pets,218,29422,police complaint,4,0.00013595268846441439
+pets,218,29422,emergency transfer,1,3.3988172116103597e-05
+pets,218,29422,programs,1,3.3988172116103597e-05
+professional services,303,30849,rubbish collection,2817,0.09131576388213557
+professional services,303,30849,illegal dumping,2728,0.08843074329799994
+professional services,303,30849,graffiti removal,2599,0.08424908424908426
+professional services,303,30849,information request,2159,0.06998606113650362
+professional services,303,30849,abandoned vehicle,1776,0.05757074783623456
+professional services,303,30849,recyclables collection,1608,0.05212486628415832
+professional services,303,30849,sanitation violation,1275,0.04133035106486434
+professional services,303,30849,street light outage,1193,0.03867224221206522
+professional services,303,30849,other (streets),931,0.030179260267755845
+professional services,303,30849,property maintenance exterior,842,0.027294239683620214
+professional services,303,30849,ditch repair,792,0.025673441602645144
+professional services,303,30849,pothole repair,761,0.0246685467924406
+professional services,303,30849,cave-in repair,719,0.023307076404421537
+professional services,303,30849,traffic signal emergency,616,0.01996823235761289
+professional services,303,30849,unlicensed business complaint,595,0.019287497163603357
+professional services,303,30849,short dumping,584,0.01893092158578884
+professional services,303,30849,dangerous sidewalk,548,0.01776394696748679
+professional services,303,30849,property maintenance interior,503,0.016305228694609226
+professional services,303,30849,traffic (other),476,0.015429997730882687
+professional services,303,30849,street trees,468,0.015170670037926675
+professional services,303,30849,work underway without permits,467,0.015138254076307174
+professional services,303,30849,vacant lot,458,0.01484651042173166
+professional services,303,30849,service not needed,398,0.012901552724561574
+professional services,303,30849,inlet cleaning,360,0.011669746183020519
+professional services,303,30849,row,342,0.011086258873869494
+professional services,303,30849,homeless encampment,331,0.010729683296054978
+professional services,303,30849,street light(other),300,0.009724788485850433
+professional services,303,30849,vacant property,286,0.009270965023177412
+professional services,303,30849,work underway in violation of permit requirements,266,0.008622645790787383
+professional services,303,30849,exterior high weeds,265,0.008590229829167881
+professional services,303,30849,traffic calming request,212,0.0068721838633343055
+professional services,303,30849,dumpster violation,173,0.005607961360173749
+professional services,303,30849,sidewalk sterilization,165,0.005348633667217738
+professional services,303,30849,shoveling,156,0.0050568900126422255
+professional services,303,30849,depression,144,0.004667898473208208
+professional services,303,30849,icy road surface,144,0.004667898473208208
+professional services,303,30849,residential fire safety complaint,143,0.004635482511588706
+professional services,303,30849,smoke detector,140,0.004538234626730202
+professional services,303,30849,building structurally dangerous (occupied),130,0.004214075010535188
+professional services,303,30849,residence without heat (october 1 to april 15th),119,0.0038574994327206717
+professional services,303,30849,street paving,114,0.0036954196246231645
+professional services,303,30849,stop sign repair,108,0.003500923854906156
+professional services,303,30849,building structurally dangerous (vacant),93,0.0030146844306136343
+professional services,303,30849,hydrant knocked down,83,0.00269052481441862
+professional services,303,30849,line striping,82,0.0026581088527991184
+professional services,303,30849,broken main drain/raw sewage within property,81,0.002625692891179617
+professional services,303,30849,multi-family (3 or more) dwelling complaint,79,0.002560860967940614
+professional services,303,30849,dead animal in street,78,0.0025284450063211127
+professional services,303,30849,private tree complaint,75,0.002431197121462608
+professional services,303,30849,alley light outage,73,0.002366365198223605
+professional services,303,30849,demolition complaint,73,0.002366365198223605
+professional services,303,30849,complaint (streets),70,0.002269117313365101
+professional services,303,30849,manhole other problem,67,0.002171869428506597
+professional services,303,30849,restaurant or commercial complaint,67,0.002171869428506597
+professional services,303,30849,vendor complaint,66,0.0021394534668870953
+professional services,303,30849,grounds maintenance,64,0.0020746215436480923
+professional services,303,30849,ada curb ramp,59,0.001912541735550585
+professional services,303,30849,licenses,53,0.0017180459658335764
+professional services,303,30849,mechanical maintenance,52,0.001685630004214075
+professional services,303,30849,short term rental complaint,52,0.001685630004214075
+professional services,303,30849,needle collection,40,0.0012966384647800577
+professional services,303,30849,kb escalations,39,0.0012642225031605564
+professional services,303,30849,tree maintenance,29,0.0009400628869655418
+professional services,303,30849,high rise complaint,28,0.0009076469253460404
+professional services,303,30849,janitorial maintenance,27,0.000875230963726539
+professional services,303,30849,manhole cover missing,26,0.0008428150021070375
+professional services,303,30849,eclipse help,25,0.000810399040487536
+professional services,303,30849,abandoned bike,23,0.0007455671172485332
+professional services,303,30849,digital navigator request,22,0.0007131511556290318
+professional services,303,30849,plastic bag complaint,21,0.0006807351940095302
+professional services,303,30849,push-up,18,0.000583487309151026
+professional services,303,30849,snow removal,17,0.0005510713475315245
+professional services,303,30849,police complaint,12,0.0003889915394340173
+professional services,303,30849,eclipse,9,0.000291743654575513
+professional services,303,30849,tax issue,9,0.000291743654575513
+professional services,303,30849,complaint against fire or ems,8,0.00025932769295601153
+professional services,303,30849,parks and rec safety and maintenance,6,0.00019449576971700865
+professional services,303,30849,miscellaneous,5,0.0001620798080975072
+professional services,303,30849,programs,4,0.00012966384647800577
+professional services,303,30849,permit,2,6.483192323900288e-05
+professional services,303,30849,other from 311-hwy,1,3.241596161950144e-05
+public services & government,152,15389,information request,1283,0.0833712391968289
+public services & government,152,15389,rubbish collection,1253,0.08142179478848528
+public services & government,152,15389,graffiti removal,1169,0.07596335044512315
+public services & government,152,15389,illegal dumping,1094,0.07108973942426408
+public services & government,152,15389,abandoned vehicle,844,0.0548443693547339
+public services & government,152,15389,street light outage,702,0.045616999155240756
+public services & government,152,15389,recyclables collection,692,0.04496718435245955
+public services & government,152,15389,sanitation violation,555,0.036064721554357006
+public services & government,152,15389,other (streets),523,0.033985314185457145
+public services & government,152,15389,property maintenance exterior,480,0.03119111053349795
+public services & government,152,15389,traffic signal emergency,479,0.031126129053219834
+public services & government,152,15389,ditch repair,353,0.02293846253817662
+public services & government,152,15389,cave-in repair,347,0.022548573656507895
+public services & government,152,15389,pothole repair,323,0.020989018129832997
+public services & government,152,15389,property maintenance interior,311,0.02020924036649555
+public services & government,152,15389,unlicensed business complaint,288,0.01871466632009877
+public services & government,152,15389,dangerous sidewalk,273,0.01773994411592696
+public services & government,152,15389,traffic (other),272,0.01767496263564884
+public services & government,152,15389,vacant lot,254,0.01650529599064267
+public services & government,152,15389,short dumping,229,0.014880758983689648
+public services & government,152,15389,inlet cleaning,227,0.014750796023133407
+public services & government,152,15389,service not needed,223,0.014490870102020924
+public services & government,152,15389,work underway without permits,219,0.014230944180908442
+public services & government,152,15389,street trees,212,0.013776073818961596
+public services & government,152,15389,homeless encampment,184,0.011956592371174215
+public services & government,152,15389,exterior high weeds,154,0.010007147962830594
+public services & government,152,15389,row,147,0.009552277600883749
+public services & government,152,15389,vacant property,143,0.009292351679771264
+public services & government,152,15389,traffic calming request,141,0.009162388719215023
+public services & government,152,15389,street light(other),137,0.00890246279810254
+public services & government,152,15389,work underway in violation of permit requirements,109,0.00708298135031516
+public services & government,152,15389,icy road surface,92,0.0059782961855871074
+public services & government,152,15389,depression,86,0.005588407303918384
+public services & government,152,15389,dumpster violation,80,0.005198518422249659
+public services & government,152,15389,sidewalk sterilization,79,0.005133536941971538
+public services & government,152,15389,building structurally dangerous (occupied),71,0.004613685099746572
+public services & government,152,15389,line striping,68,0.00441874065891221
+public services & government,152,15389,residence without heat (october 1 to april 15th),68,0.00441874065891221
+public services & government,152,15389,smoke detector,67,0.004353759178634089
+public services & government,152,15389,shoveling,66,0.004288777698355968
+public services & government,152,15389,grounds maintenance,63,0.004093833257521606
+public services & government,152,15389,hydrant knocked down,63,0.004093833257521606
+public services & government,152,15389,residential fire safety complaint,62,0.004028851777243486
+public services & government,152,15389,private tree complaint,56,0.003638962895574761
+public services & government,152,15389,broken main drain/raw sewage within property,51,0.0033140554941841574
+public services & government,152,15389,dead animal in street,48,0.0031191110533497954
+public services & government,152,15389,stop sign repair,48,0.0031191110533497954
+public services & government,152,15389,building structurally dangerous (vacant),47,0.0030541295730716744
+public services & government,152,15389,mechanical maintenance,45,0.002924166612515433
+public services & government,152,15389,street paving,43,0.002794203651959192
+public services & government,152,15389,vendor complaint,43,0.002794203651959192
+public services & government,152,15389,complaint (streets),42,0.0027292221716810707
+public services & government,152,15389,kb escalations,41,0.00266424069140295
+public services & government,152,15389,restaurant or commercial complaint,41,0.00266424069140295
+public services & government,152,15389,alley light outage,39,0.002534277730846709
+public services & government,152,15389,manhole other problem,37,0.002404314770290467
+public services & government,152,15389,ada curb ramp,33,0.002144388849177984
+public services & government,152,15389,tree maintenance,30,0.001949444408343622
+public services & government,152,15389,multi-family (3 or more) dwelling complaint,28,0.0018194814477873805
+public services & government,152,15389,licenses,24,0.0015595555266748977
+public services & government,152,15389,demolition complaint,23,0.0014945740463967769
+public services & government,152,15389,janitorial maintenance,21,0.0013646110858405354
+public services & government,152,15389,needle collection,19,0.0012346481252842939
+public services & government,152,15389,plastic bag complaint,16,0.0010397036844499317
+public services & government,152,15389,digital navigator request,14,0.0009097407238936902
+public services & government,152,15389,push-up,14,0.0009097407238936902
+public services & government,152,15389,high rise complaint,13,0.0008447592436155696
+public services & government,152,15389,manhole cover missing,12,0.0007797777633374489
+public services & government,152,15389,short term rental complaint,12,0.0007797777633374489
+public services & government,152,15389,eclipse help,11,0.0007147962830593281
+public services & government,152,15389,snow removal,10,0.0006498148027812074
+public services & government,152,15389,abandoned bike,7,0.0004548703619468451
+public services & government,152,15389,police complaint,7,0.0004548703619468451
+public services & government,152,15389,parks and rec safety and maintenance,6,0.00038988888166872443
+public services & government,152,15389,miscellaneous,5,0.0003249074013906037
+public services & government,152,15389,tax issue,5,0.0003249074013906037
+public services & government,152,15389,eclipse,4,0.00025992592111248293
+public services & government,152,15389,complaint against fire or ems,3,0.00019494444083436221
+public services & government,152,15389,permit,3,0.00019494444083436221
+public services & government,152,15389,programs,3,0.00019494444083436221
+religious organizations,36,6247,graffiti removal,715,0.1144549383704178
+religious organizations,36,6247,information request,640,0.10244917560429007
+religious organizations,36,6247,rubbish collection,505,0.08083880262526012
+religious organizations,36,6247,illegal dumping,427,0.06835280934848727
+religious organizations,36,6247,street light outage,362,0.05794781495117656
+religious organizations,36,6247,sanitation violation,251,0.04017928605730751
+religious organizations,36,6247,recyclables collection,215,0.034416519929566194
+religious organizations,36,6247,other (streets),209,0.03345605890827597
+religious organizations,36,6247,abandoned vehicle,177,0.028333600128061468
+religious organizations,36,6247,traffic signal emergency,177,0.028333600128061468
+religious organizations,36,6247,pothole repair,135,0.021610372979029933
+religious organizations,36,6247,property maintenance exterior,134,0.02145029614214823
+religious organizations,36,6247,service not needed,133,0.021290219305266526
+religious organizations,36,6247,dangerous sidewalk,128,0.020489835120858012
+religious organizations,36,6247,property maintenance interior,125,0.0200096046102129
+religious organizations,36,6247,ditch repair,124,0.0198495277733312
+religious organizations,36,6247,traffic (other),119,0.019049143588922682
+religious organizations,36,6247,unlicensed business complaint,112,0.01792860573075076
+religious organizations,36,6247,short dumping,107,0.017128221546342245
+religious organizations,36,6247,inlet cleaning,83,0.013286377461181368
+religious organizations,36,6247,cave-in repair,82,0.013126300624299665
+religious organizations,36,6247,row,79,0.012646070113654553
+religious organizations,36,6247,work underway without permits,77,0.012325916439891147
+religious organizations,36,6247,street trees,76,0.012165839603009444
+religious organizations,36,6247,homeless encampment,69,0.011045301744837522
+religious organizations,36,6247,street light(other),66,0.010565071234192413
+religious organizations,36,6247,traffic calming request,47,0.007523611333440051
+religious organizations,36,6247,shoveling,45,0.007203457659676645
+religious organizations,36,6247,dumpster violation,43,0.0068833039859132385
+religious organizations,36,6247,vacant property,40,0.006403073475268129
+religious organizations,36,6247,kb escalations,39,0.006242996638386425
+religious organizations,36,6247,work underway in violation of permit requirements,39,0.006242996638386425
+religious organizations,36,6247,residence without heat (october 1 to april 15th),38,0.006082919801504722
+religious organizations,36,6247,exterior high weeds,37,0.005922842964623019
+religious organizations,36,6247,depression,33,0.005282535617096206
+religious organizations,36,6247,sidewalk sterilization,28,0.00448215143268769
+religious organizations,36,6247,residential fire safety complaint,26,0.004161997758924283
+religious organizations,36,6247,street paving,26,0.004161997758924283
+religious organizations,36,6247,building structurally dangerous (occupied),25,0.00400192092204258
+religious organizations,36,6247,stop sign repair,24,0.003841844085160877
+religious organizations,36,6247,icy road surface,23,0.003681767248279174
+religious organizations,36,6247,ada curb ramp,22,0.003521690411397471
+religious organizations,36,6247,grounds maintenance,22,0.003521690411397471
+religious organizations,36,6247,line striping,22,0.003521690411397471
+religious organizations,36,6247,mechanical maintenance,22,0.003521690411397471
+religious organizations,36,6247,vacant lot,22,0.003521690411397471
+religious organizations,36,6247,hydrant knocked down,19,0.003041459900752361
+religious organizations,36,6247,manhole other problem,19,0.003041459900752361
+religious organizations,36,6247,multi-family (3 or more) dwelling complaint,19,0.003041459900752361
+religious organizations,36,6247,vendor complaint,19,0.003041459900752361
+religious organizations,36,6247,smoke detector,18,0.002881383063870658
+religious organizations,36,6247,building structurally dangerous (vacant),17,0.0027213062269889547
+religious organizations,36,6247,complaint (streets),17,0.0027213062269889547
+religious organizations,36,6247,demolition complaint,17,0.0027213062269889547
+religious organizations,36,6247,broken main drain/raw sewage within property,16,0.0025612293901072516
+religious organizations,36,6247,restaurant or commercial complaint,13,0.0020809988794621417
+religious organizations,36,6247,janitorial maintenance,11,0.0017608452056987354
+religious organizations,36,6247,tree maintenance,11,0.0017608452056987354
+religious organizations,36,6247,dead animal in street,10,0.0016007683688170323
+religious organizations,36,6247,needle collection,10,0.0016007683688170323
+religious organizations,36,6247,digital navigator request,8,0.0012806146950536258
+religious organizations,36,6247,eclipse help,8,0.0012806146950536258
+religious organizations,36,6247,push-up,8,0.0012806146950536258
+religious organizations,36,6247,abandoned bike,7,0.0011205378581719224
+religious organizations,36,6247,licenses,7,0.0011205378581719224
+religious organizations,36,6247,high rise complaint,6,0.0009604610212902193
+religious organizations,36,6247,manhole cover missing,5,0.0008003841844085161
+religious organizations,36,6247,plastic bag complaint,4,0.0006403073475268129
+religious organizations,36,6247,programs,4,0.0006403073475268129
+religious organizations,36,6247,complaint against fire or ems,3,0.00048023051064510964
+religious organizations,36,6247,eclipse,3,0.00048023051064510964
+religious organizations,36,6247,miscellaneous,3,0.00048023051064510964
+religious organizations,36,6247,short term rental complaint,3,0.00048023051064510964
+religious organizations,36,6247,parks and rec safety and maintenance,2,0.00032015367376340644
+religious organizations,36,6247,permit,2,0.00032015367376340644
+religious organizations,36,6247,police complaint,2,0.00032015367376340644
+religious organizations,36,6247,private tree complaint,2,0.00032015367376340644
+religious organizations,36,6247,snow removal,2,0.00032015367376340644
+religious organizations,36,6247,alley light outage,1,0.00016007683688170322
+religious organizations,36,6247,tax issue,1,0.00016007683688170322
+restaurants,5836,129055,rubbish collection,12510,0.09693541513308279
+restaurants,5836,129055,abandoned vehicle,11839,0.09173608151563287
+restaurants,5836,129055,illegal dumping,10709,0.08298012475301228
+restaurants,5836,129055,graffiti removal,7823,0.060617566153965366
+restaurants,5836,129055,recyclables collection,7019,0.0543876641741893
+restaurants,5836,129055,information request,6539,0.05066831970865135
+restaurants,5836,129055,property maintenance exterior,4949,0.03834799116655689
+restaurants,5836,129055,sanitation violation,4544,0.03520979427375925
+restaurants,5836,129055,street light outage,3808,0.02950679942660106
+restaurants,5836,129055,other (streets),3670,0.028437487892758902
+restaurants,5836,129055,pothole repair,3117,0.024152493123087055
+restaurants,5836,129055,vacant lot,2976,0.023059935686335284
+restaurants,5836,129055,property maintenance interior,2804,0.021727170586184185
+restaurants,5836,129055,ditch repair,2685,0.020805083104102902
+restaurants,5836,129055,unlicensed business complaint,2641,0.020464143194761922
+restaurants,5836,129055,cave-in repair,2478,0.01920111580333966
+restaurants,5836,129055,traffic signal emergency,2430,0.018829181356785865
+restaurants,5836,129055,short dumping,2239,0.01734919220487389
+restaurants,5836,129055,exterior high weeds,2190,0.01696950912401689
+restaurants,5836,129055,street trees,2116,0.016396110185579793
+restaurants,5836,129055,work underway without permits,2114,0.016380612916973382
+restaurants,5836,129055,dangerous sidewalk,2030,0.015729727635504242
+restaurants,5836,129055,vacant property,1981,0.015350044554647243
+restaurants,5836,129055,traffic (other),1859,0.014404711169656349
+restaurants,5836,129055,inlet cleaning,1648,0.012769749331680291
+restaurants,5836,129055,smoke detector,1244,0.009639301073185851
+restaurants,5836,129055,service not needed,1136,0.008802448568439812
+restaurants,5836,129055,traffic calming request,1063,0.008236798264305916
+restaurants,5836,129055,row,1047,0.00811282011545465
+restaurants,5836,129055,homeless encampment,959,0.007430940296772694
+restaurants,5836,129055,work underway in violation of permit requirements,875,0.006780055015303553
+restaurants,5836,129055,icy road surface,871,0.006749060478090737
+restaurants,5836,129055,private tree complaint,810,0.006276393785595289
+restaurants,5836,129055,street light(other),737,0.005710743481461392
+restaurants,5836,129055,broken main drain/raw sewage within property,714,0.005532524892487699
+restaurants,5836,129055,shoveling,703,0.005447289915152455
+restaurants,5836,129055,residence without heat (october 1 to april 15th),651,0.005044360931385843
+restaurants,5836,129055,residential fire safety complaint,611,0.004734415559257681
+restaurants,5836,129055,alley light outage,596,0.0046181860447096195
+restaurants,5836,129055,depression,585,0.0045329510673743755
+restaurants,5836,129055,building structurally dangerous (occupied),541,0.004192011158033397
+restaurants,5836,129055,dead animal in street,487,0.0037735849056603774
+restaurants,5836,129055,dumpster violation,475,0.0036806012940219287
+restaurants,5836,129055,building structurally dangerous (vacant),455,0.0035256286079578475
+restaurants,5836,129055,stop sign repair,444,0.0034403936306226027
+restaurants,5836,129055,street paving,444,0.0034403936306226027
+restaurants,5836,129055,sidewalk sterilization,415,0.003215683235829685
+restaurants,5836,129055,complaint (streets),384,0.002975475572430359
+restaurants,5836,129055,demolition complaint,338,0.0026190383944829725
+restaurants,5836,129055,line striping,335,0.00259579249157336
+restaurants,5836,129055,grounds maintenance,306,0.0023710820967804427
+restaurants,5836,129055,hydrant knocked down,282,0.002185114873503545
+restaurants,5836,129055,vendor complaint,256,0.0019836503816202393
+restaurants,5836,129055,mechanical maintenance,220,0.0017046995467048932
+restaurants,5836,129055,restaurant or commercial complaint,212,0.0016427104722792608
+restaurants,5836,129055,multi-family (3 or more) dwelling complaint,207,0.0016039673007632405
+restaurants,5836,129055,manhole other problem,201,0.0015574754949440161
+restaurants,5836,129055,licenses,171,0.0013250164658478944
+restaurants,5836,129055,tree maintenance,163,0.001263027391422262
+restaurants,5836,129055,short term rental complaint,158,0.0012242842199062416
+restaurants,5836,129055,ada curb ramp,148,0.0011467978768742008
+restaurants,5836,129055,needle collection,121,0.0009375847506876912
+restaurants,5836,129055,digital navigator request,119,0.0009220874820812831
+restaurants,5836,129055,manhole cover missing,116,0.000898841579171671
+restaurants,5836,129055,janitorial maintenance,109,0.0008446011390492426
+restaurants,5836,129055,eclipse help,88,0.0006818798186819573
+restaurants,5836,129055,high rise complaint,63,0.0004881639611018558
+restaurants,5836,129055,plastic bag complaint,63,0.0004881639611018558
+restaurants,5836,129055,snow removal,63,0.0004881639611018558
+restaurants,5836,129055,push-up,57,0.0004416721552826314
+restaurants,5836,129055,kb escalations,55,0.0004261748866762233
+restaurants,5836,129055,abandoned bike,45,0.0003486885436441827
+restaurants,5836,129055,police complaint,34,0.00026345356630893803
+restaurants,5836,129055,eclipse,29,0.00022471039479291774
+restaurants,5836,129055,parks and rec safety and maintenance,29,0.00022471039479291774
+restaurants,5836,129055,tax issue,24,0.00018596722327689745
+restaurants,5836,129055,complaint against fire or ems,23,0.0001782185889736934
+restaurants,5836,129055,miscellaneous,18,0.00013947541745767307
+restaurants,5836,129055,permit,17,0.00013172678315446902
+restaurants,5836,129055,emergency transfer,9,6.973770872883654e-05
+restaurants,5836,129055,programs,8,6.198907442563248e-05
+restaurants,5836,129055,maintenance residential,2,1.549726860640812e-05
+restaurants,5836,129055,other from 311-hwy,1,7.74863430320406e-06
+shopping,2049,74546,rubbish collection,7104,0.09529686368148525
+shopping,2049,74546,illegal dumping,6116,0.0820433021221796
+shopping,2049,74546,graffiti removal,6082,0.08158720789847879
+shopping,2049,74546,abandoned vehicle,5898,0.07911893327609798
+shopping,2049,74546,information request,4467,0.05992273227269069
+shopping,2049,74546,recyclables collection,4033,0.05410082365250986
+shopping,2049,74546,sanitation violation,2643,0.03545461862474177
+shopping,2049,74546,street light outage,2534,0.03399243420170096
+shopping,2049,74546,property maintenance exterior,2349,0.03151074504332895
+shopping,2049,74546,other (streets),2197,0.02947173557266654
+shopping,2049,74546,pothole repair,1835,0.024615673543852117
+shopping,2049,74546,ditch repair,1602,0.021490086657902502
+shopping,2049,74546,cave-in repair,1569,0.0210474069701929
+shopping,2049,74546,traffic signal emergency,1562,0.020953505218254502
+shopping,2049,74546,vacant lot,1374,0.01843157245190889
+shopping,2049,74546,unlicensed business complaint,1354,0.018163281732084886
+shopping,2049,74546,property maintenance interior,1343,0.018015721836181685
+shopping,2049,74546,short dumping,1317,0.017666943900410483
+shopping,2049,74546,dangerous sidewalk,1288,0.017277922356665684
+shopping,2049,74546,street trees,1218,0.01633890483728168
+shopping,2049,74546,work underway without permits,1193,0.016003541437501677
+shopping,2049,74546,traffic (other),1133,0.015198669278029674
+shopping,2049,74546,inlet cleaning,963,0.012918198159525662
+shopping,2049,74546,exterior high weeds,907,0.012166984144018459
+shopping,2049,74546,vacant property,847,0.011362111984546454
+shopping,2049,74546,service not needed,704,0.009443833337804845
+shopping,2049,74546,row,692,0.009282858905910445
+shopping,2049,74546,homeless encampment,686,0.009202371689963244
+shopping,2049,74546,work underway in violation of permit requirements,580,0.007780430874896037
+shopping,2049,74546,traffic calming request,541,0.007257263971239235
+shopping,2049,74546,street light(other),521,0.006988973251415233
+shopping,2049,74546,shoveling,468,0.00627800284388163
+shopping,2049,74546,smoke detector,457,0.006130442947978429
+shopping,2049,74546,icy road surface,446,0.005982883052075229
+shopping,2049,74546,depression,339,0.004547527701016822
+shopping,2049,74546,sidewalk sterilization,337,0.004520698629034422
+shopping,2049,74546,dumpster violation,330,0.004426796877096021
+shopping,2049,74546,residence without heat (october 1 to april 15th),323,0.004332895125157621
+shopping,2049,74546,residential fire safety complaint,320,0.00429265151718402
+shopping,2049,74546,broken main drain/raw sewage within property,310,0.00415850615727202
+shopping,2049,74546,private tree complaint,306,0.004104848013307219
+shopping,2049,74546,building structurally dangerous (occupied),285,0.003823142757492018
+shopping,2049,74546,alley light outage,261,0.003501193893703217
+shopping,2049,74546,stop sign repair,258,0.0034609502857296166
+shopping,2049,74546,street paving,247,0.0033133903898264158
+shopping,2049,74546,dead animal in street,233,0.003125586885949615
+shopping,2049,74546,line striping,210,0.0028170525581520133
+shopping,2049,74546,demolition complaint,202,0.002709736270222413
+shopping,2049,74546,building structurally dangerous (vacant),200,0.002682907198240013
+shopping,2049,74546,hydrant knocked down,196,0.0026292490542752125
+shopping,2049,74546,grounds maintenance,188,0.002521932766345612
+shopping,2049,74546,complaint (streets),181,0.0024280310144072117
+shopping,2049,74546,vendor complaint,155,0.00207925307863601
+shopping,2049,74546,mechanical maintenance,146,0.0019585222547152093
+shopping,2049,74546,multi-family (3 or more) dwelling complaint,142,0.001904864110750409
+shopping,2049,74546,restaurant or commercial complaint,142,0.001904864110750409
+shopping,2049,74546,manhole other problem,128,0.0017170606068736083
+shopping,2049,74546,ada curb ramp,120,0.0016097443189440077
+shopping,2049,74546,licenses,104,0.0013951117430848067
+shopping,2049,74546,tree maintenance,96,0.0012877954551552063
+shopping,2049,74546,needle collection,89,0.0011938937032168057
+shopping,2049,74546,short term rental complaint,78,0.001046333807313605
+shopping,2049,74546,janitorial maintenance,68,0.0009121884474016043
+shopping,2049,74546,manhole cover missing,65,0.0008719448394280041
+shopping,2049,74546,plastic bag complaint,52,0.0006975558715424033
+shopping,2049,74546,eclipse help,51,0.0006841413355512032
+shopping,2049,74546,kb escalations,48,0.0006438977275776031
+shopping,2049,74546,digital navigator request,46,0.0006170686555952029
+shopping,2049,74546,push-up,43,0.0005768250476216027
+shopping,2049,74546,snow removal,42,0.0005634105116304027
+shopping,2049,74546,abandoned bike,38,0.0005097523676656024
+shopping,2049,74546,high rise complaint,36,0.0004829232956832023
+shopping,2049,74546,police complaint,21,0.00028170525581520137
+shopping,2049,74546,tax issue,16,0.00021463257585920104
+shopping,2049,74546,eclipse,15,0.00020121803986800096
+shopping,2049,74546,complaint against fire or ems,14,0.0001878035038768009
+shopping,2049,74546,miscellaneous,14,0.0001878035038768009
+shopping,2049,74546,parks and rec safety and maintenance,13,0.00017438896788560083
+shopping,2049,74546,permit,7,9.390175193840046e-05
+shopping,2049,74546,programs,5,6.707267995600032e-05
+shopping,2049,74546,emergency transfer,2,2.682907198240013e-05
+shopping,2049,74546,other from 311-hwy,1,1.3414535991200065e-05

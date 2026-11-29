@@ -1,0 +1,138 @@
+column,original_label,final_label,how,reason,score,closest_fixed_label,threshold,rows
+service_name,Abandoned Bike,abandoned bike,fixed,exact,1.0,abandoned bike,0.95,66
+service_name,Abandoned Vehicle,abandoned vehicle,fixed,exact,1.0,abandoned vehicle,0.95,27987
+service_name,Alley Light Outage,alley light outage,fixed,exact,1.0,alley light outage,0.95,1170
+service_name,Complaint (Streets),complaint (streets),fixed,exact,1.0,complaint (streets),0.95,1066
+service_name,Complaints against Fire or EMS,complaints against fire or ems,fixed,exact,1.0,complaints against fire or ems,0.95,48
+service_name,Construction Complaints,construction complaints,fixed,exact,1.0,construction complaints,0.95,6026
+service_name,Dangerous Building Complaint,dangerous building complaint,fixed,exact,1.0,dangerous building complaint,0.95,2025
+service_name,Dangerous Sidewalk,dangerous sidewalk,fixed,exact,1.0,dangerous sidewalk,0.95,3559
+service_name,Dead Animal in Street,dead animal in street,fixed,exact,1.0,dead animal in street,0.95,1003
+service_name,Digital Navigator Request,digital navigator request,fixed,exact,1.0,digital navigator request,0.95,279
+service_name,Dumpster Violation,dumpster violation,fixed,exact,1.0,dumpster violation,0.95,722
+service_name,Eclipse Help,eclipse help,fixed,exact,1.0,eclipse help,0.95,192
+service_name,Fire Safety Complaint,fire safety complaint,fixed,exact,1.0,fire safety complaint,0.95,1793
+service_name,Graffiti Removal,graffiti removal,fixed,exact,1.0,graffiti removal,0.95,10144
+service_name,Homeless Encampment Request,homeless encampment request,fixed,exact,1.0,homeless encampment request,0.95,1371
+service_name,Hydrant Request,hydrant request,fixed,exact,1.0,hydrant request,0.95,524
+service_name,Illegal Dumping,illegal dumping,fixed,exact,1.0,illegal dumping,0.95,22651
+service_name,Information Request,information request,fixed,exact,1.0,information request,0.95,282429
+service_name,Inlet Cleaning,inlet cleaning,fixed,exact,1.0,inlet cleaning,0.95,2853
+service_name,KB Escalations,kb escalations,fixed,exact,1.0,kb escalations,0.95,171
+service_name,LI Escalation,li escalation,fixed,exact,1.0,li escalation,0.95,1323
+service_name,License Complaint,license complaint,fixed,exact,1.0,license complaint,0.95,5579
+service_name,Line Striping,line striping,fixed,exact,1.0,line striping,0.95,568
+service_name,Maintenance Complaint,maintenance complaint,fixed,exact,1.0,maintenance complaint,0.95,37805
+service_name,Maintenance Residential or Commercial,maintenance residential or commercial,fixed,exact,1.0,maintenance residential or commercial,0.95,2
+service_name,Manhole Cover,manhole cover,fixed,exact,1.0,manhole cover,0.95,513
+service_name,Miscellaneous,miscellaneous,fixed,exact,1.0,miscellaneous,0.95,93
+service_name,Opioid Response Unit,opioid response unit,fixed,exact,1.0,opioid response unit,0.95,673
+service_name,Other (Streets),other (streets),fixed,exact,1.0,other (streets),0.95,6861
+service_name,Other from 311-Hwy,other from 311-hwy,fixed,exact,1.0,other from 311-hwy,0.95,1
+service_name,Parks and Rec Safety and Maintenance,parks and rec safety and maintenance,fixed,exact,1.0,parks and rec safety and maintenance,0.95,2198
+service_name,Plastic Bag Complaint,plastic bag complaint,fixed,exact,1.0,plastic bag complaint,0.95,70
+service_name,Police Complaint,police complaint,fixed,exact,1.0,police complaint,0.95,55
+service_name,Right of Way Unit,right of way unit,fixed,exact,1.0,right of way unit,0.95,1438
+service_name,Rubbish/Recyclable Material Collection,rubbish/recyclable material collection,fixed,exact,1.0,rubbish/recyclable material collection,0.95,36954
+service_name,Salting,salting,fixed,exact,1.0,salting,0.95,2416
+service_name,Sanitation / Dumpster Violation,sanitation / dumpster violation,fixed,exact,1.0,sanitation / dumpster violation,0.95,59
+service_name,Sanitation Violation,sanitation violation,fixed,exact,1.0,sanitation violation,0.95,7504
+service_name,Shoveling,shoveling,fixed,exact,1.0,shoveling,0.95,1121
+service_name,Smoke Detector,smoke detector,fixed,exact,1.0,smoke detector,0.95,3093
+service_name,St Light Other,street light outage,mapped (manual),manual mapping,,street light outage,0.95,1
+service_name,Stop Sign Repair,stop sign repair,fixed,exact,1.0,stop sign repair,0.95,907
+service_name,Street Defect,street defect,fixed,exact,1.0,street defect,0.95,16141
+service_name,Street Light Outage,street light outage,fixed,exact,1.0,street light outage,0.95,8292
+service_name,Street Paving,street paving,fixed,exact,1.0,street paving,0.95,885
+service_name,Street Trees,street trees,fixed,exact,1.0,street trees,0.95,4811
+service_name,Traffic (Other),traffic (other),fixed,exact,1.0,traffic (other),0.95,3056
+service_name,Traffic Calming Request,traffic calming request,fixed,exact,1.0,traffic calming request,0.95,2188
+service_name,Traffic Signal Emergency,traffic signal emergency,fixed,exact,1.0,traffic signal emergency,0.95,5107
+service_name,,,blank,missing or blank,,,0.95,0
+service_type,ADA Curb Ramp,ada curb ramp,fixed,exact,1.0,ada curb ramp,0.95,198
+service_type,Abandoned Bike,abandoned bike,fixed,exact,1.0,abandoned bike,0.95,63
+service_type,Abandoned Vehicle,abandoned vehicle,fixed,exact,1.0,abandoned vehicle,0.95,27978
+service_type,Alley Light Outage,alley light outage,fixed,exact,1.0,alley light outage,0.95,1168
+service_type,Broken Main Drain/Raw Sewage within Property,broken main drain/raw sewage within property,fixed,exact,1.0,broken main drain/raw sewage within property,0.95,1575
+service_type,Building Structurally Dangerous (Occupied),building structurally dangerous (occupied),fixed,exact,1.0,building structurally dangerous (occupied),0.95,1053
+service_type,Building Structurally Dangerous (Vacant),building structurally dangerous (vacant),fixed,exact,1.0,building structurally dangerous (vacant),0.95,973
+service_type,Cave-In Repair,cave-in repair,fixed,exact,1.0,cave-in repair,0.95,3947
+service_type,Complaint (Streets),complaint (streets),fixed,exact,1.0,complaint (streets),0.95,805
+service_type,Complaint Against Fire or EMS,complaint against fire or ems,fixed,exact,1.0,complaint against fire or ems,0.95,48
+service_type,Dangerous Sidewalk,dangerous sidewalk,fixed,exact,1.0,dangerous sidewalk,0.95,3361
+service_type,Dead Animal in Street,dead animal in street,fixed,exact,1.0,dead animal in street,0.95,1003
+service_type,Demolition Complaint,demolition complaint,fixed,exact,1.0,demolition complaint,0.95,545
+service_type,Depression,depression,fixed,exact,1.0,depression,0.95,1033
+service_type,Digital Navigator Request,digital navigator request,fixed,exact,1.0,digital navigator request,0.95,279
+service_type,Ditch Repair,ditch repair,fixed,exact,1.0,ditch repair,0.95,4499
+service_type,Dumpster Violation,dumpster violation,fixed,exact,1.0,dumpster violation,0.95,720
+service_type,Eclipse,eclipse,fixed,exact,1.0,eclipse,0.95,108
+service_type,Eclipse Help,eclipse help,fixed,exact,1.0,eclipse help,0.95,192
+service_type,Emergencies,emergencies,fixed,exact,1.0,emergencies,0.95,1
+service_type,Emergency Transfer,emergency transfer,fixed,exact,1.0,emergency transfer,0.95,16
+service_type,Exterior High Weeds,exterior high weeds,fixed,exact,1.0,exterior high weeds,0.95,5401
+service_type,Graffiti Removal,graffiti removal,fixed,exact,1.0,graffiti removal,0.95,9867
+service_type,Grounds Maintenance,grounds maintenance,fixed,exact,1.0,grounds maintenance,0.95,866
+service_type,High Rise Complaint,high rise complaint,fixed,exact,1.0,high rise complaint,0.95,104
+service_type,Homeless Encampment,homeless encampment,fixed,exact,1.0,homeless encampment,0.95,1371
+service_type,Hydrant Knocked Down,hydrant knocked down,fixed,exact,1.0,hydrant knocked down,0.95,519
+service_type,Icy Road Surface,icy road surface,fixed,exact,1.0,icy road surface,0.95,2254
+service_type,Illegal Dumping,illegal dumping,fixed,exact,1.0,illegal dumping,0.95,18950
+service_type,Information Request,information request,fixed,exact,1.0,information request,0.95,282411
+service_type,Inlet Cleaning,inlet cleaning,fixed,exact,1.0,inlet cleaning,0.95,2830
+service_type,Janitorial Maintenance,janitorial maintenance,fixed,exact,1.0,janitorial maintenance,0.95,250
+service_type,KB Escalations,kb escalations,fixed,exact,1.0,kb escalations,0.95,185
+service_type,Licenses,licenses,fixed,exact,1.0,licenses,0.95,972
+service_type,Line Striping,line striping,fixed,exact,1.0,line striping,0.95,568
+service_type,Maintenance Residential,maintenance residential,fixed,exact,1.0,maintenance residential,0.95,2
+service_type,Manhole Cover Missing,manhole cover missing,fixed,exact,1.0,manhole cover missing,0.95,188
+service_type,Manhole Other Problem,manhole other problem,fixed,exact,1.0,manhole other problem,0.95,322
+service_type,Mechanical Maintenance,mechanical maintenance,fixed,exact,1.0,mechanical maintenance,0.95,451
+service_type,Miscellaneous,miscellaneous,fixed,exact,1.0,miscellaneous,0.95,94
+service_type,Multi-Family (3 or more) Dwelling Complaint,multi-family (3 or more) dwelling complaint,fixed,exact,1.0,multi-family (3 or more) dwelling complaint,0.95,325
+service_type,Needle Collection,needle collection,fixed,exact,1.0,needle collection,0.95,174
+service_type,Other (Streets),other (streets),fixed,exact,1.0,other (streets),0.95,6864
+service_type,Other from 311-Hwy,other from 311-hwy,fixed,exact,1.0,other from 311-hwy,0.95,1
+service_type,Parks and Rec Safety and Maintenance,parks and rec safety and maintenance,fixed,exact,1.0,parks and rec safety and maintenance,0.95,60
+service_type,Permit,permit,fixed,exact,1.0,permit,0.95,73
+service_type,Plastic Bag Complaint,plastic bag complaint,fixed,exact,1.0,plastic bag complaint,0.95,70
+service_type,Police Complaint,police complaint,fixed,exact,1.0,police complaint,0.95,55
+service_type,Pothole Repair,pothole repair,fixed,exact,1.0,pothole repair,0.95,6099
+service_type,Private Tree Complaint,private tree complaint,fixed,exact,1.0,private tree complaint,0.95,2043
+service_type,Programs,programs,fixed,exact,1.0,programs,0.95,14
+service_type,Property Certification,property certification,fixed,exact,1.0,property certification,0.95,2
+service_type,Property Maintenance Exterior,property maintenance exterior,fixed,exact,1.0,property maintenance exterior,0.95,10575
+service_type,Property Maintenance Interior,property maintenance interior,fixed,exact,1.0,property maintenance interior,0.95,5673
+service_type,Push-Up,push-up,fixed,exact,1.0,push-up,0.95,119
+service_type,ROW,row,fixed,exact,1.0,row,0.95,1436
+service_type,Recyclables Collection,recyclables collection,fixed,exact,1.0,recyclables collection,0.95,13152
+service_type,Residence without heat (October 1 to April 15th),residence without heat (october 1 to april 15th),fixed,exact,1.0,residence without heat (october 1 to april 15th),0.95,1263
+service_type,Residential Fire Safety Complaint,residential fire safety complaint,fixed,exact,1.0,residential fire safety complaint,0.95,1081
+service_type,Restaurant or Commercial Complaint,restaurant or commercial complaint,fixed,exact,1.0,restaurant or commercial complaint,0.95,285
+service_type,Rubbish Collection,rubbish collection,fixed,exact,1.0,rubbish collection,0.95,22884
+service_type,Sanitation Violation,sanitation violation,fixed,exact,1.0,sanitation violation,0.95,7503
+service_type,Service Not Needed,service not needed,fixed,exact,1.0,service not needed,0.95,2172
+service_type,Short Dumping,short dumping,fixed,exact,1.0,short dumping,0.95,3725
+service_type,Short Term Rental Complaint,short term rental complaint,fixed,exact,1.0,short term rental complaint,0.95,230
+service_type,Shoveling,shoveling,fixed,exact,1.0,shoveling,0.95,1122
+service_type,Sidewalk Sterilization,sidewalk sterilization,fixed,exact,1.0,sidewalk sterilization,0.95,499
+service_type,Smoke Detector,smoke detector,fixed,exact,1.0,smoke detector,0.95,3092
+service_type,Snow Removal,snow removal,fixed,exact,1.0,snow removal,0.95,163
+service_type,St Light Other,street light(other),mapped (manual),manual mapping,,street light(other),0.95,1
+service_type,Stop Sign Repair,stop sign repair,fixed,exact,1.0,stop sign repair,0.95,907
+service_type,Street Light Outage,street light outage,fixed,exact,1.0,street light outage,0.95,7116
+service_type,Street Light(Other),street light(other),fixed,exact,1.0,street light(other),0.95,1123
+service_type,Street Paving,street paving,fixed,exact,1.0,street paving,0.95,866
+service_type,Street Trees,street trees,fixed,exact,1.0,street trees,0.95,4678
+service_type,Tax Issue,tax issue,fixed,exact,1.0,tax issue,0.95,167
+service_type,Traffic (Other),traffic (other),fixed,exact,1.0,traffic (other),0.95,3172
+service_type,Traffic Calming Request,traffic calming request,fixed,exact,1.0,traffic calming request,0.95,2176
+service_type,Traffic Signal Emergency,traffic signal emergency,fixed,exact,1.0,traffic signal emergency,0.95,4987
+service_type,Tree Maintenance,tree maintenance,fixed,exact,1.0,tree maintenance,0.95,555
+service_type,Unlicensed Business Complaint,unlicensed business complaint,fixed,exact,1.0,unlicensed business complaint,0.95,4983
+service_type,Vacant Lot,vacant lot,fixed,exact,1.0,vacant lot,0.95,6943
+service_type,Vacant Property,vacant property,fixed,exact,1.0,vacant property,0.95,4326
+service_type,Vendor Complaint,vendor complaint,fixed,exact,1.0,vendor complaint,0.95,366
+service_type,Work Underway in violation of permit requirements,work underway in violation of permit requirements,fixed,exact,1.0,work underway in violation of permit requirements,0.95,1365
+service_type,Work Underway without Permits,work underway without permits,fixed,exact,1.0,work underway without permits,0.95,4117
+service_type,,,blank,missing or blank,,,0.95,21

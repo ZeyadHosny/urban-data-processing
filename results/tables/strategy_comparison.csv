@@ -1,0 +1,4 @@
+strategy,method,match_unit,matched_complaint_count,matched_percent,output_row_count
+A,geospatial: every business within 200 m (haversine),businesses,165460,71.2,3011722
+B,"feature-based: TF-IDF cosine of complaint type and category labels, best positive labels kept",category labels,137114,59.0,54
+C,"hybrid: businesses within 200 m with positive category similarity, ranked",ranked businesses,11626,5.0,37375

@@ -1,4 +1,4 @@
-# Architecture (planned)
+# Architecture
 
 `run.py` runs four phases in order. Each phase saves its outputs; later phases read them from disk.
 
@@ -42,7 +42,7 @@ Output: geospatial and hybrid links, type-to-category mapping, integrated compla
 
 ## 4. Analysis (`pipeline/analysis`)
 
-- Uses the ZIP codes present in both cleaned datasets.
+- ZIP analyses use the ZIP codes present in both cleaned datasets; the category analysis uses all cleaned data.
 - Complaint hotspots by ZIP code: top-10 bar chart and hexbin map.
 - Business count vs complaint count by ZIP: Spearman correlation.
 - Complaint-type shares near each business category group (geospatial links): heatmap.

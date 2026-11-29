@@ -18,7 +18,7 @@ EXPECTED_PAIRS = [
     ("street address", "address", "business", "address"),
     ("city and state", "(none)", "business", "city, state"),
     ("category", "service_name, service_type", "business", "categories"),
-    ("free text", "subject, status_notes", "review", "text"),
+    ("text fields", "subject, status_notes", "review", "text"),
     ("timestamp", "requested_datetime, updated_datetime, expected_datetime, closed_datetime", "review", "date"),
     ("link between files", "(none)", "review", "business_id"),
 ]

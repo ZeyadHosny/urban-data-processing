@@ -1,40 +1,123 @@
 # Urban Data Processing
 
-Python pipeline that cleans, enriches and integrates Philadelphia 311 service requests (2025) with the Yelp Open Dataset.
+Python pipeline that cleans, enriches and integrates Philadelphia 311 service requests (2025) with the Yelp Open
+Dataset, then analyzes complaints by ZIP code and near business categories.
 
-**Status:** all four phases (acquisition, cleaning and enrichment, integration, analysis) are implemented.
+## 1. Data
 
-## Data
+Raw data is not stored in this repository. Place the files as follows:
 
-Raw data is not stored in this repository.
+```text
+data/raw/Philadelphia_311_2025.csv
+data/raw/yelp_dataset/yelp_academic_dataset_business.json   (also review, tip, checkin, user)
+```
 
-- **311:** download "311 Requests for 2025 (CSV)" from
-  [OpenDataPhilly](https://opendataphilly.org/datasets/311-service-and-information-requests/)
-  and save it as `data/raw/Philadelphia_311_2025.csv`. The export is updated daily; this project uses the copy
-  downloaded on 24 Nov 2026 (518,841 rows).
-- **Yelp:** request the [Yelp Open Dataset](https://www.yelp.com/dataset), accept its terms and extract the
-  `yelp_academic_dataset_*.json` files into `data/raw/yelp_dataset/`. Only the business and review files are
-  processed; the others are inventoried. Do not commit or redistribute these files.
+**311 requests**
 
-## Setup
+1. Open [OpenDataPhilly: 311 Service and Information Requests](https://opendataphilly.org/datasets/311-service-and-information-requests/).
+2. Under "Resources", download "311 Requests for 2025 (CSV)". It arrives as `public_cases_fc.csv`.
+3. Rename it to `Philadelphia_311_2025.csv` and move it to `data/raw/`.
 
-Requires Python 3.12.
+The link runs a live query on the city's current data, which is updated daily. The requests themselves (those made in
+2025) stay the same, but their details keep changing: in our copy, 24,853 requests had been updated during 2026 and
+32,061 were still open. A later download will show different statuses and closing dates, and possibly a slightly
+different row count if the city removes or corrects records. Our copy was downloaded on 24 November 2026 and has
+518,841 rows.
+
+**Yelp Open Dataset**
+
+1. Open [yelp.com/dataset](https://www.yelp.com/dataset) and read the Dataset User Agreement (also included in the
+   download); the data may not be committed or redistributed.
+2. Click "Download JSON" to get `Yelp-JSON.zip` (4.3 GB).
+3. Unzip it, then extract `Yelp JSON/yelp_dataset.tar` with `tar -xf yelp_dataset.tar` (about 18 GB of free disk
+   space is needed while extracting).
+4. Copy the five `yelp_academic_dataset_*.json` files into `data/raw/yelp_dataset/`.
+
+Only the business and review files are processed; tip, check-in and user files are only inventoried.
+
+## 2. Running the code
+
+Open a terminal in the repository root (the folder with `run.py` and `requirements.txt`).
+
+Requires Python 3.12 (check with `py -3.12 --version` on Windows, `python3.12 --version` on macOS/Linux).
 
 ```bash
-py -3.12 -m venv .venv            # macOS/Linux: python3.12 -m venv .venv
-.venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
+# Windows
+py -3.12 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+
+# macOS/Linux
+python3.12 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Run
-
-`python run.py` runs all phases and writes `runtime.csv`; `--from N` reruns phase N and the later phases.
-
 ```bash
-python run.py                     # full pipeline
-python run.py --from N            # rerun from phase N (2, 3 or 4; uses the saved outputs of earlier phases)
-python -m pytest                  # tests
+python run.py             # all four phases; writes results/ and runtime.csv
+python run.py --from 2    # cleaning and enrichment, then later phases (needs data/raw)
+python run.py --from 3    # integration and analysis (needs the Phase 2 files in data/processed and step_counts.csv)
+python run.py --from 4    # analysis only (needs the Phase 3 files in data/processed)
+python -m pytest          # unit tests
 ```
+
+A successful full run prints the row and column counts of every step and the time and peak memory of every stage,
+and leaves 15 tables in `results/tables/` and 4 figures in `results/plots/`. It took about 4 minutes on our machine (Phase 1 and
+Phase 2 cleaning take most of it), with a peak of about 4-4.5 GB of memory. Intermediate Parquet files go to `data/processed/`.
+
+**Chunking and sampling.** In Phase 1, we scan all five Yelp JSON-lines files (business, review, tip, checkin, user)
+line by line, one record at a time, keeping only inventory and schema summaries. In Phase 2, we read the review file
+in chunks of 100,000 records, scanning every record and keeping only reviews of in-scope businesses. The Yelp business
+file and the 311 CSV are read whole. Tips, check-ins and users are only inventoried. No sampling is used: scope
+filtering and cleaning decide which records enter the analysis.
+
+## 3. Outputs
+
+**Tables (`results/tables/`)**
+
+| File | What it shows |
+|---|---|
+| `inventory.csv` | Size (MB = 1,000,000 bytes), records and fields of each raw file |
+| `schema_311_columns.csv` | Expected vs actual 311 columns |
+| `schema_311_vs_yelp.csv` | Corresponding 311 and Yelp fields and the Yelp JSON types |
+| `step_counts.csv` | Rows and columns before and after each step |
+| `location_checks.csv` | Values changed, made missing or flagged by the coordinate, ZIP and outside-Philadelphia checks |
+| `missing_values.csv` | Missing values per column before and after, and the strategy used |
+| `complaint_labels.csv` | Each original complaint label, its final label and how it was decided |
+| `complaint_ngrams.csv` | Each complaint type as a key phrase: requests and share of all cleaned requests |
+| `time_coverage.csv` | Records and date range of each cleaned table; closed businesses |
+| `radius_evidence.csv` | Per radius (25-200 m): same-address pairs within it (of 15,577), addresses whose median pair distance is within it (of 3,302), complaints with a business within it (of 232,483) and Strategy A pairs |
+| `strategy_comparison.csv` | Matched complaints (count and % of all 232,483) and output rows of strategies A, B and C |
+| `zip_counts.csv` | Complaints and businesses per ZIP code; a count is missing (not 0) where the ZIP is absent from that table |
+| `zip_correlation.csv` | Spearman rho, nominal p-value and number of ZIP codes (the 51 present in both tables) |
+| `group_type_shares.csv` | Per category group: businesses, distinct complaints within 200 m of them, and each complaint type's share |
+| `runtime.csv` | Seconds and sampled peak memory (MB) of each stage in the last full run |
+
+**Figures (`results/plots/`)**
+
+| File | What it shows |
+|---|---|
+| `zip_hotspots.png` | The 10 ZIP codes with the most complaints |
+| `complaint_hexbin.png` | Complaints per 400 m hexagonal cell (counts, not rates) |
+| `zip_correlation.png` | Business count vs complaint count per ZIP code |
+| `group_type_shares.png` | Shares of 10 complaint types among complaints within 200 m of each of the 21 category groups |
+
+**Reading the results**
+
+- The 311 data has no narrative complaint descriptions (`subject` is empty and `status_notes` holds outcome labels),
+  so the normalized complaint types serve as the description proxy in `complaint_ngrams.csv`.
+- Yelp reviews run from 2005 to 2022 and some businesses have closed; Yelp is used as a proxy for the long-term
+  business environment around the 2025 complaints.
+- The study area is approximate: Yelp businesses in Pennsylvania with a 191xx ZIP code.
+- Matches are associations by distance (A) or shared words (B, C), not causes or responsibility; B and C match words,
+  not meaning.
+- Category groups overlap: one business, and one complaint, can count in several groups.
+- ZIP hotspots and category shares are descriptive; the ZIP correlation is a statistical test with weak evidence
+  (nominal p-value; nearby ZIP codes are not independent). Counts per ZIP code are not densities.
+- Each stage's runtime and sampled peak memory of the Python process are reported in seconds and MB (1,000,000
+  bytes), with memory sampled every 0.1 seconds and at the start and end of each stage; memory includes the nonzero
+  Python and library baseline and data kept from earlier stages, and brief peaks between samples may be missed.
+  `runtime.csv` describes the last full run; partial runs leave it unchanged.
 
 ## Structure
 
@@ -53,3 +136,5 @@ results/
   tables/         result tables (CSV)
   plots/          figures (PNG)
 ```
+
+Coding conventions: see `CONTRIBUTING.md`.

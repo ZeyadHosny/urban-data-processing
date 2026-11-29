@@ -1,0 +1,12 @@
+aspect,fields_311,yelp_file,fields_yelp,yelp_json_types,correspondence
+record identifier,service_request_id,business,business_id,business_id: string,analogous role: identifies a 311 request vs a Yelp business; not a shared key
+record identifier,service_request_id,review,review_id,review_id: string,analogous role: identifies a 311 request vs a Yelp review; not a shared key
+latitude,lat,business,latitude,latitude: number,same kind of value
+longitude,lon,business,longitude,longitude: number,same kind of value
+ZIP code,zipcode,business,postal_code,postal_code: string,same kind of value
+street address,address,business,address,address: string,same kind of value
+city and state,(none),business,"city, state","city: string, state: string",Yelp only
+category,"service_name, service_type",business,categories,categories: null/string,analogous role: 311 request type vs Yelp business categories
+text fields,"subject, status_notes",review,text,text: string,311 subject/status notes vs Yelp narrative review text; not equivalent descriptions
+timestamp,"requested_datetime, updated_datetime, expected_datetime, closed_datetime",review,date,date: string,analogous role: 311 request lifecycle times vs Yelp review date
+link between files,(none),review,business_id,business_id: string,Yelp only: links each review to its business; 311 is a single table of requests

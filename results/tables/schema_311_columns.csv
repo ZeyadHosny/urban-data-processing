@@ -1,0 +1,21 @@
+column,in_expected,in_actual,difference
+objectid,True,True,as expected
+service_request_id,True,True,as expected
+subject,True,True,as expected
+status,True,True,as expected
+status_notes,True,True,as expected
+service_name,True,True,as expected
+service_code,True,True,as expected
+agency_responsible,True,True,as expected
+service_notice,True,True,as expected
+requested_datetime,True,True,as expected
+updated_datetime,True,True,as expected
+expected_datetime,True,True,as expected
+closed_datetime,True,True,as expected
+address,True,True,as expected
+zipcode,True,True,as expected
+media_url,True,True,as expected
+lat,True,True,as expected
+lon,True,True,as expected
+gdb_geomattr_data,False,True,extra column
+service_type,False,True,extra column
