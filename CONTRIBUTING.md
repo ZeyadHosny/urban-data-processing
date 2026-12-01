@@ -3,7 +3,8 @@
 ## Structure
 
 - Each feature is a package in `pipeline/`:
-  - `__init__.py`: re-exports the public names, one import statement per module: `from .implementation.<module> import <name>`.
+  - `__init__.py`: re-exports the public names, one import statement per module:
+    `from .implementation.<module> import <name>`.
   - `implementation/`: one module per task; no `__init__.py`.
   - `testing/`: empty `__init__.py` and one `test_<module>.py` per module.
 - `pipeline/__init__.py` stays empty. In feature `__init__.py` files, list dependencies first; no circular imports.
@@ -41,4 +42,4 @@ def name(argument):
 ## Data and results
 
 - Never commit files in `data/` (only the `.gitkeep` placeholders).
-- Commit `results/` only after a successful full run.
+- Never commit files in `results/` (only the `.gitkeep` placeholders): `run.py` generates them locally.

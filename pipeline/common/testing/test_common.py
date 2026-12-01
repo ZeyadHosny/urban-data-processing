@@ -192,7 +192,7 @@ class TestStandardizeColumnNames(unittest.TestCase):
         self.assertEqual(renamed.to_numpy().tolist(), table.to_numpy().tolist())
 
     def test_input_unchanged(self):
-        """The input table keeps its names and values."""
+        """Renaming a table -> the input keeps its names and values."""
         table = sample_table()
         renamed = standardize_column_names(table, self.names)
         renamed.loc[10, "latitude"] = 0.0

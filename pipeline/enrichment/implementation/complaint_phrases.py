@@ -1,6 +1,6 @@
 """
 Description:
-- Complaint descriptions summarized as whole-label n-grams (key phrases) counted by requests.
+- Complaint-type labels used as description proxies: whole-label n-grams (key phrases) counted by requests.
 """
 
 import pandas as pd

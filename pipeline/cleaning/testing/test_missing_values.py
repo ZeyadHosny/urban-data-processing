@@ -6,8 +6,10 @@ from pathlib import Path
 import pandas as pd
 
 from pipeline.cleaning import drop_dependent_reviews, handle_missing, load_missing_rules
+from pipeline.common import load_column_names
 
 COMMITTED_RULES = Path(__file__).resolve().parents[1] / "missing_value_rules.csv"
+COLUMN_NAMES = Path(__file__).resolve().parents[2] / "common" / "column_names.csv"
 SCHEMAS = {"t": ["id", "address", "note", "empty"]}
 
 
@@ -87,19 +89,26 @@ class TestLoadMissingRules(unittest.TestCase):
                                                                                          "strategy", "fill")), SCHEMAS)
 
     def test_committed_rules_cover_every_column(self):
-        """Committed file -> 20, 15 and 9 rules; Yelp address is drop_row; nothing imputed."""
-        schemas = {"311": list(pd.read_csv(COMMITTED_RULES).query("dataset == '311'")["column"]),
-                   "yelp_business": list(pd.read_csv(COMMITTED_RULES).query("dataset == 'yelp_business'")["column"]),
-                   "yelp_reviews": list(pd.read_csv(COMMITTED_RULES).query("dataset == 'yelp_reviews'")["column"])}
+        """Committed file vs the column-name file -> 20, 14 and 9 rules; Yelp address is drop_row; nothing imputed."""
+        schemas = {dataset: list(names.values()) for dataset, names in load_column_names(COLUMN_NAMES).items()}
         rules = load_missing_rules(COMMITTED_RULES, schemas)
         self.assertEqual({dataset: len(columns) for dataset, columns in rules.items()},
-                         {"311": 20, "yelp_business": 15, "yelp_reviews": 9})
+                         {"311": 20, "yelp_business": 14, "yelp_reviews": 9})
         self.assertEqual(rules["yelp_business"]["address"]["strategy"], "drop_row")
         self.assertFalse(any(rule["strategy"] == "impute" for columns in rules.values() for rule in columns.values()))
 
 
 class TestHandleMissing(unittest.TestCase):
     """Applying the rules to a table."""
+
+    def test_required_column_missing_everywhere_rejected(self):
+        """A drop_row column missing in every row -> ValueError naming it."""
+        rows = [("t", "id", "drop_row", "", "key"), ("t", "address", "drop_row", "", "location"),
+                ("t", "note", "keep_missing", "", "text"), ("t", "empty", "drop_row", "", "required")]
+        with tempfile.TemporaryDirectory() as folder:
+            rules = load_missing_rules(write_rules(folder, rows), SCHEMAS)
+        with self.assertRaisesRegex(ValueError, "empty"):
+            handle_missing(sample_table(), "t", rules)
 
     def test_rows_columns_and_report(self):
         """Missing id and address "-" -> rows dropped; empty column dropped; blank note -> NA; report per column."""
@@ -124,7 +133,7 @@ class TestHandleMissing(unittest.TestCase):
             handle_missing(table, "t", rules_for("impute", "most_frequent"))
 
     def test_non_text_values_not_missing(self):
-        """A dict value is not missing; None is."""
+        """A dict and None -> the dict is not missing, None is."""
         schemas = {"b": ["business_id", "attributes"]}
         rows = [("b", "business_id", "drop_row", "", "key"), ("b", "attributes", "drop_row", "", "data")]
         with tempfile.TemporaryDirectory() as folder:

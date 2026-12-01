@@ -63,7 +63,7 @@ class TestGroupTypeShares(unittest.TestCase):
                                    "business_id": ["b1", "b2", "b2", "b4", "b1"]})
 
     def test_denominators_with_overlap(self):
-        """Complaint 1 near b1, b2 and unlinked b5 -> once per group; food has 3 businesses; unknown ends dropped."""
+        """Complaint 1 near b1 and b2, unlinked b5 in food -> once per group, food 3 businesses, unknown ends out."""
         shares = group_type_shares(self.complaints, self.businesses, self.links)
         self.assertEqual(shares.values.tolist(), [["food", 3, 2, "graffiti removal", 1, 0.5],
                                                   ["food", 3, 2, "rubbish collection", 1, 0.5],

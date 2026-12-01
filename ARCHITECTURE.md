@@ -17,9 +17,9 @@ data/raw → 1 Acquisition → 2 Cleaning + enrichment → 3 Integration → 4 A
 
 | Table | Steps |
 |---|---|
-| 311 requests | column names → exact copies → types → complaint types → location → same issue, place and day → missing values |
-| Yelp businesses | column names → Philadelphia scope (PA, ZIP 191xx) → location and outside-city flag → duplicate listings → missing values |
-| Yelp reviews | in-scope selection (chunks of 100,000) → column names → exact copies → link to kept listings → missing values |
+| 311 requests | column names → exact copies → types → complaint types → location → same issue, place and day → missing values → non-complaints removed |
+| Yelp businesses | column names → Philadelphia scope (PA, ZIP 191xx) → location → removal of points over 1 km from every 311 point → duplicate listings → missing values |
+| Yelp reviews | in-scope selection (chunks of 100,000) → column names → exact copies → link to kept listings → dates → missing values → reviews of removed businesses dropped |
 
 Enrichment:
 - Complaint phrases: counts of each normalized complaint type.
@@ -38,7 +38,8 @@ Output: cleaned tables, keywords and enriched businesses (Parquet); cleaning rep
 | Feature-based | each complaint type matched to its best positive-scoring category labels, ties kept (TF-IDF, cosine similarity) |
 | Hybrid | businesses within 200 m with positive category similarity, ranked by similarity (high to low), then distance, then business ID |
 
-Output: geospatial and hybrid links, type-to-category mapping, integrated complaints (Parquet); radius evidence and matched complaints per method (CSV).
+Output: geospatial and hybrid links, type-to-category mapping, integrated complaints (Parquet); radius evidence
+and matched complaints per method (CSV).
 
 ## 4. Analysis (`pipeline/analysis`)
 
@@ -65,12 +66,13 @@ Output: geospatial and hybrid links, type-to-category mapping, integrated compla
 |---|---|
 | `pipeline/*/` (config) | `column_names.csv`, `complaint_labels.csv`, `missing_value_rules.csv`, `heatmap_complaint_types.csv` |
 | `data/processed/` | 8 Parquet files: cleaned tables, keywords, enriched businesses, match links, integrated complaints |
-| `results/tables/` | 15 CSV tables, including `runtime.csv` (time and sampled peak memory per stage) |
-| `results/plots/` | 4 PNG figures |
+| `results/tables/` | 15 CSV tables, including `runtime.csv` (time and sampled peak memory per stage); generated locally, not committed |
+| `results/plots/` | 4 PNG figures; generated locally, not committed |
 
 ## Run
 
 - `python run.py`: full run (all phases; writes `runtime.csv`).
-- `python run.py --from N`: rerun phase N (2, 3 or 4) and later phases; phase 2 reads the raw files, phases 3–4 the saved outputs; `runtime.csv` is kept.
+- `python run.py --from N`: rerun phase N (2, 3 or 4) and later phases; phase 2 reads the raw files, phases 3–4
+  the saved outputs; `runtime.csv` is kept.
 
 Coding conventions: see `CONTRIBUTING.md`.

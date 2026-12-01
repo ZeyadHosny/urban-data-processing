@@ -28,7 +28,7 @@ class TestComparison(unittest.TestCase):
             self.assertTrue((integrated[f"is_matched_{strategy}"] == (integrated[count] > 0)).all())
 
     def test_every_complaint_once_in_order(self):
-        """Same complaints, index and order; six columns appended in order; input unchanged."""
+        """Requests -> same complaints, index and order, six columns appended in order; input unchanged."""
         before = self.requests.copy()
         integrated = integrate_complaints(self.requests, self.a_links, self.b_mapping, self.c_links)
         pd.testing.assert_frame_equal(integrated[list(self.requests.columns)], before)

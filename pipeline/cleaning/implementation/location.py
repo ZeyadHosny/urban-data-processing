@@ -1,6 +1,7 @@
 """
 Description:
-- Location cleaning: coordinate checks, 5-digit ZIP format and the outside-Philadelphia flag for businesses.
+- Location cleaning: coordinate checks, 5-digit ZIP format, and the outside-Philadelphia flag and removal for
+  businesses.
 """
 
 import numpy as np
@@ -157,3 +158,21 @@ def flag_outside_philadelphia(business, reference_lat, reference_lon, max_distan
     flagged = business.assign(outside_philadelphia=pd.Series(flag, index=business.index))
     row = check_row("outside_philadelphia", flagged=int(flag.sum()), already_missing=int(flag.isna().sum()))
     return flagged, row
+
+
+# Function to remove the businesses flagged as outside Philadelphia
+def remove_outside_philadelphia(business):
+    """
+    Description:
+    - Drop the rows flagged True and the outside_philadelphia column; a row with a missing flag (no valid point)
+      stays for the missing-value step.
+
+    Input arguments:
+        business (pandas.DataFrame): Result of flag_outside_philadelphia.
+
+    Return:
+        pandas.DataFrame: the other businesses in their original order, without the flag column.
+    """
+    # Keep every row not flagged True
+    inside = ~business["outside_philadelphia"].fillna(False).astype(bool)
+    return business.loc[inside].drop(columns="outside_philadelphia")

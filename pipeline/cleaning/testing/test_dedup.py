@@ -50,6 +50,13 @@ class TestExact311(unittest.TestCase):
                               "status": ["Open", "Closed", "Open"]})
         self.assertEqual(dedupe_311_exact(table)["service_request_id"].tolist(), ["7", "9"])
 
+    def test_repeated_index_rejected(self):
+        """Two rows sharing one index label -> ValueError."""
+        table = pd.DataFrame({"object_id": ["1", "2"], "service_request_id": ["7", "8"], "status": ["Open", "Open"]},
+                             index=[0, 0])
+        with self.assertRaises(ValueError):
+            dedupe_311_exact(table)
+
     def test_large_ids_compared_exactly(self):
         """IDs 2**53 + 3 and 2**53 + 1 on copies -> 2**53 + 1 kept (no float rounding)."""
         table = pd.DataFrame({"object_id": ["1", "2"], "service_request_id": ["9007199254740995", "9007199254740993"],
@@ -129,6 +136,14 @@ class TestDuplicateListings(unittest.TestCase):
             table, keys = businesses(rows)
             kept, id_map = dedupe_businesses(table, keys, 100)
             self.assertEqual((len(kept), id_map), (2, {}))
+
+    def test_keys_of_removed_businesses_ignored(self):
+        """A key row whose business was removed earlier -> ignored; the remaining pair is merged."""
+        table, keys = businesses([("b1", "Cafe", "1 Main St", "19103", 39.95, -75.16, 0, 50),
+                                  ("b2", "Cafe", "1 Main St", "19103", 39.9501, -75.16, 1, 5),
+                                  ("b3", "Cafe", "1 Main St", "19103", 40.10, -75.16, 1, 1)])
+        kept, id_map = dedupe_businesses(table.iloc[:2], keys, 100)
+        self.assertEqual((kept["business_id"].tolist(), id_map), (["b2"], {"b1": "b2"}))
 
 
 class TestReviews(unittest.TestCase):

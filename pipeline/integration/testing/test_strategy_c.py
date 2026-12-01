@@ -22,7 +22,7 @@ class TestRankCandidates(unittest.TestCase):
                                                ["auto repair", "pizza", "repair"])
 
     def test_rank_by_score_distance_then_id(self):
-        """Zero scores dropped; repair first, then auto repair at 20 m, then b1 before b2; ranks restart at 1."""
+        """Two complaints -> zero scores dropped; repair, auto repair at 20 m, b1, b2; ranks restart at 1."""
         ranked = rank_candidates(self.links, self.requests, self.businesses, self.vectorizer)
         self.assertEqual(ranked[["service_request_id", "business_id", "candidate_rank"]].values.tolist(),
                          [[1, "b1", 3], [1, "b2", 4], [1, "b4", 2], [1, "b5", 1], [3, "b1", 1]])
@@ -30,7 +30,7 @@ class TestRankCandidates(unittest.TestCase):
                          ["service_request_id", "business_id", "cosine", "distance_m", "candidate_rank"])
 
     def test_candidates_are_positive_strategy_a_pairs(self):
-        """Every kept pair is a Strategy A pair with cosine > 0 and its distance; inputs unchanged."""
+        """Ranked candidates -> each a Strategy A pair with cosine > 0 and its distance; inputs unchanged."""
         before = self.links.copy()
         ranked = rank_candidates(self.links, self.requests, self.businesses, self.vectorizer)
         merged = ranked.merge(self.links, on=["service_request_id", "business_id"], suffixes=("", "_a"))

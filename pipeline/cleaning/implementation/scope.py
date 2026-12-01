@@ -1,6 +1,7 @@
 """
 Description:
-- Study-area filter for Yelp businesses and selection of their reviews from the review file.
+- Study scope: area filter for Yelp businesses, selection of their reviews, and the 311 requests that are
+  complaints.
 """
 
 import re
@@ -30,6 +31,26 @@ def filter_philadelphia(business, state="PA", zip_prefix="191"):
     in_zip = zips.map(lambda value: pattern.fullmatch(value) is not None)
     # Keep the rows with the state and a matching ZIP
     return business[(business["state"] == state) & in_zip]
+
+
+# Function to remove the requests that are not complaints
+def remove_non_complaints(requests, service_names, service_types):
+    """
+    Description:
+    - Drop requests whose normalized service_name or service_type is listed, e.g. information requests and
+      "service not needed", which are not complaints.
+
+    Input arguments:
+        requests (pandas.DataFrame): Cleaned 311 requests with service_name and service_type.
+        service_names (list[str]): service_name labels to remove, e.g. ["information request"].
+        service_types (list[str]): service_type labels to remove, e.g. ["service not needed"].
+
+    Return:
+        pandas.DataFrame: the remaining requests in their original order.
+    """
+    # A request listed in either column is removed once
+    listed = requests["service_name"].isin(service_names) | requests["service_type"].isin(service_types)
+    return requests.loc[~listed]
 
 
 # Function to read the reviews of given businesses

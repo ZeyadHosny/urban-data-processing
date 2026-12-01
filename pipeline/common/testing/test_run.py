@@ -72,15 +72,73 @@ def phase_row(table, rows=5):
             "cols_after": 2}
 
 
+# Function to write a small raw 311 file
+def write_311(folder):
+    """
+    Description:
+    - Three requests with the file's 20 columns: graffiti removal, an information request and a "service not needed"
+      request, each at its own point.
+
+    Input arguments:
+        folder (str): Temporary folder.
+
+    Return:
+        Path: the written CSV.
+    """
+    columns = ["objectid", "service_request_id", "status", "status_notes", "service_name", "service_code",
+               "agency_responsible", "service_notice", "requested_datetime", "updated_datetime", "expected_datetime",
+               "address", "zipcode", "media_url", "lat", "lon", "subject", "closed_datetime", "gdb_geomattr_data",
+               "service_type"]
+    labels = [("Graffiti Removal", "Graffiti Removal"), ("Information Request", "Information Request"),
+              ("Graffiti Removal", "Service Not Needed")]
+    rows = []
+    for i, (name, service_type) in enumerate(labels):
+        row = dict.fromkeys(columns, "")
+        row.update({"objectid": str(i + 1), "service_request_id": str(101 + i), "status": "Open", "service_name": name,
+                    "service_type": service_type, "requested_datetime": "2025-03-01T14:00:00Z",
+                    "updated_datetime": "2025-03-02T14:00:00Z", "address": f"{i + 1} Main St", "zipcode": "19103",
+                    "lat": str(39.95 + i / 100), "lon": "-75.16"})
+        rows.append(row)
+    path = Path(folder) / "311.csv"
+    pd.DataFrame(rows, columns=columns).to_csv(path, index=False)
+    return path
+
+
+# Function to write small Yelp business and review files
+def write_yelp(folder):
+    """
+    Description:
+    - Two Philadelphia businesses, b1 on the 311 reference point and b2 about 28 km north of it, with one review each.
+
+    Input arguments:
+        folder (str): Temporary folder.
+
+    Return:
+        dict: {"business": Path, "review": Path}.
+    """
+    businesses = [{"business_id": business_id, "name": name, "address": "1 Main St", "city": "Philadelphia",
+                   "state": "PA", "postal_code": "19103", "latitude": latitude, "longitude": -75.16, "stars": 4.0,
+                   "review_count": 1, "is_open": 1, "attributes": None, "categories": "Restaurants, Pizza",
+                   "hours": None}
+                  for business_id, name, latitude in [("b1", "Cafe A", 39.95), ("b2", "Cafe B", 40.20)]]
+    reviews = [{"review_id": f"r{i}", "user_id": "u1", "business_id": business_id, "stars": 5.0, "useful": 0,
+                "funny": 0, "cool": 0, "text": "good food", "date": "2020-01-01 10:00:00"}
+               for i, business_id in enumerate(["b1", "b2"], start=1)]
+    paths = {"business": Path(folder) / "business.json", "review": Path(folder) / "review.json"}
+    pd.DataFrame(businesses).to_json(paths["business"], orient="records", lines=True)
+    pd.DataFrame(reviews).to_json(paths["review"], orient="records", lines=True)
+    return paths
+
+
 class TestLoadConfig(unittest.TestCase):
     """The committed configuration files."""
 
     def test_committed_config_is_valid(self):
-        """Committed files -> names for 3 tables, labels for 2 columns, 15 business rules, 10 heatmap types."""
+        """Committed files -> names for 3 tables, labels for 2 columns, 14 business rules, 10 heatmap types."""
         config = run.load_config()
         self.assertEqual(sorted(config["names"]), ["311", "yelp_business", "yelp_reviews"])
         self.assertEqual(sorted(config["labels"]), ["service_name", "service_type"])
-        self.assertEqual(len(config["missing_rules"]["yelp_business"]), 15)
+        self.assertEqual(len(config["missing_rules"]["yelp_business"]), 14)
         self.assertEqual(len(config["heatmap_types"]), 10)
 
 
@@ -215,6 +273,54 @@ class TestSaveChecks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 run.run_integration_results(requests, None, a_links, None, None, [], processed, tables)
             self.assertFalse((processed / "complaints_integrated.parquet").exists())
+
+
+class TestCleaningSteps(unittest.TestCase):
+    """Removal steps inside the Phase 2 cleaning functions, on small raw files."""
+
+    def setUp(self):
+        self.config = run.load_config()
+        self.reports = {"location_checks": [], "missing_values": [], "complaint_labels": []}
+
+    def test_non_complaints_removed_after_reference(self):
+        """Graffiti, information request, service not needed -> 1 complaint kept; reference keeps all 3 points."""
+        log = []
+        with tempfile.TemporaryDirectory() as folder, patch("run.FILE_311", write_311(folder)):
+            requests, reference = run.clean_requests(self.config, log, self.reports)
+        self.assertEqual(requests["service_request_id"].tolist(), [101])
+        self.assertEqual(len(reference[0]), 3)
+        self.assertEqual((log[-1]["step"], log[-1]["rows_before"], log[-1]["rows_after"]),
+                         ("remove non-complaints", 3, 1))
+
+    def test_far_business_and_its_review_removed(self):
+        """b2 about 28 km from the 311 point -> removed with its review (not remapped); flag column dropped."""
+        log = []
+        with tempfile.TemporaryDirectory() as folder:
+            files = write_yelp(folder)
+            with patch.dict("run.YELP_FILES", files):
+                business, scope_ids, id_map = run.clean_businesses(self.config, log, self.reports,
+                                                                   ([39.95], [-75.16]))
+                reviews = run.clean_reviews(self.config, log, self.reports, business, scope_ids, id_map)
+        self.assertEqual(business["business_id"].tolist(), ["b1"])
+        self.assertNotIn("outside_philadelphia", business.columns)
+        removal = next(row for row in log if row["step"] == "remove points outside Philadelphia")
+        self.assertEqual((removal["rows_before"], removal["rows_after"]), (2, 1))
+        self.assertEqual((reviews["review_id"].tolist(), id_map), (["r1"], {}))
+
+
+class TestEnrichedBusinesses(unittest.TestCase):
+    """Saving the enriched businesses after cleaning."""
+
+    def test_saved_without_attributes_or_hours(self):
+        """Attributes and hours missing for every business -> both columns dropped, enriched file still saved."""
+        log, reports = [], {"location_checks": [], "missing_values": [], "complaint_labels": []}
+        with tempfile.TemporaryDirectory() as folder:
+            with patch.dict("run.YELP_FILES", write_yelp(folder)), contextlib.redirect_stdout(io.StringIO()):
+                business, _, _ = run.clean_businesses(run.load_config(), log, reports, ([39.95], [-75.16]))
+                run.run_business_categories(business, log, Path(folder), Path(folder))
+            saved = pd.read_parquet(Path(folder) / "businesses_enriched.parquet")
+        self.assertEqual(saved["business_id"].tolist(), ["b1"])
+        self.assertFalse({"attributes", "hours"} & set(saved.columns))
 
 
 class TestRunAcquisition(unittest.TestCase):

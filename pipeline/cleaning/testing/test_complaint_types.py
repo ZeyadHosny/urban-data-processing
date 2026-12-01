@@ -236,7 +236,7 @@ class TestConsistentLabels(unittest.TestCase):
         pd.testing.assert_frame_equal(again, labels)
 
     def test_index_order_and_input_kept(self):
-        """Index [7, 3] and other columns kept; the input is unchanged."""
+        """Requests with index [7, 3] -> index and other columns kept; input unchanged."""
         requests = requests_of(["Pot-hole Repairs", "Noise Complaint"]).assign(status="Open").set_axis([7, 3])
         before = requests.copy()
         labels, _ = consistent_labels(requests, self.fixed, THRESHOLD)
@@ -254,7 +254,7 @@ class TestLoadFixedLabels(unittest.TestCase):
     """Checks of the fixed label list."""
 
     def test_bad_lists_rejected(self):
-        """Missing header or column, unknown column, blank, unnormalized, duplicate, same cleaned form, bad maps_to."""
+        """Bad header or column, unknown column, blank, unnormalized, repeat, same form, bad maps_to -> ValueError."""
         base = [("service_name", "street defect", ""), ("service_type", "pothole repair", "")]
         cases = [([row[:2] for row in base], ("column", "label")), (base + [("status", "open", "")], None),
                  (base[:1], None), (base + [("service_type", " ", "")], None),

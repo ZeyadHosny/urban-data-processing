@@ -3,7 +3,7 @@ import unittest
 
 import pandas as pd
 
-from pipeline.cleaning import clean_coordinates, clean_zip, flag_outside_philadelphia
+from pipeline.cleaning import clean_coordinates, clean_zip, flag_outside_philadelphia, remove_outside_philadelphia
 
 BOUNDS = {"lat": (39.87, 40.14), "lon": (-75.28, -74.95)}
 
@@ -64,6 +64,17 @@ class TestFlagOutsidePhiladelphia(unittest.TestCase):
         flagged, row = flag_outside_philadelphia(business, [], [], 1000)
         self.assertTrue(flagged["outside_philadelphia"].isna().all())
         self.assertEqual((row["flagged_count"], row["already_missing_count"]), (0, 1))
+
+    def test_flagged_rows_and_column_removed(self):
+        """Flags False, True, missing -> rows 1 and 3 kept in order, flag column dropped, input unchanged."""
+        business = pd.DataFrame({"business_id": ["b1", "b2", "b3"],
+                                 "outside_philadelphia": pd.array([False, True, None], dtype="boolean")},
+                                index=[10, 11, 12])
+        before = business.copy()
+        kept = remove_outside_philadelphia(business)
+        self.assertEqual((kept["business_id"].tolist(), kept.index.tolist()), (["b1", "b3"], [10, 12]))
+        self.assertEqual(list(kept.columns), ["business_id"])
+        pd.testing.assert_frame_equal(business, before)
 
 
 if __name__ == "__main__":

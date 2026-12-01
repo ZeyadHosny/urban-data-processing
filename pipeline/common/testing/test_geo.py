@@ -89,7 +89,7 @@ class TestPairsWithin(unittest.TestCase):
                 pairs_within(tree, [39.95], [-75.16], radius_m, batch_size)
 
     def test_inputs_unchanged(self):
-        """Query lists are the same after the call."""
+        """Query lists -> unchanged after the call."""
         tree = build_tree(TREE_LAT, TREE_LON)
         lat, lon = [39.95, 40.0], [-75.16, -75.0]
         pairs_within(tree, lat, lon, 20, 10)

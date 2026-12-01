@@ -40,8 +40,10 @@ def style_axes(ax, grid_axis):
     Return:
         None.
     """
+    # Hide the top and right frame lines
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
+    # Light grid behind the marks, dark labels
     ax.grid(axis=grid_axis, color=GRID, linewidth=0.8)
     ax.set_axisbelow(True)
     ax.tick_params(colors=INK_SECONDARY, labelcolor=INK)

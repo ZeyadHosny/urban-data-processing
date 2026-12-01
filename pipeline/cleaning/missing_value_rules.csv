@@ -33,7 +33,6 @@ yelp_business,is_open,drop_row,,Open or closed status.
 yelp_business,attributes,keep_missing,,Not used later; no column determines it.
 yelp_business,categories,drop_row,,All three matching methods compare the same businesses.
 yelp_business,hours,keep_missing,,Not used later; no column determines it.
-yelp_business,outside_philadelphia,drop_row,,A business that cannot be checked against the study area is removed.
 yelp_reviews,review_id,drop_row,,Identifies each review.
 yelp_reviews,user_id,drop_row,,Identifies the author of each review.
 yelp_reviews,business_id,drop_row,,Links each review to its business.

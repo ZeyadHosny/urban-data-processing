@@ -19,7 +19,8 @@ from pipeline.analysis import (group_type_shares, heatmap_row_order, load_heatma
 from pipeline.cleaning import (clean_coordinates, clean_zip, consistent_labels, dedupe_311_exact, dedupe_311_same_day,
                                dedupe_businesses, dedupe_reviews_exact, drop_dependent_reviews, filter_philadelphia,
                                flag_outside_philadelphia, handle_missing, load_fixed_labels, load_missing_rules,
-                               read_reviews_for, remap_reviews, time_coverage)
+                               read_reviews_for, remap_reviews, remove_non_complaints, remove_outside_philadelphia,
+                               time_coverage)
 from pipeline.common import (check_references, check_unique_key, clear_stem_cache, load_column_names, load_parquet,
                              log_step, parse_datetimes, parse_integers, run_timed, save_parquet, save_plot,
                              standardize_column_names, to_json_text, write_table)
@@ -58,6 +59,8 @@ HEXBIN_WIDTH_M = 400
 MEMORY_SAMPLE_SECONDS = 0.1
 
 PHASES = (1, 2, 3, 4)
+NON_COMPLAINT_SERVICE_NAMES = ("information request",)
+NON_COMPLAINT_SERVICE_TYPES = ("service not needed",)
 DATETIME_COLUMNS_311 = ("requested_datetime", "updated_datetime", "expected_datetime", "closed_datetime")
 STEP_COUNT_COLUMNS = ["table", "step", "rows_before", "rows_after", "cols_before", "cols_after"]
 PHASE2_TABLES = ("311", "yelp_business", "yelp_reviews", "review_keywords")
@@ -128,9 +131,8 @@ def load_config():
     """
     check_parameters()
     names = load_column_names(COLUMN_NAMES)
-    # Column lists for the rule check; businesses gain outside_philadelphia
+    # Column lists for the rule check
     schemas = {dataset: list(mapping.values()) for dataset, mapping in names.items()}
-    schemas["yelp_business"] = schemas["yelp_business"] + ["outside_philadelphia"]
     # Read and check the fixed labels and the missing-value rules
     return {"names": names, "labels": load_fixed_labels(COMPLAINT_LABELS, LABEL_SIMILARITY_THRESHOLD),
             "missing_rules": load_missing_rules(MISSING_VALUE_RULES, schemas),
@@ -176,7 +178,8 @@ def run_acquisition(raw, processed, tables, file_311, yelp_files):
 def clean_requests(config, log, reports):
     """
     Description:
-    - Names, exact copies, types, complaint types, location, same-day repeats, missing values.
+    - Names, exact copies, types, complaint types, location, same-day repeats, missing values, then the removal of
+      requests that are not complaints.
 
     Input arguments:
         config (dict): Result of load_config.
@@ -223,6 +226,9 @@ def clean_requests(config, log, reports):
     cleaned, missing_report = handle_missing(requests, table, config["missing_rules"])
     requests = log_step(log, table, "handle missing values", requests, cleaned)
     reports["missing_values"].append(missing_report)
+    # Information requests and "service not needed" are not complaints
+    requests = log_step(log, table, "remove non-complaints", requests,
+                        remove_non_complaints(requests, NON_COMPLAINT_SERVICE_NAMES, NON_COMPLAINT_SERVICE_TYPES))
     return requests, reference
 
 
@@ -230,7 +236,8 @@ def clean_requests(config, log, reports):
 def clean_businesses(config, log, reports, reference):
     """
     Description:
-    - Names, study-area scope, location and outside flag, duplicate listings, missing values.
+    - Names, study-area scope, location, removal of businesses outside Philadelphia (more than
+      OUTSIDE_PHILADELPHIA_M from every valid 311 point), duplicate listings, missing values.
 
     Input arguments:
         config (dict): Result of load_config.
@@ -261,6 +268,9 @@ def clean_businesses(config, log, reports, reference):
                                                   OUTSIDE_PHILADELPHIA_M)
     business = log_step(log, table, "clean location fields", business, located)
     reports["location_checks"] += [{"table": table, **row} for row in coordinate_rows + [zip_row, flag_row]]
+    # Remove the flagged businesses and the flag column
+    business = log_step(log, table, "remove points outside Philadelphia", business,
+                        remove_outside_philadelphia(business))
 
     # Merge duplicate listings
     deduplicated, id_map = dedupe_businesses(business, keys, MAX_DUPLICATE_SPREAD_M)
@@ -354,7 +364,8 @@ def run_loading_and_cleaning(config, log, processed, tables):
 def run_complaint_text(requests, log, tables):
     """
     Description:
-    - Summarize the complaint descriptions as whole-label n-grams; the table itself is unchanged.
+    - Summarize the complaint-type labels, used as description proxies, as whole-label n-grams; the table itself
+      is unchanged.
 
     Input arguments:
         requests (pandas.DataFrame): Cleaned 311 requests.
@@ -444,8 +455,8 @@ def run_business_categories(business, log, processed, tables):
     if enriched["business_id"].tolist() != business["business_id"].tolist():
         raise ValueError("businesses_enriched: business_id values or order changed.")
     # Store attributes and hours as JSON text
-    stored = enriched.assign(attributes=to_json_text(enriched["attributes"], "attributes"),
-                             hours=to_json_text(enriched["hours"], "hours"))
+    stored = enriched.assign(**{column: to_json_text(enriched[column], column) for column in ("attributes", "hours")
+                                if column in enriched.columns})
     # Save the enriched businesses and the Phase 2 step counts
     save_parquet(stored, processed / "businesses_enriched.parquet")
     write_table(pd.DataFrame(log), tables / "step_counts.csv")
@@ -679,9 +690,8 @@ def run_analysis(processed, tables, plots):
     # ZIP analyses: complaints and businesses in the shared ZIP codes
     zips = shared_zips(complaints, businesses)
     shared_zip_complaints = complaints[complaints["zip_code"].isin(zips)]
-    shared_zip_businesses = businesses[businesses["zip_code"].isin(zips)]
     print(f"Shared ZIP codes: {len(zips)}, {len(shared_zip_complaints):,} complaints, "
-          f"{len(shared_zip_businesses):,} businesses")
+          f"{int(businesses['zip_code'].isin(zips).sum()):,} businesses")
 
     # Hotspots: counts per ZIP code, top ZIP codes and the hexbin map
     counts = zip_counts(complaints, businesses)

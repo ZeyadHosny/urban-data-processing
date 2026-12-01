@@ -23,8 +23,11 @@ def drop_repeats(df, key_columns, order_columns, eligible=None):
         eligible (pandas.Series): Rows that may be grouped; all rows if None.
 
     Return:
-        pandas.DataFrame: table without the repeated rows.
+        pandas.DataFrame: table without the repeated rows (raises ValueError if the row index is not unique).
     """
+    # Rows are dropped by index label, so every label must be unique
+    if not df.index.is_unique:
+        raise ValueError("Duplicate checks need a unique row index.")
     # Only eligible rows can be grouped
     candidates = df if eligible is None else df[eligible]
     # Rows that share their key with another row
@@ -120,13 +123,16 @@ def dedupe_businesses(business, keys, max_spread_m):
 
     Input arguments:
         business (pandas.DataFrame): Businesses with cleaned coordinates.
-        keys (pandas.DataFrame): Original name, address and zip_code, aligned with business by index.
+        keys (pandas.DataFrame): Original name, address and zip_code, aligned with business by index (rows not in
+            business are ignored).
         max_spread_m (float): Maximum spread of a group in metres, e.g. 100.
 
     Return:
         tuple: (businesses without the removed listings, {removed business_id: kept business_id}).
     """
     key_columns = ["name", "address", "zip_code"]
+    # Keys of the businesses still present
+    keys = keys.loc[business.index]
     # A blank key field or an address without a letter or digit forms no group
     valid_key = ~(blank_values(keys["name"]) | blank_values(keys["address"]) | blank_values(keys["zip_code"])
                   | ~keys["address"].astype(str).str.contains(r"[^\W_]", regex=True))

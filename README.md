@@ -14,7 +14,7 @@ data/raw/yelp_dataset/yelp_academic_dataset_business.json   (also review, tip, c
 
 **311 requests**
 
-1. Open [OpenDataPhilly: 311 Service and Information Requests](https://opendataphilly.org/datasets/311-service-and-information-requests/).
+1. Open the [OpenDataPhilly 311 page](https://opendataphilly.org/datasets/311-service-and-information-requests/).
 2. Under "Resources", download "311 Requests for 2025 (CSV)". It arrives as `public_cases_fc.csv`.
 3. Rename it to `Philadelphia_311_2025.csv` and move it to `data/raw/`.
 
@@ -30,7 +30,7 @@ different row count if the city removes or corrects records. Our copy was downlo
    download); the data may not be committed or redistributed.
 2. Click "Download JSON" to get `Yelp-JSON.zip` (4.3 GB).
 3. Unzip it, then extract `Yelp JSON/yelp_dataset.tar` with `tar -xf yelp_dataset.tar` (about 18 GB of free disk
-   space is needed while extracting).
+   space is needed while extracting; the five JSON files then take 9.3 GB, and the archives can be deleted).
 4. Copy the five `yelp_academic_dataset_*.json` files into `data/raw/yelp_dataset/`.
 
 Only the business and review files are processed; tip, check-in and user files are only inventoried.
@@ -62,8 +62,10 @@ python -m pytest          # unit tests
 ```
 
 A successful full run prints the row and column counts of every step and the time and peak memory of every stage,
-and leaves 15 tables in `results/tables/` and 4 figures in `results/plots/`. It took about 4 minutes on our machine (Phase 1 and
-Phase 2 cleaning take most of it), with a peak of about 4-4.5 GB of memory. Intermediate Parquet files go to `data/processed/`.
+and leaves 15 tables in `results/tables/` and 4 figures in `results/plots/`. It took about 4 minutes on our machine
+(Intel Core i7-11800H, 32 GB RAM; Phase 1 and Phase 2 cleaning take most of it), with a peak of about 4-4.5 GB of
+memory. Intermediate Parquet files go to `data/processed/` (about 0.5 GB). `python -m pytest` uses synthetic data
+and needs no download.
 
 **Chunking and sampling.** In Phase 1, we scan all five Yelp JSON-lines files (business, review, tip, checkin, user)
 line by line, one record at a time, keeping only inventory and schema summaries. In Phase 2, we read the review file
@@ -72,6 +74,8 @@ file and the 311 CSV are read whole. Tips, check-ins and users are only inventor
 filtering and cleaning decide which records enter the analysis.
 
 ## 3. Outputs
+
+`run.py` generates these files locally; they are not stored in the repository.
 
 **Tables (`results/tables/`)**
 
@@ -86,8 +90,8 @@ filtering and cleaning decide which records enter the analysis.
 | `complaint_labels.csv` | Each original complaint label, its final label and how it was decided |
 | `complaint_ngrams.csv` | Each complaint type as a key phrase: requests and share of all cleaned requests |
 | `time_coverage.csv` | Records and date range of each cleaned table; closed businesses |
-| `radius_evidence.csv` | Per radius (25-200 m): same-address pairs within it (of 15,577), addresses whose median pair distance is within it (of 3,302), complaints with a business within it (of 232,483) and Strategy A pairs |
-| `strategy_comparison.csv` | Matched complaints (count and % of all 232,483) and output rows of strategies A, B and C |
+| `radius_evidence.csv` | Per radius (25-200 m): same-address pairs within it (of 12,994), addresses whose median pair distance is within it (of 3,061), complaints with a business within it (of 220,185) and Strategy A pairs |
+| `strategy_comparison.csv` | Matched complaints (count and % of all 220,185) and output rows of strategies A, B and C |
 | `zip_counts.csv` | Complaints and businesses per ZIP code; a count is missing (not 0) where the ZIP is absent from that table |
 | `zip_correlation.csv` | Spearman rho, nominal p-value and number of ZIP codes (the 51 present in both tables) |
 | `group_type_shares.csv` | Per category group: businesses, distinct complaints within 200 m of them, and each complaint type's share |
@@ -108,7 +112,10 @@ filtering and cleaning decide which records enter the analysis.
   so the normalized complaint types serve as the description proxy in `complaint_ngrams.csv`.
 - Yelp reviews run from 2005 to 2022 and some businesses have closed; Yelp is used as a proxy for the long-term
   business environment around the 2025 complaints.
-- The study area is approximate: Yelp businesses in Pennsylvania with a 191xx ZIP code.
+- The study area is approximate: Yelp businesses in Pennsylvania with a 191xx ZIP code. Neither dataset includes the
+  city boundary, so businesses more than 1 km from every valid 2025 311 point are treated as outside Philadelphia
+  and removed.
+- Information Requests and "Service Not Needed" records are not complaints and are removed from the 311 data.
 - Matches are associations by distance (A) or shared words (B, C), not causes or responsibility; B and C match words,
   not meaning.
 - Category groups overlap: one business, and one complaint, can count in several groups.

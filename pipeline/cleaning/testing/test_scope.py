@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from pipeline.cleaning import filter_philadelphia, read_reviews_for
+from pipeline.cleaning import filter_philadelphia, read_reviews_for, remove_non_complaints
 
 
 # Function to write reviews as a JSON-lines file
@@ -31,7 +31,7 @@ class TestFilterPhiladelphia(unittest.TestCase):
     """Study-area rule: state PA and a 5-digit ZIP starting with 191."""
 
     def test_keeps_pa_and_191_zip_in_order(self):
-        """PA 19103, PA " 19104 " kept; other state, prefix, length, blank and missing ZIP dropped."""
+        """PA 19103, PA " 19104 ", other state, prefix, length, blank, missing ZIP -> the first two kept."""
         business = pd.DataFrame({
             "business_id": ["a", "b", "c", "d", "e", "f", "g"],
             "state": ["PA", "PA", "PA", "NJ", "PA", "PA", "PA"],
@@ -40,9 +40,24 @@ class TestFilterPhiladelphia(unittest.TestCase):
         self.assertEqual(filter_philadelphia(business)["business_id"].tolist(), ["a", "b"])
 
     def test_original_zip_kept(self):
-        """Kept rows keep their ZIP as read (" 19104 " is not trimmed here)."""
+        """ZIP " 19104 " -> kept as read, not trimmed."""
         business = pd.DataFrame({"business_id": ["b"], "state": ["PA"], "zip_code": [" 19104 "]})
         self.assertEqual(filter_philadelphia(business)["zip_code"].tolist(), [" 19104 "])
+
+
+class TestRemoveNonComplaints(unittest.TestCase):
+    """311 requests that are not complaints."""
+
+    def test_listed_names_and_types_removed(self):
+        """Information request name or "service not needed" type -> removed once; other rows kept in order."""
+        requests = pd.DataFrame({"service_name": ["graffiti removal", "information request", "street defect",
+                                                  "information request", "graffiti removal"],
+                                 "service_type": ["graffiti removal", "information request", "service not needed",
+                                                  "service not needed", "pothole repair"]}, index=[5, 6, 7, 8, 9])
+        before = requests.copy()
+        kept = remove_non_complaints(requests, ["information request"], ["service not needed"])
+        self.assertEqual(kept.index.tolist(), [5, 9])
+        pd.testing.assert_frame_equal(requests, before)
 
 
 class TestReadReviewsFor(unittest.TestCase):
@@ -57,7 +72,7 @@ class TestReadReviewsFor(unittest.TestCase):
         self.assertEqual(reviews["review_id"].tolist(), ["r0", "r2", "r4"])
 
     def test_values_kept_as_read(self):
-        """The date stays text (no date conversion)."""
+        """Review date "2020-01-01 10:00:00" -> kept as text, no date conversion."""
         with tempfile.TemporaryDirectory() as folder:
             reviews, _ = read_reviews_for(write_reviews(folder, ["b1"]), {"b1"}, 10)
         self.assertEqual(reviews["date"].tolist(), ["2020-01-01 10:00:00"])

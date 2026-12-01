@@ -17,7 +17,7 @@ EXPECTED_311_COLUMNS = [
 JSON_TYPE = {str: "string", int: "integer", float: "number", bool: "boolean", dict: "object", list: "array",
              type(None): "null"}
 
-# Corresponding fields: (aspect, 311 columns, Yelp file, Yelp fields, correspondence).
+# Corresponding fields: (aspect, 311 columns, Yelp file, Yelp fields, correspondence)
 FIELD_PAIRS = [
     ("record identifier", ["service_request_id"], "business", ["business_id"],
      "analogous role: identifies a 311 request vs a Yelp business; not a shared key"),

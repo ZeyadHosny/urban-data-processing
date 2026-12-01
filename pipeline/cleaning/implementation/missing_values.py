@@ -96,13 +96,18 @@ def handle_missing(df, dataset, rules):
 
     Return:
         tuple: (cleaned table, report with columns table, column, missing_before, missing_after, strategy; one row
-            per column that had missing values) (raises ValueError if a column to impute has no observed value).
+            per column that had missing values) (raises ValueError if a column to impute has no observed value, or
+            a drop_row column is missing in every row).
     """
     # Find and count the missing values of each column
     masks = {column: missing_mask(df[column], column) for column in df.columns}
     missing_before = {column: int(mask.sum()) for column, mask in masks.items()}
     # Columns missing in every row are dropped
     empty_columns = [column for column, mask in masks.items() if len(df) and mask.all()]
+    # A required column missing in every row stops the run instead of being dropped
+    required_empty = [column for column in empty_columns if rules[dataset][column]["strategy"] == "drop_row"]
+    if required_empty:
+        raise ValueError(f"{dataset}: required columns missing in every row: {required_empty}.")
     # Columns whose missing values remove the row
     drop_row_columns = [column for column in df.columns
                         if column not in empty_columns and rules[dataset][column]["strategy"] == "drop_row"]
