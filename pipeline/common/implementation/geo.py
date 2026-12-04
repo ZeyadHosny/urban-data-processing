@@ -1,7 +1,10 @@
 """
 Description:
 - Haversine distances between latitude/longitude points with a scikit-learn BallTree.
+- Local metre coordinates and the layout of a regular hexagonal grid over points.
 """
+
+import math
 
 import numpy as np
 from sklearn.neighbors import BallTree
@@ -143,3 +146,64 @@ def pairs_within(tree, lat, lon, radius_m, batch_size):
         return np.empty(0, dtype=np.int64), np.empty(0, dtype=np.int64), np.empty(0)
     # Join the batches
     return np.concatenate(query_parts), np.concatenate(tree_parts), np.concatenate(distance_parts)
+
+
+# Function to convert latitude and longitude to local metre coordinates
+def to_local_m(lat, lon, grid):
+    """
+    Description:
+    - x = R cos(lat0) dlon, y = R dlat (radians), measured from the grid origin.
+
+    Input arguments:
+        lat (array-like): Latitudes in degrees, e.g. [39.95, 39.96].
+        lon (array-like): Longitudes in degrees, same length.
+        grid (dict): Grid from hex_grid (uses lat_min, lon_min and lat0).
+
+    Return:
+        tuple: (x, y) numpy arrays in metres east and north of the origin.
+    """
+    lat = np.asarray(lat, dtype=float)
+    lon = np.asarray(lon, dtype=float)
+    x = EARTH_RADIUS_M * math.cos(math.radians(grid["lat0"])) * np.radians(lon - grid["lon_min"])
+    y = EARTH_RADIUS_M * np.radians(lat - grid["lat_min"])
+    return x, y
+
+
+# Function to lay out a grid of regular hexagons over points
+def hex_grid(lat, lon, width_m):
+    """
+    Description:
+    - Origin at the minimum latitude and longitude of the points; x scaled at lat0, the midpoint of their latitude
+      range.
+    - Hexagons width_m wide (flat side to flat side), rows width_m * sqrt(3) apart in Matplotlib's hexbin layout;
+      the extent starts at the minimum coordinates and ends in whole cells past the maximum ones.
+    - Cells have equal areas in the local plane; their ground areas are approximate.
+
+    Input arguments:
+        lat (array-like): Latitudes in degrees, e.g. [39.95, 39.96].
+        lon (array-like): Longitudes in degrees, same length.
+        width_m (float): Hexagon width in metres, e.g. 400.
+
+    Return:
+        dict: lat_min, lon_min, lat0, width_m, columns, rows and extent_m (x min, x max, y min, y max in metres)
+            (raises ValueError if width_m is not positive, the lengths differ, or there is no point or a
+            non-finite coordinate).
+    """
+    lat = np.asarray(lat, dtype=float)
+    lon = np.asarray(lon, dtype=float)
+    # Check the width and the points
+    if not (math.isfinite(width_m) and width_m > 0):
+        raise ValueError(f"width_m must be a positive finite number, got {width_m}.")
+    if lat.shape != lon.shape:
+        raise ValueError(f"lat and lon differ in length: {lat.shape} vs {lon.shape}.")
+    if lat.size == 0 or not (np.isfinite(lat).all() and np.isfinite(lon).all()):
+        raise ValueError("The grid needs at least one point and finite coordinates.")
+
+    # Origin and reference latitude
+    grid = {"lat_min": lat.min(), "lon_min": lon.min(), "lat0": (lat.min() + lat.max()) / 2, "width_m": width_m}
+    x, y = to_local_m(lat, lon, grid)
+    # Whole cells reaching past the largest coordinates
+    row_step = width_m * math.sqrt(3)
+    columns, rows = int(x.max() // width_m) + 1, int(y.max() // row_step) + 1
+    grid.update(columns=columns, rows=rows, extent_m=(0.0, columns * width_m, 0.0, rows * row_step))
+    return grid

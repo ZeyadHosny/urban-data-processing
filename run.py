@@ -13,7 +13,8 @@ import numpy as np
 import pandas as pd
 
 from pipeline.acquisition import check_layout, compare_311_columns, compare_311_yelp, inventory, scan_json_lines
-from pipeline.analysis import (group_type_shares, heatmap_row_order, load_heatmap_types, plot_complaint_hexbin,
+from pipeline.analysis import (cell_counts, density_correlation, group_type_shares, heatmap_row_order,
+                               load_heatmap_types, plot_complaint_hexbin, plot_density_correlation,
                                plot_group_type_shares, plot_zip_correlation, plot_zip_hotspots, shared_zips,
                                zip_correlation, zip_counts)
 from pipeline.cleaning import (clean_coordinates, clean_zip, consistent_labels, dedupe_311_exact, dedupe_311_same_day,
@@ -670,6 +671,8 @@ def run_analysis(processed, tables, plots):
     Description:
     - ZIP hotspots (table, bar chart, hexbin map) and business vs complaint count by ZIP code (Spearman, scatter)
       use the ZIP codes found in both cleaned tables.
+    - Business density vs complaint frequency in equal-area hexagonal cells (Spearman, scatter) uses all cleaned
+      complaints and businesses: the unit is the cell, not the ZIP code.
     - Complaint-type shares near the category groups (table, heatmap) use all cleaned complaints and businesses:
       nearness comes from the 200 m Strategy A links, not from ZIP codes.
 
@@ -709,12 +712,21 @@ def run_analysis(processed, tables, plots):
     print(f"Spearman rho {correlation['rho'].iloc[0]:.2f}, nominal p {correlation['p_value_nominal'].iloc[0]:.3f}, "
           f"n {correlation['zip_count'].iloc[0]}")
 
+    # Business density vs complaint frequency in equal-area cells, on all cleaned complaints and businesses
+    density_cells = cell_counts(complaints, businesses, HEXBIN_WIDTH_M)
+    density = density_correlation(density_cells, HEXBIN_WIDTH_M)
+    write_table(density, tables / "density_correlation.csv")
+    save_plot(plot_density_correlation(density_cells, density), plots / "density_correlation.png")
+    print(f"Density cells: {len(density_cells):,} ({density['complaint_only_cells'].iloc[0]:,} without a Yelp listing, "
+          f"{density['business_only_cells'].iloc[0]:,} without a complaint), "
+          f"Spearman rho {density['rho'].iloc[0]:.2f}, nominal p {density['p_value_nominal'].iloc[0]:.1e}")
+
     # Complaint-type shares near the category groups, on all cleaned complaints and businesses
     shares = group_type_shares(complaints, businesses, a_links)
     write_table(shares, tables / "group_type_shares.csv")
     row_order = heatmap_row_order(complaints, businesses, a_links, heatmap_types)
     save_plot(plot_group_type_shares(shares, row_order, RADIUS_M), plots / "group_type_shares.png")
-    print("Wrote zip_counts.csv, zip_correlation.csv, group_type_shares.csv and the 4 plots")
+    print("Wrote zip_counts.csv, zip_correlation.csv, density_correlation.csv, group_type_shares.csv and the 5 plots")
 
 
 # Function to read the starting phase from the command line

@@ -43,22 +43,25 @@ and matched complaints per method (CSV).
 
 ## 4. Analysis (`pipeline/analysis`)
 
-- ZIP analyses use the ZIP codes present in both cleaned datasets; the category analysis uses all cleaned data.
+- ZIP analyses use the ZIP codes present in both cleaned datasets; the density and category analyses use all
+  cleaned data.
 - Complaint hotspots by ZIP code: top-10 bar chart and hexbin map.
 - Business count vs complaint count by ZIP: Spearman correlation.
+- Business density vs complaint frequency in 400 m hexagonal cells (cells with a complaint or business): Spearman
+  correlation.
 - Complaint-type shares near each business category group (geospatial links): heatmap.
-- Output: 3 CSV tables, 4 PNG figures.
+- Output: 4 CSV tables, 5 PNG figures.
 
 ## Modules
 
 | Package | Modules |
 |---|---|
-| common | `common` (files, names, counts, timing), `geo` (distances), `text` (tokens, stemming) |
+| common | `common` (files, names, counts, timing), `geo` (distances, hexagon grid), `text` (tokens, stemming) |
 | acquisition | `acquisition` |
 | cleaning | `scope`, `complaint_types`, `location`, `dedup`, `missing_values`, `time_coverage` |
 | enrichment | `complaint_phrases`, `review_keywords`, `categories` |
 | integration | `strategy_a`, `radius_evidence`, `strategy_b`, `strategy_c`, `comparison` |
-| analysis | `zip_hotspots`, `zip_correlation`, `group_type_shares`, `plots` |
+| analysis | `zip_hotspots`, `zip_correlation`, `cell_density`, `group_type_shares`, `plots` |
 
 ## Files
 
@@ -66,8 +69,8 @@ and matched complaints per method (CSV).
 |---|---|
 | `pipeline/*/` (config) | `column_names.csv`, `complaint_labels.csv`, `missing_value_rules.csv`, `heatmap_complaint_types.csv` |
 | `data/processed/` | 8 Parquet files: cleaned tables, keywords, enriched businesses, match links, integrated complaints |
-| `results/tables/` | 15 CSV tables, including `runtime.csv` (time and sampled peak memory per stage); generated locally, not committed |
-| `results/plots/` | 4 PNG figures; generated locally, not committed |
+| `results/tables/` | 16 CSV tables, including `runtime.csv` (time and sampled peak memory per stage); generated locally, not committed |
+| `results/plots/` | 5 PNG figures; generated locally, not committed |
 
 ## Run
 

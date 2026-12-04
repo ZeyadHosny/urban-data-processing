@@ -4,7 +4,8 @@ import unittest
 
 import pandas as pd
 
-from pipeline.analysis import plot_complaint_hexbin, plot_group_type_shares, plot_zip_correlation, plot_zip_hotspots
+from pipeline.analysis import (plot_complaint_hexbin, plot_density_correlation, plot_group_type_shares,
+                               plot_zip_correlation, plot_zip_hotspots)
 
 
 # Function to build a small ZIP count table
@@ -50,6 +51,18 @@ class TestPlots(unittest.TestCase):
         correlation = pd.DataFrame([{"method": "Spearman", "zip_count": 3, "rho": 0.5, "p_value_nominal": 0.67}])
         axes = plot_zip_correlation(counts_table(), correlation).axes[0]
         self.assertEqual(len(axes.collections[0].get_offsets()), 3)
+
+    def test_density_correlation_every_cell_and_zero_label(self):
+        """Four cells, two without a listing -> four points, the zero label, symlog linear up to one per cell."""
+        cells = pd.DataFrame({"complaint_count": [5, 3, 1, 0], "business_count": [0, 0, 2, 1],
+                              "business_density_per_km2": [0.0, 0.0, 14.4, 7.2]})
+        correlation = pd.DataFrame([{"method": "Spearman", "cell_width_m": 400, "cell_area_km2": 0.138564,
+                                     "cell_count": 4, "rho": -0.5, "p_value_nominal": 0.5}])
+        axes = plot_density_correlation(cells, correlation).axes[0]
+        self.assertEqual(len(axes.collections[0].get_offsets()), 4)
+        self.assertIn("2 cells with no retained Yelp listing", " ".join(text.get_text() for text in axes.texts))
+        self.assertEqual(axes.get_xscale(), "symlog")
+        self.assertAlmostEqual(axes.xaxis.get_transform().linthresh, 1 / 0.138564)
 
     def test_group_heatmap_order_and_coverage(self):
         """Shares for food, shopping and a group without shown types -> given row order, groups sorted, 0.0-80.0%."""

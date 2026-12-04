@@ -1,17 +1,17 @@
 """
 Description:
-- Figures: top ZIP codes by complaints, complaint hexbin map, ZIP-level scatter and the group-by-type heatmap.
+- Figures: top ZIP codes by complaints, complaint hexbin map, ZIP-level scatter, cell-level density scatter and
+  the group-by-type heatmap.
 """
 
-import math
 import textwrap
 
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.figure import Figure
-from matplotlib.ticker import StrMethodFormatter
+from matplotlib.ticker import NullLocator, StrMethodFormatter
 
-from pipeline.common import EARTH_RADIUS_M
+from pipeline.common import hex_grid, to_local_m
 
 DPI = 200
 SERIES = "#257de0"
@@ -99,30 +99,23 @@ def plot_complaint_hexbin(complaints, width_m):
     Return:
         tuple: (figure, complaint count of each drawn cell as a numpy array).
     """
-    # Complaint points, their origin and reference latitude
-    lat = complaints["latitude"].to_numpy(dtype=float)
-    lon = complaints["longitude"].to_numpy(dtype=float)
-    lat_min, lon_min, lat0 = lat.min(), lon.min(), (lat.min() + lat.max()) / 2
-    # Local metre coordinates from the south-west corner of the complaints
-    x = EARTH_RADIUS_M * math.cos(math.radians(lat0)) * np.radians(lon - lon_min)
-    y = EARTH_RADIUS_M * np.radians(lat - lat_min)
-    # Grid spacing of regular hexagons: width_m across, rows width_m * sqrt(3) apart in matplotlib's layout
-    row_step = width_m * math.sqrt(3)
-    columns, rows = max(1, math.ceil(x.max() / width_m)), max(1, math.ceil(y.max() / row_step))
-    extent = (0, columns * width_m / 1000, 0, rows * row_step / 1000)
+    # Hexagonal grid over the complaints and their local metre coordinates
+    grid = hex_grid(complaints["latitude"], complaints["longitude"], width_m)
+    x, y = to_local_m(complaints["latitude"], complaints["longitude"], grid)
+    extent = tuple(value / 1000 for value in grid["extent_m"])
 
     fig = Figure(figsize=(7, 7.2), dpi=DPI)
     ax = fig.subplots()
-    cells = ax.hexbin(x / 1000, y / 1000, gridsize=(columns, rows), extent=extent, mincnt=1, cmap=BLUES,
-                      linewidths=0)
+    cells = ax.hexbin(x / 1000, y / 1000, gridsize=(grid["columns"], grid["rows"]), extent=extent, mincnt=1,
+                      cmap=BLUES, linewidths=0)
     ax.set_aspect("equal")
     ax.set_xlabel("km east of the origin", color=INK)
     ax.set_ylabel("km north of the origin", color=INK)
     ax.set_title(f"Complaints per hexagonal cell ({width_m:g} m wide)", color=INK, fontsize=11)
     fig.colorbar(cells, ax=ax, shrink=0.75, label="Complaints per cell")
     style_axes(ax, "both")
-    note = (f"Origin: minimum latitude {lat_min:.4f}, minimum longitude {lon_min:.4f}; x scaled at latitude "
-            f"{lat0:.4f}. Counts, not rates; empty cells not drawn; no basemap.")
+    note = (f"Origin: minimum latitude {grid['lat_min']:.4f}, minimum longitude {grid['lon_min']:.4f}; x scaled at "
+            f"latitude {grid['lat0']:.4f}. Counts, not rates; empty cells not drawn; no basemap.")
     fig.text(0.02, 0.01, textwrap.fill(note, 110), fontsize=7, color=INK_SECONDARY)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     return fig, cells.get_array().data
@@ -157,6 +150,56 @@ def plot_zip_correlation(zip_counts, correlation):
             f"n = {result['zip_count']}", transform=ax.transAxes, ha="right", fontsize=8, color=INK_SECONDARY)
     style_axes(ax, "both")
     fig.tight_layout()
+    return fig
+
+
+# Function to plot business density against complaint frequency by hexagonal cell
+def plot_density_correlation(cells, correlation):
+    """
+    Description:
+    - One small translucent point per cell (no jitter); the Spearman result in the corner, above the highest point.
+    - x on a symmetric log scale: linear from 0 to one business per cell, logarithmic above, so 0 stays visible.
+    - The cells without a retained Yelp listing (density 0) are counted in a label, since their points overlap.
+
+    Input arguments:
+        cells (pandas.DataFrame): Result of cell_density.cell_counts.
+        correlation (pandas.DataFrame): Result of cell_density.density_correlation.
+
+    Return:
+        matplotlib.figure.Figure: the figure.
+    """
+    result = correlation.iloc[0]
+    no_business = int((cells["business_count"] == 0).sum())
+    fig = Figure(figsize=(6.5, 4.8), dpi=DPI)
+    ax = fig.subplots()
+    ax.scatter(cells["business_density_per_km2"], cells["complaint_count"], s=9, color=SERIES, alpha=0.35,
+               linewidths=0)
+    # Symmetric log x axis; the linear part ends at one business per cell
+    one_per_cell = 1 / result["cell_area_km2"]
+    ax.set_xscale("symlog", linthresh=one_per_cell, linscale=0.5)
+    ax.set_xlim(left=-2)
+    ax.set_xticks([0, 10, 100, 1000])
+    ax.xaxis.set_minor_locator(NullLocator())
+    # Headroom above the highest point for the result label
+    ax.set_ylim(top=max(1.0, float(cells["complaint_count"].max())) * 1.3)
+    ax.set_xlabel(f"Yelp-listed businesses per km² (symmetric log scale, linear up to {one_per_cell:.1f})",
+                  color=INK)
+    ax.set_ylabel("Recorded complaints per cell (2025)", color=INK)
+    for axis in (ax.xaxis, ax.yaxis):
+        axis.set_major_formatter(StrMethodFormatter(THOUSANDS))
+    ax.set_title(f"Business density vs complaint frequency ({result['cell_width_m']:g} m hexagonal cells)",
+                 color=INK, fontsize=11)
+    # Spearman result; very small nominal p-values in scientific notation
+    p_value = result["p_value_nominal"]
+    p_text = f"{p_value:.3f}" if p_value >= 0.001 else f"{p_value:.1e}"
+    ax.text(0.98, 0.96, f"Spearman ρ = {result['rho']:.2f}, nominal p = {p_text}, n = {result['cell_count']:,} cells\n"
+            f"{no_business:,} cells with no retained Yelp listing (x = 0)", transform=ax.transAxes, ha="right",
+            va="top", fontsize=8, color=INK_SECONDARY)
+    style_axes(ax, "both")
+    note = ("Cells with at least one complaint or Yelp listing; empty cells left out. The nominal p-value assumes "
+            "independent cells and is not adjusted for spatial dependence.")
+    fig.text(0.02, 0.01, textwrap.fill(note, 110), fontsize=7, color=INK_SECONDARY)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
     return fig
 
 

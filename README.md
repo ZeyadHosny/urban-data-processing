@@ -1,7 +1,7 @@
 # Urban Data Processing
 
 Python pipeline that cleans, enriches and integrates Philadelphia 311 service requests (2025) with the Yelp Open
-Dataset, then analyzes complaints by ZIP code and near business categories.
+Dataset, then analyzes complaints by ZIP code, by equal-area cell and near business categories.
 
 ## 1. Data
 
@@ -62,8 +62,8 @@ python -m pytest          # unit tests
 ```
 
 A successful full run prints the row and column counts of every step and the time and peak memory of every stage,
-and leaves 15 tables in `results/tables/` and 4 figures in `results/plots/`. It took about 4 minutes on our machine
-(Intel Core i7-11800H, 32 GB RAM; Phase 1 and Phase 2 cleaning take most of it), with a peak of about 4-4.5 GB of
+and leaves 16 tables in `results/tables/` and 5 figures in `results/plots/`. It took about 4-4.5 minutes on our machine
+(Intel Core i7-11800H, 32 GB RAM; Phase 1 and Phase 2 cleaning take most of it), with a peak of about 4.4-4.6 GB of
 memory. Intermediate Parquet files go to `data/processed/` (about 0.5 GB). `python -m pytest` uses synthetic data
 and needs no download.
 
@@ -94,6 +94,7 @@ filtering and cleaning decide which records enter the analysis.
 | `strategy_comparison.csv` | Matched complaints (count and % of all 220,185) and output rows of strategies A, B and C |
 | `zip_counts.csv` | Complaints and businesses per ZIP code; a count is missing (not 0) where the ZIP is absent from that table |
 | `zip_correlation.csv` | Spearman rho, nominal p-value and number of ZIP codes (the 51 present in both tables) |
+| `density_correlation.csv` | Business density vs complaint frequency in 400 m hexagonal cells: cells used, Spearman rho and nominal p-value |
 | `group_type_shares.csv` | Per category group: businesses, distinct complaints within 200 m of them, and each complaint type's share |
 | `runtime.csv` | Seconds and sampled peak memory (MB) of each stage in the last full run |
 
@@ -104,6 +105,7 @@ filtering and cleaning decide which records enter the analysis.
 | `zip_hotspots.png` | The 10 ZIP codes with the most complaints |
 | `complaint_hexbin.png` | Complaints per 400 m hexagonal cell (counts, not rates) |
 | `zip_correlation.png` | Business count vs complaint count per ZIP code |
+| `density_correlation.png` | Businesses per km² vs complaints per 400 m hexagonal cell |
 | `group_type_shares.png` | Shares of 10 complaint types among complaints within 200 m of each of the 21 category groups |
 
 **Reading the results**
@@ -121,6 +123,14 @@ filtering and cleaning decide which records enter the analysis.
 - Category groups overlap: one business, and one complaint, can count in several groups.
 - ZIP hotspots and category shares are descriptive; the ZIP correlation is a statistical test with weak evidence
   (nominal p-value; nearby ZIP codes are not independent). Counts per ZIP code are not densities.
+- Business density is measured in equal-area cells, because the data has no ZIP areas: one grid of 400 m hexagons
+  (flat side to flat side, 0.1386 km² in local metre coordinates, so ground areas are approximate) covers all cleaned
+  complaints and businesses. Density = Yelp-listed businesses
+  per km²; complaint frequency = 2025 complaints per cell. Only cells with at least one complaint or Yelp listing are
+  used; a zero means no retained record, not necessarily no business or problem. The association is descriptive: the
+  nominal p-value assumes independent cells and is not adjusted for spatial dependence. Cells only partly covered by
+  the study area (for example at the city edge) still use the full hexagon area, and results depend on the cell size
+  and grid position.
 - Each stage's runtime and sampled peak memory of the Python process are reported in seconds and MB (1,000,000
   bytes), with memory sampled every 0.1 seconds and at the start and end of each stage; memory includes the nonzero
   Python and library baseline and data kept from earlier stages, and brief peaks between samples may be missed.
@@ -130,12 +140,12 @@ filtering and cleaning decide which records enter the analysis.
 
 ```text
 pipeline/
-  common/         shared helpers: files, counts, timing, distances, text
+  common/         shared helpers: files, counts, timing, distances, hexagon grid, text
   acquisition/    dataset inventory and schema checks
   cleaning/       scope, complaint types, location, duplicates, missing values
   enrichment/     complaint phrases, review keywords, business categories
   integration/    geospatial, feature-based and hybrid matching
-  analysis/       ZIP hotspots, business-complaint correlation, category patterns
+  analysis/       ZIP hotspots, business count and density vs complaints, category patterns
 data/
   raw/            input files (not committed)
   processed/      intermediate Parquet files (not committed)

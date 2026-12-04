@@ -4,7 +4,8 @@ import unittest
 
 import numpy as np
 
-from pipeline.common import EARTH_RADIUS_M, build_tree, haversine_m, nearest_distance_m, pairs_within
+from pipeline.common import (EARTH_RADIUS_M, build_tree, haversine_m, hex_grid, nearest_distance_m, pairs_within,
+                             to_local_m)
 
 METRES_PER_DEGREE = EARTH_RADIUS_M * math.pi / 180
 TREE_LAT = [40.0, 39.95, 39.95005, 39.9501]
@@ -94,6 +95,34 @@ class TestPairsWithin(unittest.TestCase):
         lat, lon = [39.95, 40.0], [-75.16, -75.0]
         pairs_within(tree, lat, lon, 20, 10)
         self.assertEqual((lat, lon), ([39.95, 40.0], [-75.16, -75.0]))
+
+
+class TestHexGrid(unittest.TestCase):
+    """Local metre coordinates and the hexagonal grid layout."""
+
+    def test_origin_and_point_north(self):
+        """South-west point and a point 0.01 degree north -> (0, 0) and y = 0.01 * R * pi / 180, x = 0."""
+        grid = hex_grid([39.95, 39.96], [-75.16, -75.16], 400)
+        x, y = to_local_m([39.95, 39.96], [-75.16, -75.16], grid)
+        np.testing.assert_allclose(x, [0.0, 0.0], atol=1e-9)
+        np.testing.assert_allclose(y, [0.0, 0.01 * METRES_PER_DEGREE])
+        self.assertAlmostEqual(grid["lat0"], 39.955)
+
+    def test_exact_multiple_gets_an_extra_column(self):
+        """Largest x exactly 2 widths (width = x / 2) -> 3 columns and 1 row; extent 3 widths by width * sqrt(3)."""
+        lat, lon = [39.95, 39.95], [-75.16, -75.15]
+        x_max = to_local_m(lat, lon, hex_grid(lat, lon, 400))[0].max()
+        grid = hex_grid(lat, lon, x_max / 2)
+        self.assertEqual((grid["columns"], grid["rows"]), (3, 1))
+        self.assertEqual(grid["extent_m"][1], 3 * (x_max / 2))
+        self.assertAlmostEqual(grid["extent_m"][3], x_max / 2 * math.sqrt(3))
+
+    def test_invalid_input_rejected(self):
+        """No point, a missing coordinate, unequal lengths or width 0 -> ValueError."""
+        for lat, lon, width_m in [([], [], 400), ([39.95, np.nan], [-75.16, -75.15], 400),
+                                  ([39.95, 39.96], [-75.16], 400), ([39.95], [-75.16], 0)]:
+            with self.assertRaises(ValueError):
+                hex_grid(lat, lon, width_m)
 
 
 if __name__ == "__main__":
