@@ -64,7 +64,7 @@ python -m pytest          # unit tests
 A successful full run prints the row and column counts of every step and the time and peak memory of every stage,
 and leaves 16 tables in `results/tables/` and 5 figures in `results/plots/`. It took about 4-4.5 minutes on our machine
 (Intel Core i7-11800H, 32 GB RAM; Phase 1 and Phase 2 cleaning take most of it), with a peak of about 4.4-4.6 GB of
-memory. Intermediate Parquet files go to `data/processed/` (about 0.5 GB). `python -m pytest` uses synthetic data
+memory. Parquet datasets go to `data/processed/` (about 0.5 GB; see Outputs). `python -m pytest` uses synthetic data
 and needs no download.
 
 **Chunking and sampling.** In Phase 1, we scan all five Yelp JSON-lines files (business, review, tip, checkin, user)
@@ -107,6 +107,18 @@ filtering and cleaning decide which records enter the analysis.
 | `zip_correlation.png` | Business count vs complaint count per ZIP code |
 | `density_correlation.png` | Businesses per km² vs complaints per 400 m hexagonal cell |
 | `group_type_shares.png` | Shares of 10 complaint types among complaints within 200 m of each of the 21 category groups |
+
+**Datasets (`data/processed/`)**
+
+| File | One row per | What it holds |
+|---|---|---|
+| `complaints_integrated.parquet` | Cleaned complaint | The integrated dataset: cleaned 311 fields plus match flags and counts of businesses (A, C) or category labels (B) |
+| `businesses_enriched.parquet` | In-scope business | Cleaned Yelp metadata and category groups |
+| `review_keywords.parquet` | Business with retained reviews | Up to 10 top TF-IDF review keywords (word stems) |
+
+Businesses and keywords join on `business_id`. `strategy_a_links.parquet` and `strategy_c_links.parquet` link complaints
+(`service_request_id`) to businesses (`business_id`); `strategy_b_mapping.parquet` maps complaint types
+(`service_type`) to category labels. The other Parquet files hold cleaned complaints and reviews.
 
 **Reading the results**
 
@@ -158,7 +170,7 @@ pipeline/
   analysis/       ZIP hotspots, business count and density vs complaints, category patterns
 data/
   raw/            input files (not committed)
-  processed/      intermediate Parquet files (not committed)
+  processed/      Parquet datasets (not committed)
 results/
   tables/         result tables (CSV)
   plots/          figures (PNG)
