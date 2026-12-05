@@ -27,8 +27,8 @@ yelp_business,state,drop_row,,Part of the business location.
 yelp_business,zip_code,drop_row,,Used for the study area and ZIP analyses.
 yelp_business,latitude,drop_row,,Point used for geospatial matching.
 yelp_business,longitude,drop_row,,Point used for geospatial matching.
-yelp_business,business_stars,drop_row,,Business metadata.
-yelp_business,review_count,drop_row,,Business metadata.
+yelp_business,business_stars,drop_row,,Business metadata kept complete; never missing in our data (no row removed).
+yelp_business,review_count,drop_row,,Business metadata kept complete; never missing in our data (no row removed).
 yelp_business,is_open,drop_row,,Open or closed status.
 yelp_business,attributes,keep_missing,,Not used later; no column determines it.
 yelp_business,categories,drop_row,,All three matching methods compare the same businesses.
@@ -36,9 +36,9 @@ yelp_business,hours,keep_missing,,Not used later; no column determines it.
 yelp_reviews,review_id,drop_row,,Identifies each review.
 yelp_reviews,user_id,drop_row,,Identifies the author of each review.
 yelp_reviews,business_id,drop_row,,Links each review to its business.
-yelp_reviews,review_stars,drop_row,,Review metadata.
-yelp_reviews,useful_count,drop_row,,Review metadata.
-yelp_reviews,funny_count,drop_row,,Review metadata.
-yelp_reviews,cool_count,drop_row,,Review metadata.
+yelp_reviews,review_stars,drop_row,,Review metadata kept complete; never missing in our data (no row removed).
+yelp_reviews,useful_count,drop_row,,Review metadata kept complete; never missing in our data (no row removed).
+yelp_reviews,funny_count,drop_row,,Review metadata kept complete; never missing in our data (no row removed).
+yelp_reviews,cool_count,drop_row,,Review metadata kept complete; never missing in our data (no row removed).
 yelp_reviews,text,drop_row,,Text used for the review keywords.
 yelp_reviews,review_datetime,drop_row,,Review date used for the time coverage.

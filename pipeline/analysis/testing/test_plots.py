@@ -6,6 +6,7 @@ import pandas as pd
 
 from pipeline.analysis import (plot_complaint_hexbin, plot_density_correlation, plot_group_type_shares,
                                plot_zip_correlation, plot_zip_hotspots)
+from pipeline.common import hex_grid, to_local_m
 
 
 # Function to build a small ZIP count table
@@ -38,29 +39,46 @@ class TestPlots(unittest.TestCase):
     def test_hexbin_regular_cells_count_every_complaint(self):
         """Five complaints -> counts sum to 5; hexagons 0.4 km wide, height 2 / sqrt(3) times the width."""
         complaints = pd.DataFrame({"latitude": [39.95, 39.95, 39.96, 39.97, 39.98],
-                                   "longitude": [-75.16, -75.16, -75.15, -75.14, -75.13]})
-        fig, cells = plot_complaint_hexbin(complaints, 400)
+                                   "longitude": [-75.16, -75.16, -75.15, -75.14, -75.13],
+                                   "zip_code": ["19103", "19103", "19104", "19104", "19107"]})
+        fig, cells = plot_complaint_hexbin(complaints, 400, 2)
         self.assertEqual(cells.sum(), 5)
         vertices = fig.axes[0].collections[0].get_paths()[0].vertices
         width, height = vertices[:, 0].max() - vertices[:, 0].min(), vertices[:, 1].max() - vertices[:, 1].min()
         self.assertAlmostEqual(width, 0.4, places=6)
         self.assertAlmostEqual(height / width, 2 / math.sqrt(3), places=6)
 
+    def test_hexbin_labels_top_zip_codes(self):
+        """19104 x 3, 19103 x 2, 19107 x 1, top 2 -> labels 19104, 19103; 19104 at its middle complaint."""
+        complaints = pd.DataFrame({"latitude": [39.95, 39.96, 39.97, 39.98, 39.99, 40.00],
+                                   "longitude": [-75.16, -75.15, -75.14, -75.13, -75.12, -75.11],
+                                   "zip_code": ["19104", "19104", "19104", "19103", "19103", "19107"]})
+        fig, _ = plot_complaint_hexbin(complaints, 400, 2)
+        texts = fig.axes[0].texts
+        self.assertEqual([text.get_text() for text in texts], ["19104", "19103"])
+        x, y = to_local_m([39.96], [-75.15], hex_grid(complaints["latitude"], complaints["longitude"], 400))
+        self.assertAlmostEqual(texts[0].get_position()[0], x[0] / 1000)
+        self.assertAlmostEqual(texts[0].get_position()[1], y[0] / 1000)
+
     def test_zip_correlation_shared_points_only(self):
-        """Three shared ZIP codes -> three points."""
+        """Three shared ZIP codes -> three points; label with rho and n, no p-value."""
         correlation = pd.DataFrame([{"method": "Spearman", "zip_count": 3, "rho": 0.5, "p_value_nominal": 0.67}])
         axes = plot_zip_correlation(counts_table(), correlation).axes[0]
         self.assertEqual(len(axes.collections[0].get_offsets()), 3)
+        self.assertEqual([text.get_text() for text in axes.texts], ["Spearman ρ = 0.50, n = 3 ZIP codes"])
 
     def test_density_correlation_every_cell_and_zero_label(self):
-        """Four cells, two without a listing -> four points, the zero label, symlog linear up to one per cell."""
+        """Four cells, two without a listing -> four points, rho and zero labels (no p), symlog up to one per cell."""
         cells = pd.DataFrame({"complaint_count": [5, 3, 1, 0], "business_count": [0, 0, 2, 1],
                               "business_density_per_km2": [0.0, 0.0, 14.4, 7.2]})
         correlation = pd.DataFrame([{"method": "Spearman", "cell_width_m": 400, "cell_area_km2": 0.138564,
                                      "cell_count": 4, "rho": -0.5, "p_value_nominal": 0.5}])
         axes = plot_density_correlation(cells, correlation).axes[0]
         self.assertEqual(len(axes.collections[0].get_offsets()), 4)
-        self.assertIn("2 cells with no retained Yelp listing", " ".join(text.get_text() for text in axes.texts))
+        label = " ".join(text.get_text() for text in axes.texts)
+        self.assertIn("Spearman ρ = -0.50, n = 4 cells", label)
+        self.assertIn("2 cells with complaints but no Yelp business", label)
+        self.assertNotIn("p =", label)
         self.assertEqual(axes.get_xscale(), "symlog")
         self.assertAlmostEqual(axes.xaxis.get_transform().linthresh, 1 / 0.138564)
 

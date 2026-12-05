@@ -103,7 +103,7 @@ filtering and cleaning decide which records enter the analysis.
 | File | What it shows |
 |---|---|
 | `zip_hotspots.png` | The 10 ZIP codes with the most complaints |
-| `complaint_hexbin.png` | Complaints per 400 m hexagonal cell (counts, not rates) |
+| `complaint_hexbin.png` | Number of complaints per 400 m hexagonal cell, with the 5 ZIP codes with the most complaints labelled |
 | `zip_correlation.png` | Business count vs complaint count per ZIP code |
 | `density_correlation.png` | Businesses per km² vs complaints per 400 m hexagonal cell |
 | `group_type_shares.png` | Shares of 10 complaint types among complaints within 200 m of each of the 21 category groups |
@@ -118,19 +118,29 @@ filtering and cleaning decide which records enter the analysis.
   city boundary, so businesses more than 1 km from every valid 2025 311 point are treated as outside Philadelphia
   and removed.
 - Information Requests and "Service Not Needed" records are not complaints and are removed from the 311 data.
+- Duplicates: R1 removes 311 rows identical except their IDs (one request entered twice); R2 treats the same
+  service name and type at the exact same point on the same local day (America/New_York) as one event and keeps the
+  earliest; R3 merges Yelp listings with the same name, address and ZIP when all lie within 100 m (merged groups are
+  at most about 68 m apart, the next group 348 m), keeping the open listing, then more reviews, then the smallest ID,
+  and moves their reviews to it; R4 removes exact review copies. R2 can merge separate same-day events and split one
+  event at midnight.
+- Integration: A links a complaint to every business within 200 m by haversine (great-circle) distance, so no map
+  projection is needed; 200 m is the evaluated radius with a margin above 95% of same-address complaint-business
+  pairs (150 m: 95.01%, 200 m: 96.54%; `radius_evidence.csv`). B keeps, for each complaint type, the top-scoring
+  category label by TF-IDF cosine (ties kept), without location; C keeps A's nearby businesses whose labels share a
+  word with the complaint type, ranked by score, then distance, then ID. A gives the most matches, C the strictest.
 - Matches are associations by distance (A) or shared words (B, C), not causes or responsibility; B and C match words,
   not meaning.
 - Category groups overlap: one business, and one complaint, can count in several groups.
-- ZIP hotspots and category shares are descriptive; the ZIP correlation is a statistical test with weak evidence
-  (nominal p-value; nearby ZIP codes are not independent). Counts per ZIP code are not densities.
+- All findings are descriptive: ZIP hotspots, category shares and both correlations. The figures show Spearman rho
+  only; the tables also keep the nominal p-values, which assume independent areas (nearby ZIP codes and cells are not
+  independent), so no result is claimed as statistically supported. Counts per ZIP code are not densities.
 - Business density is measured in equal-area cells, because the data has no ZIP areas: one grid of 400 m hexagons
   (flat side to flat side, 0.1386 km² in local metre coordinates, so ground areas are approximate) covers all cleaned
-  complaints and businesses. Density = Yelp-listed businesses
-  per km²; complaint frequency = 2025 complaints per cell. Only cells with at least one complaint or Yelp listing are
-  used; a zero means no retained record, not necessarily no business or problem. The association is descriptive: the
-  nominal p-value assumes independent cells and is not adjusted for spatial dependence. Cells only partly covered by
-  the study area (for example at the city edge) still use the full hexagon area, and results depend on the cell size
-  and grid position.
+  complaints and businesses. Density = Yelp-listed businesses per km²; complaint frequency = 2025 complaints per cell.
+  Only cells with at least one complaint or Yelp listing are used; a zero means no retained record, not necessarily
+  no business or problem. Cells only partly covered by the study area (for example at the city edge) still use the
+  full hexagon area, and results depend on the cell size and grid position.
 - Each stage's runtime and sampled peak memory of the Python process are reported in seconds and MB (1,000,000
   bytes), with memory sampled every 0.1 seconds and at the start and end of each stage; memory includes the nonzero
   Python and library baseline and data kept from earlier stages, and brief peaks between samples may be missed.

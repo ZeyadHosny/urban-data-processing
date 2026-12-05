@@ -57,6 +57,7 @@ SIMILARITY_TIE_TOLERANCE = 1e-12
 MATCH_BATCH_SIZE = 20_000
 TOP_ZIPS = 10
 HEXBIN_WIDTH_M = 400
+MAP_ZIP_LABELS = 5
 MEMORY_SAMPLE_SECONDS = 0.1
 
 PHASES = (1, 2, 3, 4)
@@ -74,8 +75,8 @@ def check_parameters():
     """
     Description:
     - Distances and the sampling interval are positive finite numbers; the chunk size, keyword settings, batch
-      size and number of top ZIP codes positive integers; the swap bounds increasing valid coordinates; the time
-      zone a known name.
+      size and numbers of top and labelled ZIP codes positive integers; the swap bounds increasing valid
+      coordinates; the time zone a known name.
     - Each evidence radius is positive and not above RADIUS_M; the tie tolerance is finite and not negative.
 
     Input arguments:
@@ -91,7 +92,7 @@ def check_parameters():
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not (math.isfinite(value) and value > 0):
             raise ValueError(f"{name} must be a positive finite number, got {value!r}.")
     # Chunk size and keyword settings: positive integers
-    for name in ("REVIEW_CHUNK_SIZE", "MIN_DF", "TOP_KEYWORDS", "MATCH_BATCH_SIZE", "TOP_ZIPS"):
+    for name in ("REVIEW_CHUNK_SIZE", "MIN_DF", "TOP_KEYWORDS", "MATCH_BATCH_SIZE", "TOP_ZIPS", "MAP_ZIP_LABELS"):
         value = globals()[name]
         if isinstance(value, bool) or not isinstance(value, int) or value < 1:
             raise ValueError(f"{name} must be a positive integer, got {value!r}.")
@@ -700,7 +701,7 @@ def run_analysis(processed, tables, plots):
     counts = zip_counts(complaints, businesses)
     write_table(counts, tables / "zip_counts.csv")
     save_plot(plot_zip_hotspots(counts, TOP_ZIPS), plots / "zip_hotspots.png")
-    hexbin, cells = plot_complaint_hexbin(shared_zip_complaints, HEXBIN_WIDTH_M)
+    hexbin, cells = plot_complaint_hexbin(shared_zip_complaints, HEXBIN_WIDTH_M, MAP_ZIP_LABELS)
     save_plot(hexbin, plots / "complaint_hexbin.png")
     print(f"Hexbin: {len(cells):,} cells, {int(cells.sum()):,} complaints, median {np.median(cells):.0f}, "
           f"max {int(cells.max())}")

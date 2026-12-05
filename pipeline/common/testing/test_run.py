@@ -154,7 +154,8 @@ class TestCheckParameters(unittest.TestCase):
         cases = [("OUTSIDE_PHILADELPHIA_M", -1), ("MAX_DUPLICATE_SPREAD_M", float("nan")), ("REVIEW_CHUNK_SIZE", 0),
                  ("MIN_DF", 0), ("TOP_KEYWORDS", 2.5), ("SWAP_BOUNDS", {"lat": (40.1, 39.9), "lon": (-75.3, -74.9)}),
                  ("LOCAL_TIMEZONE", "Mars/Base"), ("RADIUS_M", 0), ("MATCH_BATCH_SIZE", 0),
-                 ("SIMILARITY_TIE_TOLERANCE", -1), ("TOP_ZIPS", 0), ("HEXBIN_WIDTH_M", -400)]
+                 ("SIMILARITY_TIE_TOLERANCE", -1), ("TOP_ZIPS", 0), ("HEXBIN_WIDTH_M", -400),
+                 ("MAP_ZIP_LABELS", 0)]
         for name, value in cases:
             with patch(f"run.{name}", value):
                 with self.assertRaises(ValueError):

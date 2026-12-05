@@ -22,9 +22,6 @@ THOUSANDS = "{x:,.0f}"
 BLUES = LinearSegmentedColormap.from_list("blues", [
     "#cce3fd", "#b6d5f8", "#9dc8f7", "#84b9f3", "#6aabf1", "#519ced", "#338ced", "#257de0", "#2370cd", "#1b64be",
     "#1757ac", "#0f4a96", "#0e3d7e"])
-HEATMAP_NOTE = ("The types were chosen as the 10 most common A-matched types in our 24 November 2026 download and "
-                "kept as a fixed list. Shares are out of all complaints near each group, and a complaint can count "
-                "in more than one group.")
 
 
 # Function to apply the common axes style
@@ -84,17 +81,19 @@ def plot_zip_hotspots(zip_counts, top_n):
 
 
 # Function to map complaint concentrations with hexagonal cells
-def plot_complaint_hexbin(complaints, width_m):
+def plot_complaint_hexbin(complaints, width_m, label_top):
     """
     Description:
     - Count complaints in regular hexagons width_m wide (flat side to flat side) in local metre coordinates:
-      x = R cos(lat0) dlon, y = R dlat (radians), origin at the minimum latitude and longitude of the complaints,
-      lat0 the midpoint of their latitude range.
+      x = R cos(lat0) dlon, y = R dlat (radians), origin at the minimum latitude and longitude of the complaints
+      (their south-west corner), lat0 the midpoint of their latitude range.
     - Equal axes, linear colour scale, empty cells not drawn, no basemap; colour = complaints per cell.
+    - The label_top ZIP codes with the most complaints are labelled at the median point of their complaints.
 
     Input arguments:
-        complaints (pandas.DataFrame): Complaints with latitude and longitude.
+        complaints (pandas.DataFrame): Complaints with latitude, longitude and zip_code.
         width_m (float): Hexagon width in metres, e.g. 400.
+        label_top (int): ZIP codes labelled, e.g. 5.
 
     Return:
         tuple: (figure, complaint count of each drawn cell as a numpy array).
@@ -108,14 +107,22 @@ def plot_complaint_hexbin(complaints, width_m):
     ax = fig.subplots()
     cells = ax.hexbin(x / 1000, y / 1000, gridsize=(grid["columns"], grid["rows"]), extent=extent, mincnt=1,
                       cmap=BLUES, linewidths=0)
+    # ZIP codes with the most complaints (ties by ZIP code), each at the median point of its complaints
+    counts = complaints["zip_code"].value_counts()
+    top = sorted(counts.index, key=lambda code: (-counts[code], str(code)))[:label_top]
+    for code in top:
+        rows = (complaints["zip_code"] == code).to_numpy()
+        ax.text(np.median(x[rows]) / 1000, np.median(y[rows]) / 1000, str(code), ha="center", va="center",
+                fontsize=8, fontweight="bold", color=INK,
+                bbox={"boxstyle": "round,pad=0.2", "facecolor": "white", "edgecolor": "none", "alpha": 0.85})
     ax.set_aspect("equal")
-    ax.set_xlabel("km east of the origin", color=INK)
-    ax.set_ylabel("km north of the origin", color=INK)
+    ax.set_xlabel("km east of the south-west corner", color=INK)
+    ax.set_ylabel("km north of the south-west corner", color=INK)
     ax.set_title(f"Complaints per hexagonal cell ({width_m:g} m wide)", color=INK, fontsize=11)
     fig.colorbar(cells, ax=ax, shrink=0.75, label="Complaints per cell")
     style_axes(ax, "both")
-    note = (f"Origin: minimum latitude {grid['lat_min']:.4f}, minimum longitude {grid['lon_min']:.4f}; x scaled at "
-            f"latitude {grid['lat0']:.4f}. Counts, not rates; empty cells not drawn; no basemap.")
+    note = (f"White = no complaints. Labels: the {len(top)} ZIP codes with the most complaints, at the median point "
+            "of their complaints.")
     fig.text(0.02, 0.01, textwrap.fill(note, 110), fontsize=7, color=INK_SECONDARY)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     return fig, cells.get_array().data
@@ -146,8 +153,8 @@ def plot_zip_correlation(zip_counts, correlation):
     for axis in (ax.xaxis, ax.yaxis):
         axis.set_major_formatter(StrMethodFormatter(THOUSANDS))
     ax.set_title("Business count vs complaint count by ZIP code", color=INK, fontsize=11)
-    ax.text(0.98, 0.04, f"Spearman ρ = {result['rho']:.2f}, nominal p = {result['p_value_nominal']:.3f}, "
-            f"n = {result['zip_count']}", transform=ax.transAxes, ha="right", fontsize=8, color=INK_SECONDARY)
+    ax.text(0.98, 0.04, f"Spearman ρ = {result['rho']:.2f}, n = {result['zip_count']} ZIP codes",
+            transform=ax.transAxes, ha="right", fontsize=8, color=INK_SECONDARY)
     style_axes(ax, "both")
     fig.tight_layout()
     return fig
@@ -159,7 +166,7 @@ def plot_density_correlation(cells, correlation):
     Description:
     - One small translucent point per cell (no jitter); the Spearman result in the corner, above the highest point.
     - x on a symmetric log scale: linear from 0 to one business per cell, logarithmic above, so 0 stays visible.
-    - The cells without a retained Yelp listing (density 0) are counted in a label, since their points overlap.
+    - The cells with complaints but no Yelp business (density 0) are counted in a label, since their points overlap.
 
     Input arguments:
         cells (pandas.DataFrame): Result of cell_density.cell_counts.
@@ -182,22 +189,18 @@ def plot_density_correlation(cells, correlation):
     ax.xaxis.set_minor_locator(NullLocator())
     # Headroom above the highest point for the result label
     ax.set_ylim(top=max(1.0, float(cells["complaint_count"].max())) * 1.3)
-    ax.set_xlabel(f"Yelp-listed businesses per km² (symmetric log scale, linear up to {one_per_cell:.1f})",
-                  color=INK)
+    ax.set_xlabel(f"Yelp businesses per km² in the cell (log scale; {one_per_cell:.1f} = 1 business)", color=INK)
     ax.set_ylabel("Recorded complaints per cell (2025)", color=INK)
     for axis in (ax.xaxis, ax.yaxis):
         axis.set_major_formatter(StrMethodFormatter(THOUSANDS))
     ax.set_title(f"Business density vs complaint frequency ({result['cell_width_m']:g} m hexagonal cells)",
                  color=INK, fontsize=11)
-    # Spearman result; very small nominal p-values in scientific notation
-    p_value = result["p_value_nominal"]
-    p_text = f"{p_value:.3f}" if p_value >= 0.001 else f"{p_value:.1e}"
-    ax.text(0.98, 0.96, f"Spearman ρ = {result['rho']:.2f}, nominal p = {p_text}, n = {result['cell_count']:,} cells\n"
-            f"{no_business:,} cells with no retained Yelp listing (x = 0)", transform=ax.transAxes, ha="right",
+    # Spearman result and the number of cells without a listing
+    ax.text(0.98, 0.96, f"Spearman ρ = {result['rho']:.2f}, n = {result['cell_count']:,} cells\n"
+            f"{no_business:,} cells with complaints but no Yelp business", transform=ax.transAxes, ha="right",
             va="top", fontsize=8, color=INK_SECONDARY)
     style_axes(ax, "both")
-    note = ("Cells with at least one complaint or Yelp listing; empty cells left out. The nominal p-value assumes "
-            "independent cells and is not adjusted for spatial dependence.")
+    note = "Only cells with at least one complaint or Yelp listing."
     fig.text(0.02, 0.01, textwrap.fill(note, 110), fontsize=7, color=INK_SECONDARY)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     return fig
@@ -244,8 +247,10 @@ def plot_group_type_shares(shares, row_order, radius_m):
     fig.colorbar(image, ax=ax, shrink=0.8, label="Share of the group's nearby complaints (%)")
     for side in ("top", "right", "bottom", "left"):
         ax.spines[side].set_visible(False)
-    note = (f"Descriptive shares. {HEATMAP_NOTE} The shown types cover {coverage.min():.1f}-{coverage.max():.1f}% "
-            "of the complaints near each group.")
+    note = (f"Descriptive. Each complaint counts once per group; groups overlap. Share = complaints of the type ÷ all "
+            f"complaints within {radius_m:g} m of the group. Rows: {len(types)} fixed types, the most common "
+            f"A-matched types in our download, covering {coverage.min():.1f}-{coverage.max():.1f}% of each group's "
+            "complaints.")
     fig.text(0.02, 0.01, textwrap.fill(note, 180), fontsize=7, color=INK_SECONDARY)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     return fig

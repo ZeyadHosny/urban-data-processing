@@ -82,7 +82,7 @@ class TestCellCounts(unittest.TestCase):
         businesses = pd.DataFrame({"latitude": [39.955, 39.97], "longitude": [-75.155, -75.135]})
         cells = cell_counts(complaints, businesses, 400)
         cells = cells[cells["complaint_count"] > 0]
-        fig, map_counts = plot_complaint_hexbin(complaints, 400)
+        fig, map_counts = plot_complaint_hexbin(complaints.assign(zip_code="19103"), 400, 1)
         map_centres = fig.axes[0].collections[0].get_offsets() * 1000
         expected = {(round(x, 1), round(y, 1)): int(count) for (x, y), count in zip(map_centres, map_counts)}
         actual = {(round(x, 1), round(y, 1)): int(count)
