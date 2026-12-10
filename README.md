@@ -73,6 +73,37 @@ in chunks of 100,000 records, scanning every record and keeping only reviews of 
 file and the 311 CSV are read whole. Tips, check-ins and users are only inventoried. No sampling is used: scope
 filtering and cleaning decide which records enter the analysis.
 
+**Parameters.** The main settings below are constants at the top of `run.py` and are checked before any phase
+starts. These defaults were used for the reported results. After changing a value, rerun from the earliest phase
+shown below; every later phase also runs.
+
+| Parameter | Default | Used for | Rerun from |
+|---|---|---|---|
+| `LABEL_SIMILARITY_THRESHOLD` | 0.95 | Normalize service names, complaint types and business category labels by string similarity | `--from 2` |
+| `SWAP_BOUNDS` | lat 39.87433–40.13702, lon −75.27983 to −74.95795 | Swapped-coordinate check | `--from 2` |
+| `OUTSIDE_PHILADELPHIA_M` | 1000 | Outside-Philadelphia rule (m) | `--from 2` |
+| `MAX_DUPLICATE_SPREAD_M` | 100 | R3 duplicate listings (m) | `--from 2` |
+| `LOCAL_TIMEZONE` | America/New_York | R2 calendar day | `--from 2` |
+| `REVIEW_CHUNK_SIZE` | 100_000 | Review records per chunk | `--from 2` |
+| `MIN_DF`, `TOP_KEYWORDS` | 5, 10 | Minimum businesses containing a review term; maximum keywords kept per business | `--from 2` |
+| `RADIUS_M`, `EVIDENCE_RADII_M` | 200, (25, 50, 100, 150, 200) | A/C search radius and Phase 4 heatmap wording; radii evaluated in the evidence table (m) | `--from 3` |
+| `SIMILARITY_TIE_TOLERANCE` | 1e-12 | Strategy B ties | `--from 3` |
+| `MATCH_BATCH_SIZE` | 20_000 | Complaints per radius-search batch | `--from 3` |
+| `TOP_ZIPS`, `HEXBIN_WIDTH_M`, `MAP_ZIP_LABELS` | 10, 400, 5 | ZIP bars shown; hexagon width (m) for the map and density analysis; ZIP labels on the map | `--from 4` |
+| `MEMORY_SAMPLE_SECONDS` | 0.1 | Memory sampling interval (s) | Any run; a full run updates `runtime.csv` |
+
+Two more constants set the non-complaint removal in Phase 2 (`--from 2`):
+
+- `NON_COMPLAINT_SERVICE_NAMES = ("information request",)`: normalized service names to remove
+- `NON_COMPLAINT_SERVICE_TYPES = ("service not needed",)`: normalized service types to remove
+
+Editable rule files (read at the start of every run):
+
+- `pipeline/common/column_names.csv`: standard column names (`--from 2`)
+- `pipeline/cleaning/complaint_labels.csv`: fixed complaint labels and manual mappings (`--from 2`)
+- `pipeline/cleaning/missing_value_rules.csv`: missing-value strategy per column (`--from 2`)
+- `pipeline/analysis/heatmap_complaint_types.csv`: the complaint types shown in the heatmap (`--from 4`)
+
 ## 3. Outputs
 
 `run.py` generates these files locally; they are not stored in the repository.
