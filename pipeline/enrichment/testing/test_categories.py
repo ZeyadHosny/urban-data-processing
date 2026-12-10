@@ -29,7 +29,7 @@ def businesses_of(categories):
 def normalized_of(categories):
     """
     Description:
-    - Run normalize_categories with the agreed threshold.
+    - Run normalize_categories with the configured threshold.
 
     Input arguments:
         categories (list[str]): Categories per business.
